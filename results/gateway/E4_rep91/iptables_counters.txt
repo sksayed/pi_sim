@@ -1,0 +1,4 @@
+Chain INPUT (policy ACCEPT 1174162 packets, 504716775 bytes)
+    pkts      bytes target     prot opt in     out     source               destination         
+   57545  2071620 NFQUEUE    udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:1883 NFQUEUE num 0 bypass
+   19001 11071574 NFQUEUE    tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:1883 NFQUEUE num 0 bypass
