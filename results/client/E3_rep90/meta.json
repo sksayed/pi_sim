@@ -1,0 +1,30 @@
+{
+  "session": "E3_rep90",
+  "run": "E3",
+  "rep": 90,
+  "run_config": {
+    "benign": true,
+    "attacks": false,
+    "block": true,
+    "allow_list": true,
+    "attack_slice": "none",
+    "pi_b": "attacks_all"
+  },
+  "gateway_ip": "10.82.71.39",
+  "client_ip": "10.82.71.15",
+  "client_host": "sayed-edge-device-pi",
+  "clock_offset_s": -0.000841906,
+  "clock_offset_ns": -841906,
+  "attacks": [],
+  "attack_slice": "none",
+  "pi_b": "attacks_all",
+  "timing": {
+    "benign_only_s": 600,
+    "attack_s": 60,
+    "gap_s": 20,
+    "warmup_s": 20,
+    "drain_s": 15
+  },
+  "start_wall_ns": 1793527841885170507,
+  "stop_wall_ns": 1793528724139287221
+}
