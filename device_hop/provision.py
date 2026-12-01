@@ -8,13 +8,13 @@ Device Pi (ML-DSA private key stays here), once per device id:
 
     python -m device_hop.provision --role device --device-id pi2-steady
 
-Copy only the public key to the other machine, compare the fingerprint, then pin it.
-On a device, pin the gateway key:
+Copy only the public key (git pull is fine). Never commit or push *.sk.
+On a device, after pulling the gateway kem.pk, pin it:
 
     python -m device_hop.provision --pin keys/device_hop/gateway/kem.pk \\
         --label gateway_hop_kem_pk --trust keys/device_hop/device_trust.json
 
-On the gateway, pin that device:
+On the gateway, after pulling that device's sig.pk, pin it:
 
     python -m device_hop.provision --pin keys/device_hop/devices/pi2-steady/sig.pk \\
         --label device_sig:pi2-steady --trust keys/device_hop/gateway_trust.json

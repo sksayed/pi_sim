@@ -172,7 +172,10 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list) ->
         (out / name).write_text(header + "\n")
 
     env = {**os.environ, "GATEWAY_IP": gateway, "GATEWAY_PORT": str(plan.MQTT_PORT),
-           "BENIGN_LOG_DIR": str(out), "PYTHONUNBUFFERED": "1"}
+           "BENIGN_LOG_DIR": str(out), "PYTHONUNBUFFERED": "1",
+           "BENIGN_STEADY_DEVICE_ID": "pi1-steady",
+           "BENIGN_MIXED_DEVICE_ID": "pi1-mixed",
+           "BENIGN_BURST_DEVICE_ID": "pi1-burst"}
 
     pi_b = run.get("pi_b", "benign")
     print(f"\n[CLIENT] ===== {session}  benign={run['benign']}  attacks={run['attacks']}  "

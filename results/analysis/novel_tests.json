@@ -1,0 +1,160 @@
+{
+ "N": 100,
+ "platform": "PC (not the Pi)",
+ "kem": "ML-KEM-768",
+ "sig": "ML-DSA-65",
+ "context_envelope": {
+  "N": 100,
+  "cases": {
+   "v2_valid_accept": 100,
+   "v2_context_roundtrip": 100,
+   "v2_quarantine_hostile": 100,
+   "v2_clear_not_quarantined": 100,
+   "v1_still_accepted": 100,
+   "tamper_risk_byte_rejected": 100,
+   "tamper_block_count_rejected": 100,
+   "strip_context_rejected": 100,
+   "inject_context_into_v1_rejected": 100,
+   "swap_context_between_envelopes_rejected": 100
+  },
+  "bytes_v1_median": 6386.0,
+  "bytes_v2_median": 6436.5,
+  "bytes_added": 50.5,
+  "context_raw_bytes": 27,
+  "seal_ms_v1": 0.088815,
+  "seal_ms_v2": 0.090291,
+  "open_ms_v1": 0.0533065,
+  "open_ms_v2": 0.060521
+ },
+ "exhaustion": {
+  "guard_off": {
+   "valid": {
+    "opened": 100,
+    "of": 100,
+    "median_ms": 0.054757,
+    "msgs_per_s_one_core": 18262.505250470258
+   },
+   "forged_signature": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.035168000000000005,
+    "msgs_per_s_one_core": 28434.940855323017
+   },
+   "malformed": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.0019134999999999998,
+    "msgs_per_s_one_core": 522602.56075254775
+   },
+   "replay": {
+    "opened": 100,
+    "of": 100,
+    "median_ms": 0.052482,
+    "msgs_per_s_one_core": 19054.151899698943
+   },
+   "stale_seq_forged": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.035570000000000004,
+    "msgs_per_s_one_core": 28113.578858588695
+   }
+  },
+  "guard_on": {
+   "valid": {
+    "opened": 100,
+    "of": 100,
+    "median_ms": 0.051708500000000004,
+    "msgs_per_s_one_core": 19339.180212150804
+   },
+   "forged_signature": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.0363075,
+    "msgs_per_s_one_core": 27542.518763340908
+   },
+   "malformed": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.0020505000000000002,
+    "msgs_per_s_one_core": 487685.93026091193
+   },
+   "replay": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.001099,
+    "msgs_per_s_one_core": 909918.1073703368
+   },
+   "stale_seq_forged": {
+    "opened": 0,
+    "of": 100,
+    "median_ms": 0.001058,
+    "msgs_per_s_one_core": 945179.584120983
+   }
+  }
+ },
+ "batching": {
+  "payload_B": 288,
+  "rows": [
+   {
+    "batch": 1,
+    "plaintext_B": 290,
+    "envelope_B": 6385.0,
+    "bytes_per_reading": 6385.0,
+    "expansion": 22.17013888888889,
+    "crypto_ms_per_envelope": 0.092428,
+    "crypto_ms_per_reading": 0.092428,
+    "added_wait_s_at_2s_interval": 0.0
+   },
+   {
+    "batch": 2,
+    "plaintext_B": 579,
+    "envelope_B": 6773.0,
+    "bytes_per_reading": 3386.5,
+    "expansion": 11.758680555555555,
+    "crypto_ms_per_envelope": 0.088286,
+    "crypto_ms_per_reading": 0.044143,
+    "added_wait_s_at_2s_interval": 2.0
+   },
+   {
+    "batch": 4,
+    "plaintext_B": 1157,
+    "envelope_B": 7541.0,
+    "bytes_per_reading": 1885.25,
+    "expansion": 6.546006944444445,
+    "crypto_ms_per_envelope": 0.09924050000000001,
+    "crypto_ms_per_reading": 0.024810125000000002,
+    "added_wait_s_at_2s_interval": 6.0
+   },
+   {
+    "batch": 8,
+    "plaintext_B": 2313,
+    "envelope_B": 9085.0,
+    "bytes_per_reading": 1135.625,
+    "expansion": 3.943142361111111,
+    "crypto_ms_per_envelope": 0.0998255,
+    "crypto_ms_per_reading": 0.0124781875,
+    "added_wait_s_at_2s_interval": 14.0
+   },
+   {
+    "batch": 16,
+    "plaintext_B": 4625,
+    "envelope_B": 12165.0,
+    "bytes_per_reading": 760.3125,
+    "expansion": 2.6399739583333335,
+    "crypto_ms_per_envelope": 0.1106965,
+    "crypto_ms_per_reading": 0.00691853125,
+    "added_wait_s_at_2s_interval": 30.0
+   },
+   {
+    "batch": 32,
+    "plaintext_B": 9249,
+    "envelope_B": 18333.0,
+    "bytes_per_reading": 572.90625,
+    "expansion": 1.9892578125,
+    "crypto_ms_per_envelope": 0.12665949999999998,
+    "crypto_ms_per_reading": 0.003958109374999999,
+    "added_wait_s_at_2s_interval": 62.0
+   }
+  ]
+ }
+}

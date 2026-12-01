@@ -13,6 +13,7 @@ import threading
 import subprocess
 import logging
 import json
+import sys
 from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Dict, Tuple
@@ -23,6 +24,9 @@ import dpkt
 import netfilterqueue
 
 import cic_features
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from shared.admission_context import AddressState  # noqa: E402
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 def _env_bool(name: str, default: bool) -> bool:
@@ -87,6 +91,16 @@ def _effective_allow_ips() -> set[str]:
             if ip:
                 ips.add(ip)
     return ips
+# Admission context and two-level enforcement (shared/admission_context.py).
+# Both are off unless set. FW_CONTEXT_FILE exports per-address context once a
+# second for Stage 2. FW_ESCALATE_AFTER_N > 0 drops new connections from an
+# address after that many blocks inside FW_ESCALATE_WINDOW_S; with
+# FW_ESCALATE_PROTECT, not while the address holds an established benign session.
+CONTEXT_FILE = os.getenv("FW_CONTEXT_FILE", "").strip()
+ESCALATE_AFTER_N = int(os.getenv("FW_ESCALATE_AFTER_N", "0"))
+ESCALATE_WINDOW_S = float(os.getenv("FW_ESCALATE_WINDOW_S", "60"))
+ESCALATE_PROTECT = _env_bool("FW_ESCALATE_PROTECT", True)
+PROTECT_AFTER = int(os.getenv("FW_PROTECT_AFTER", "3"))
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LOG_DIR = REPO_ROOT / "Firewall_logs"
 DEFAULT_LOG_FILE = DEFAULT_LOG_DIR / "mqtt_firewall.log"
@@ -532,6 +546,8 @@ class MQTTFirewall:
         self.blocklist  = Blocklist()
         self._stop      = threading.Event()
         self._attack_streak: dict[tuple, int] = {}
+        self.addr_state = (AddressState(ESCALATE_WINDOW_S, ESCALATE_AFTER_N, ESCALATE_PROTECT, PROTECT_AFTER)
+                           if (CONTEXT_FILE or ESCALATE_AFTER_N > 0) else None)
         self._streak_lock = threading.Lock()
 
         # Background reaper thread
@@ -701,12 +717,20 @@ class MQTTFirewall:
             t_verdict_wall_ns=int(time.time_ns()),
         )
 
+        if self.addr_state is not None:
+            self.addr_state.on_verdict(client_ip, client_port, flow.proto, time.time(), is_attack)
+
         if label == "ATTACK" and BLOCK_VERDICT and streak >= BLOCK_AFTER_N:
             if allowlisted:
                 log_event("block_skipped_allowlist", ip=client_ip, proto=flow.proto,
                           src_port=client_port, attack_type=attack_type)
             else:
                 self.blocklist.block(*block_tuple)
+                if self.addr_state is not None and self.addr_state.on_block(
+                        client_ip, client_port, flow.proto, time.time()):
+                    log.warning(f"Address {client_ip} escalated: new connections are dropped")
+                    log_event("address_escalated", ip=client_ip, after_blocks=ESCALATE_AFTER_N,
+                              window_s=ESCALATE_WINDOW_S)
                 with self._streak_lock:
                     self._attack_streak.pop(block_tuple, None)
 
@@ -726,7 +750,18 @@ class MQTTFirewall:
                     log.error(f"Classification error: {e}")
             for flow in self.flow_table.pop_idle_unclassifiable(FLOW_TIMEOUT_S):
                 self._log_unclassified("flow_unclassified", flow)
+            if CONTEXT_FILE and self.addr_state is not None:
+                self._export_context()
             time.sleep(1.0)
+
+    def _export_context(self):
+        try:
+            data = self.addr_state.export(self.addr_state.known_ips(), time.time(), _effective_allow_ips())
+            tmp = CONTEXT_FILE + ".tmp"
+            Path(tmp).write_text(json.dumps({"t_ms": int(time.time() * 1000), "by_ip": data}))
+            os.replace(tmp, CONTEXT_FILE)
+        except Exception as e:  # never let export stop the reaper
+            log.error(f"context export failed: {e}")
 
     def _log_unclassified(self, event: str, flow: Flow):
         client_ip, _, client_port, _ = self._client_side_block_tuple(flow)
@@ -784,6 +819,16 @@ class MQTTFirewall:
             pkt.drop()
             log_event("packet_dropped_to_client", client_ip=dst_ip, client_port=dport, proto=proto)
             return
+
+        # Two-level enforcement: an escalated address cannot open new connections.
+        if self.addr_state is not None and dport == 1883:
+            if (BLOCK_VERDICT and ESCALATE_AFTER_N > 0
+                    and self.addr_state.drop_new(src_ip, sport, proto)
+                    and src_ip not in _effective_allow_ips()):
+                pkt.drop()
+                log_event("packet_dropped_escalated", src_ip=src_ip, sport=sport, dport=dport, proto=proto)
+                return
+            self.addr_state.on_packet(src_ip, sport, proto, ts)
 
         # Update flow table
         key, flow = self.flow_table.update(

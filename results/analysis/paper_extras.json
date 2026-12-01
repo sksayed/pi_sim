@@ -1,0 +1,276 @@
+{
+  "family": {
+    "IDS": {
+      "connect_flood": {
+        "verdicts": 698,
+        "flagged": 695,
+        "conns": 354,
+        "flagged_conns": 354
+      },
+      "connect_flood_ddos": {
+        "verdicts": 3509,
+        "flagged": 3466,
+        "conns": 1745,
+        "flagged_conns": 1745
+      },
+      "flood": {
+        "verdicts": 1287,
+        "flagged": 1251,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "malformed": {
+        "verdicts": 1422,
+        "flagged": 1283,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "port_scan": {
+        "verdicts": 6,
+        "flagged": 6,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "slowloris": {
+        "verdicts": 30,
+        "flagged": 30,
+        "conns": 30,
+        "flagged_conns": 30
+      },
+      "syn_flood": {
+        "verdicts": 360,
+        "flagged": 360,
+        "conns": 360,
+        "flagged_conns": 360
+      },
+      "udp_flood": {
+        "verdicts": 8473,
+        "flagged": 8473,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "udp_flood_ddos": {
+        "verdicts": 8735,
+        "flagged": 8735,
+        "conns": 30,
+        "flagged_conns": 30
+      },
+      "vul_scan": {
+        "verdicts": 12,
+        "flagged": 12,
+        "conns": 12,
+        "flagged_conns": 12
+      }
+    },
+    "IPS": {
+      "connect_flood": {
+        "verdicts": 692,
+        "flagged": 689,
+        "conns": 353,
+        "flagged_conns": 353
+      },
+      "connect_flood_ddos": {
+        "verdicts": 3429,
+        "flagged": 3353,
+        "conns": 1711,
+        "flagged_conns": 1711
+      },
+      "flood": {
+        "verdicts": 17,
+        "flagged": 12,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "malformed": {
+        "verdicts": 19,
+        "flagged": 13,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "port_scan": {
+        "verdicts": 7,
+        "flagged": 7,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "slowloris": {
+        "verdicts": 30,
+        "flagged": 30,
+        "conns": 30,
+        "flagged_conns": 30
+      },
+      "syn_flood": {
+        "verdicts": 358,
+        "flagged": 358,
+        "conns": 358,
+        "flagged_conns": 358
+      },
+      "udp_flood": {
+        "verdicts": 12,
+        "flagged": 12,
+        "conns": 6,
+        "flagged_conns": 6
+      },
+      "udp_flood_ddos": {
+        "verdicts": 60,
+        "flagged": 60,
+        "conns": 30,
+        "flagged_conns": 30
+      },
+      "vul_scan": {
+        "verdicts": 12,
+        "flagged": 12,
+        "conns": 12,
+        "flagged_conns": 12
+      }
+    }
+  },
+  "per_rep": [
+    {
+      "run": "E2",
+      "rep": 90,
+      "precision": 0.9970652971386648,
+      "recall": 0.9893229798592574,
+      "f1": 0.9931790499390987
+    },
+    {
+      "run": "E2",
+      "rep": 91,
+      "precision": 0.9982918496827721,
+      "recall": 0.993202233551833,
+      "f1": 0.9957405379092126
+    },
+    {
+      "run": "E2",
+      "rep": 92,
+      "precision": 0.9985283296541575,
+      "recall": 0.992442710872745,
+      "f1": 0.9954762195867466
+    },
+    {
+      "run": "E3",
+      "rep": 90,
+      "precision": 0.9895697522816167,
+      "recall": 0.9857142857142858,
+      "f1": 0.9876382563435264,
+      "conns": 420,
+      "blocked": 334,
+      "effective": 99
+    },
+    {
+      "run": "E3",
+      "rep": 91,
+      "precision": 0.9919354838709677,
+      "recall": 0.9946091644204852,
+      "f1": 0.9932705248990579,
+      "conns": 409,
+      "blocked": 327,
+      "effective": 100
+    },
+    {
+      "run": "E3",
+      "rep": 92,
+      "precision": 0.9923076923076923,
+      "recall": 0.9809885931558935,
+      "f1": 0.9866156787762906,
+      "conns": 425,
+      "blocked": 339,
+      "effective": 137
+    },
+    {
+      "run": "E4",
+      "rep": 90,
+      "precision": 0.9989748846745259,
+      "recall": 0.9840949255238576,
+      "f1": 0.9914790792318453
+    },
+    {
+      "run": "E4",
+      "rep": 91,
+      "precision": 0.9995112414467253,
+      "recall": 0.9944079747143204,
+      "f1": 0.9969530773918343
+    },
+    {
+      "run": "E4",
+      "rep": 92,
+      "precision": 0.9990215264187867,
+      "recall": 0.9922254616132167,
+      "f1": 0.9956118966357874
+    },
+    {
+      "run": "E5",
+      "rep": 90,
+      "precision": 0.9945945945945946,
+      "recall": 0.9709762532981531,
+      "f1": 0.9826435246995996,
+      "conns": 415,
+      "blocked": 312,
+      "effective": 103
+    },
+    {
+      "run": "E5",
+      "rep": 91,
+      "precision": 0.9961439588688946,
+      "recall": 0.9760705289672544,
+      "f1": 0.9860050890585242,
+      "conns": 423,
+      "blocked": 340,
+      "effective": 101
+    },
+    {
+      "run": "E5",
+      "rep": 92,
+      "precision": 0.9960886571056062,
+      "recall": 0.9757343550446999,
+      "f1": 0.9858064516129031,
+      "conns": 426,
+      "blocked": 336,
+      "effective": 96
+    }
+  ],
+  "wilson": {
+    "E3_blocked": [
+      1000,
+      1254,
+      0.7743104441943113,
+      0.8187690023751136
+    ],
+    "E3_effective": [
+      336,
+      1254,
+      0.24416527626767762,
+      0.29313735388861556
+    ],
+    "E5_blocked": [
+      988,
+      1264,
+      0.7580351701698512,
+      0.8035491791684256
+    ],
+    "E5_effective": [
+      300,
+      1264,
+      0.21470472238294774,
+      0.26157054733528834
+    ],
+    "E5_benign_blocked": [
+      0,
+      12,
+      0.0,
+      0.2425007574992425
+    ],
+    "E5_benign_flagged_verdicts": [
+      10,
+      1797,
+      0.003025485792585922,
+      0.01021365750574748
+    ],
+    "delivery_stage2": [
+      17038,
+      17043,
+      0.9993133425072601,
+      0.999874683032908
+    ]
+  }
+}

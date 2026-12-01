@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO_ROOT / "gateway"))
 
 from benign_pipeline import encode_signed_envelope
 from cloud.uplink_keys import decapsulate, load_pinned, read_alg, verify
+from shared.admission_context import Context
 from shared.clock_sync import e2e_ns, measure_offset_ns
 
 PORT = int(os.getenv("CLOUD_PORT", "8443"))
@@ -137,28 +138,52 @@ class CloudState:
 STATE: CloudState | None = None
 
 
-def open_envelope(payload: dict) -> tuple[bool, str, bytes, int]:
-    """Return ok, reason, plaintext, verify/decrypt nanoseconds."""
+# Admission-context risk levels at or above this one are quarantined:
+# accepted and stored, but flagged so downstream consumers can hold them.
+QUARANTINE_AT = os.getenv("CLOUD_QUARANTINE_AT", "hostile")
+_RISK_ORDER = {"clear": 0, "watch": 1, "hostile": 2, "unknown": 1}
+
+
+def open_envelope_ctx(payload: dict) -> tuple[bool, str, bytes, int, Context | None]:
+    """open_envelope plus the signed admission context (None for a V1 envelope)."""
     assert STATE is not None
     t0 = time.perf_counter_ns()
+    ctx = None
     try:
         kem_ct = base64.b64decode(payload["kem_ciphertext"], validate=True)
         nonce = base64.b64decode(payload["nonce"], validate=True)
         ciphertext = base64.b64decode(payload["ciphertext"], validate=True)
         signature = base64.b64decode(payload["signature"], validate=True)
+        admission = (base64.b64decode(payload["admission"], validate=True)
+                     if "admission" in payload else None)
         message = encode_signed_envelope(
-            payload["device_id"], int(payload["seq"]), kem_ct, nonce, ciphertext
+            payload["device_id"], int(payload["seq"]), kem_ct, nonce, ciphertext, admission
         )
     except (KeyError, TypeError, ValueError) as exc:
-        return False, f"malformed:{exc}", b"", time.perf_counter_ns() - t0
+        return False, f"malformed:{exc}", b"", time.perf_counter_ns() - t0, None
     if not verify(STATE.sig_alg, STATE.gateway_pk, message, signature):
-        return False, "bad_signature", b"", time.perf_counter_ns() - t0
+        return False, "bad_signature", b"", time.perf_counter_ns() - t0, None
+    if admission is not None:
+        try:
+            ctx = Context.decode(admission)
+        except ValueError:
+            return False, "bad_admission", b"", time.perf_counter_ns() - t0, None
     try:
         ss = decapsulate(STATE.kem_alg, STATE.kem_sk, kem_ct)
         plain = AESGCM(ss[:32]).decrypt(nonce, ciphertext, None)
     except Exception:
-        return False, "decrypt_failed", b"", time.perf_counter_ns() - t0
-    return True, "ok", plain, time.perf_counter_ns() - t0
+        return False, "decrypt_failed", b"", time.perf_counter_ns() - t0, None
+    return True, "ok", plain, time.perf_counter_ns() - t0, ctx
+
+
+def open_envelope(payload: dict) -> tuple[bool, str, bytes, int]:
+    """Return ok, reason, plaintext, verify/decrypt nanoseconds."""
+    ok, reason, plain, ns, _ = open_envelope_ctx(payload)
+    return ok, reason, plain, ns
+
+
+def quarantined(ctx: Context | None) -> bool:
+    return ctx is not None and _RISK_ORDER.get(ctx.risk, 0) >= _RISK_ORDER.get(QUARANTINE_AT, 2)
 
 
 def _as_int(value: object) -> int | None:
@@ -247,8 +272,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, {"ok": False, "reason": "malformed"})
             return
 
-        ok, reason, plain, crypto_ns = open_envelope(payload)
+        ok, reason, plain, crypto_ns, ctx = open_envelope_ctx(payload)
         hops = hop_fields(payload, plain if ok else b"")
+        if ctx is not None:
+            hops["admission_risk"] = ctx.risk
+            hops["quarantined"] = quarantined(ctx)
         if not ok:
             with STATE.counter_lock:
                 STATE.rejected += 1

@@ -62,6 +62,23 @@ REENCRYPT_CSV    = os.getenv(
     str(_REPO_ROOT / "benchmarks" / "gateway" / "reencrypt_metrics.csv"),
 )
 
+# Device-hop replay guard: reject a device_kem message whose seq is not newer
+# than the last one opened for that device, before the signature check.
+DEVICE_REPLAY_GUARD = _env_truthy("GW_DEVICE_REPLAY_GUARD", "1")
+# Admission context (shared/admission_context.py). When GW_CONTEXT_FILE is set,
+# each envelope carries the Stage 1 context of the publishing device's address
+# and is signed as envelope V2. GW_DEVICE_IP_MAP maps device-id prefixes to
+# addresses, e.g. "pi1=10.82.71.15,pi2=10.82.71.20".
+# Plaintext legacy messages (crypto_type=benign). Off: refuse all of them.
+# On (default): accept them only for device ids with no enrolled device-hop key,
+# so an enrolled PQC identity can never be used without its signature.
+ALLOW_LEGACY     = _env_truthy("GW_ALLOW_LEGACY", "1")
+CONTEXT_FILE     = os.getenv("GW_CONTEXT_FILE", "").strip()
+CONTEXT_MAX_AGE_S = float(os.getenv("GW_CONTEXT_MAX_AGE_S", "5"))
+DEVICE_IP_MAP    = dict(
+    kv.split("=", 1) for kv in os.getenv("GW_DEVICE_IP_MAP", "").split(",") if "=" in kv
+)
+
 # (kem_alg, sig_alg, cloud_public_key, gateway_signing_key, relay_id)
 # None keeps the journal path: both keys are derived from MASTER_SECRET.
 _UPLINK: tuple[str, str, bytes, bytes, str] | None = None
@@ -157,8 +174,12 @@ class _CsvLogger:
 _ENVELOPE_DOMAIN = b"PI-SIM-GW-ENVELOPE-V1"
 
 
+_ENVELOPE_DOMAIN_V2 = b"PI-SIM-GW-ENVELOPE-V2"
+
+
 def encode_signed_envelope(device_id: str, seq: int, kem_ct: bytes,
-                           nonce: bytes, ciphertext: bytes) -> bytes:
+                           nonce: bytes, ciphertext: bytes,
+                           admission: bytes | None = None) -> bytes:
     """
     Canonical bytes signed by the gateway:
     M = Encode(device_id, seq, kem_ciphertext, aes_nonce, aes_ciphertext).
@@ -174,6 +195,10 @@ def encode_signed_envelope(device_id: str, seq: int, kem_ct: bytes,
         nonce,
         ciphertext,
     )
+    if admission is not None:
+        # V2 appends the fixed-length admission context as a sixth field.
+        fields = fields + (admission,)
+        return _ENVELOPE_DOMAIN_V2 + b"".join(struct.pack(">I", len(f)) + f for f in fields)
     return _ENVELOPE_DOMAIN + b"".join(struct.pack(">I", len(f)) + f for f in fields)
 
 
@@ -187,6 +212,7 @@ def verify_cloud_envelope(km, envelope: dict, sig_pk: bytes,
             base64.b64decode(envelope["kem_ciphertext"], validate=True),
             base64.b64decode(envelope["nonce"], validate=True),
             base64.b64decode(envelope["ciphertext"], validate=True),
+            base64.b64decode(envelope["admission"], validate=True) if "admission" in envelope else None,
         )
         signature = base64.b64decode(envelope["signature"], validate=True)
     except (KeyError, TypeError, ValueError, OverflowError, binascii.Error):
@@ -195,6 +221,49 @@ def verify_cloud_envelope(km, envelope: dict, sig_pk: bytes,
 
 
 # ── Main handler ───────────────────────────────────────────────────────────────
+
+_dev_last_seq: dict[str, int] = {}
+_dev_lock = threading.Lock()
+
+
+def device_replay_check(device_id: str, seq: int) -> bool:
+    """True if seq is newer than the last opened seq for device_id."""
+    with _dev_lock:
+        prev = _dev_last_seq.get(device_id)
+        return prev is None or seq > prev
+
+
+def device_replay_commit(device_id: str, seq: int) -> None:
+    with _dev_lock:
+        if seq > _dev_last_seq.get(device_id, -1):
+            _dev_last_seq[device_id] = seq
+
+
+_ctx_cache: dict = {"mtime": None, "data": {}}
+
+
+def admission_context_for(device_id: str) -> bytes | None:
+    """Encoded admission context for the device's address, or None when off."""
+    if not CONTEXT_FILE:
+        return None
+    from shared.admission_context import Context, unknown_context
+    now_ms = int(time.time() * 1000)
+    ip = next((a for pre, a in DEVICE_IP_MAP.items() if device_id.startswith(pre)), None)
+    try:
+        st = os.stat(CONTEXT_FILE)
+        if _ctx_cache["mtime"] != st.st_mtime_ns:
+            _ctx_cache["data"] = json.loads(Path(CONTEXT_FILE).read_text())
+            _ctx_cache["mtime"] = st.st_mtime_ns
+        data = _ctx_cache["data"]
+    except (OSError, json.JSONDecodeError):
+        return unknown_context(now_ms).encode()
+    if ip is None or now_ms - int(data.get("t_ms", 0)) > CONTEXT_MAX_AGE_S * 1000:
+        return unknown_context(now_ms).encode()
+    d = data.get("by_ip", {}).get(ip)
+    if d is None:   # no verdict from this address in the window
+        return Context(60, 0, 0, 0, 0, False, "clear", now_ms).encode()
+    return Context.from_dict(d).encode()
+
 
 def _open_device_hop(msg: dict) -> tuple[dict, int]:
     """Recover the sensor JSON. The open time is not Stage 2 re-encryption."""
@@ -206,6 +275,9 @@ def _open_device_hop(msg: dict) -> tuple[dict, int]:
         raise RuntimeError("gateway device-hop private key is not on this machine")
     gateway_sk, kem_alg = secret
     device_id = str(msg.get("device_id", ""))
+    seq = int(msg.get("seq", -1))
+    if DEVICE_REPLAY_GUARD and not device_replay_check(device_id, seq):
+        raise ValueError(f"device replay: seq {seq} not newer for {device_id}")
     device_pk, sig_alg = device_public_key(device_id)
     plaintext, open_ns = open_message(
         msg, gateway_sk, device_pk,
@@ -215,6 +287,8 @@ def _open_device_hop(msg: dict) -> tuple[dict, int]:
     sensor = json.loads(plaintext)
     if not isinstance(sensor, dict):
         raise ValueError("device plaintext is not an object")
+    if DEVICE_REPLAY_GUARD:
+        device_replay_commit(device_id, seq)
     return sensor, open_ns
 
 
@@ -226,6 +300,14 @@ def handle_benign(km, msg: dict, t_recv_ns: int = 0, t_handler_start: int = 0) -
     from t_reencrypt_ns. crypto_type=benign is the sensor JSON itself.
     """
     t_device_open_ns = 0
+    if msg.get("crypto_type") != "device_kem":
+        from device_hop.keys import device_enrolled
+        legacy_id = str(msg.get("device_id", ""))
+        if not ALLOW_LEGACY or device_enrolled(legacy_id):
+            print(f"[BENIGN-PIPELINE] LEGACY REJECTED: device={legacy_id} "
+                  f"({'enrolled device must use device_kem' if ALLOW_LEGACY else 'legacy disabled'})",
+                  file=sys.stderr)
+            return None
     if msg.get("crypto_type") == "device_kem":
         try:
             msg, t_device_open_ns = _open_device_hop(msg)
@@ -277,7 +359,8 @@ def handle_benign(km, msg: dict, t_recv_ns: int = 0, t_handler_start: int = 0) -
         t3 = time.perf_counter_ns()
 
         # ── Sign encrypted envelope ────────────────────────────────────────────
-        signed_message = encode_signed_envelope(device_id, seq, kem_ct, nonce, ciphertext)
+        admission = admission_context_for(str(device_id))
+        signed_message = encode_signed_envelope(device_id, seq, kem_ct, nonce, ciphertext, admission)
         t4 = time.perf_counter_ns()
         signature = km.sig_sign(sig_alg, signed_message, sig_sk)
         t5 = time.perf_counter_ns()
@@ -304,6 +387,8 @@ def handle_benign(km, msg: dict, t_recv_ns: int = 0, t_handler_start: int = 0) -
             "ciphertext":     base64.b64encode(ciphertext).decode(),
             "signature":      base64.b64encode(signature).decode(),
         }
+        if admission is not None:
+            cloud_payload["admission"] = base64.b64encode(admission).decode()
         if client_offset is not None:
             cloud_payload["client_clock_offset_ns"] = int(client_offset)
 

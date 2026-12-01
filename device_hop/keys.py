@@ -48,3 +48,16 @@ def device_public_key(device_id: str) -> tuple[bytes, str]:
     trust = _path("DEVICE_HOP_GATEWAY_TRUST", str(_REPO / "keys" / "device_hop" / "gateway_trust.json"))
     pk = load_pinned(pk_path, trust, f"device_sig:{device_id}")
     return pk, read_alg(pk_path, "ML-DSA-65")
+
+
+def device_enrolled(device_id: str) -> bool:
+    """True if this device id has a pinned device-hop signing key on the gateway.
+
+    An enrolled id must use device_kem envelopes; the gateway refuses plaintext
+    legacy messages under it, so the legacy path cannot bypass device-origin
+    authentication.
+    """
+    if not device_id or "/" in device_id or "\\" in device_id or device_id in (".", ".."):
+        return False
+    pk_dir = _path("DEVICE_HOP_PK_DIR", str(_REPO / "keys" / "device_hop" / "devices"))
+    return (pk_dir / device_id / "sig.pk").exists()

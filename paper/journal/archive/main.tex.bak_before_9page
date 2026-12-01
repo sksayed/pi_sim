@@ -1,0 +1,560 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Intrusion Prevention Meets Post-Quantum Security: Design and Evaluation of an MQTT Edge Gateway}
+
+\author{Sheikh Sayed Bin Rahman, Kanita Jerin Tanha, Minsoo Kim, and Taesoo Jun%
+\thanks{This research was funded by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (RS-2026-25497739, 34\%), the Innovative Human Resource Development for Local Intellectualization Program through IITP under MSIT (IITP-2026-RS-2020-II201612, 33\%), and the Basic Science Research Program through NRF under the Ministry of Education (2018R1A6A1A03024003, 33\%). \textit{(Corresponding author: Taesoo Jun.)}}%
+\thanks{The authors are with the Pervasive Intelligent Computing Laboratory, Department of IT Convergence Engineering, Kumoh National Institute of Technology, Gumi, Republic of Korea (e-mail: sksayed@kumoh.ac.kr; kanitajerin17@kumoh.ac.kr; kms991022@kumoh.ac.kr; taesoo.jun@kumoh.ac.kr).}}
+
+\markboth{IEEE Internet of Things Journal}%
+{Rahman \MakeLowercase{\textit{et al.}}: Intrusion Prevention Meets Post-Quantum Security}
+
+\maketitle
+
+\begin{abstract}
+MQTT gateways must mitigate network attacks while protecting forwarded data against harvest-now-decrypt-later threats. This article presents a Raspberry Pi gateway that combines in-path intrusion prevention with post-quantum message protection. Stage~1 classifies flows with LightGBM and a client-share rule and blocks a connection after two consecutive attack verdicts. The model reaches 71.5\% offline accuracy on the 32 features a live flow can reproduce. Devices protect MQTT payloads with ML-KEM-768, AES-256-GCM, and ML-DSA-65, and the gateway re-encrypts each message into an independently protected envelope for an HTTPS receiver. Five traffic configurations ran on three Raspberry Pis and a PC, three repetitions each. Every attack connection that received a verdict was flagged, and per-verdict F1 was 0.985--0.995, although UDP floods at 500~packets/s supply about 70\% of attack verdicts in IDS mode. The IPS configurations blocked 79.7\% and 78.2\% of attack connections, but only 26.8\% and 23.7\% saw a packet dropped afterwards, because most connect-flood connections were blocked after they had closed. Publish, malformed-packet, and UDP floods were cut off within a median 0.1--3.1~s. No benign connection was blocked, but only 12 benign connections were exposed to blocking. The receiver accepted all 17,038 messages that reached Stage~2, with a median publish-to-accept delay of 59~ms (19~ms device to gateway, 39~ms gateway to receiver). Gateway inspection, device-hop opening, and re-encryption took a median 3.07, 1.05, and 1.43~ms. A receiving-side benchmark found 36--53\% less cryptographic time for selected ML-KEM pairings than for ECDH+ECDSA at 5~KB. Signing was not compared.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge computing, intrusion prevention, IoT gateway, LightGBM, ML-DSA, ML-KEM, MQTT security, post-quantum cryptography.
+\end{IEEEkeywords}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{M}{essage} Queuing Telemetry Transport (MQTT)~\cite{mqtt_oasis} is the dominant publish--subscribe protocol for Internet of Things (IoT) telemetry. Its broker concentrates risk: a single gateway host receives traffic from many constrained devices and forwards it to cloud services. Two classes of adversary target this point. The first acts \emph{now}, flooding the broker with connections or publications, scanning it, or injecting malformed packets. The second acts \emph{later}: a harvest-now-decrypt-later (HNDL) adversary records cloud-bound traffic today and decrypts it once a cryptographically relevant quantum computer breaks the classical key exchange~\cite{shor1994,mosca2018}.
+
+These two problems are still measured apart. Machine-learning intrusion detection systems (IDS) for IoT report accuracies above 99\% on stored traces such as CICIoMT2024~\cite{ciciomt2024,abid2025gwo,wang2025skd,soomro2025roche}, without a verdict in the packet path of a live broker and without protecting the payload after admission. Post-quantum studies time ML-KEM~\cite{nist_fips203} and ML-DSA~\cite{nist_fips204} as TLS~1.3 handshakes on a Raspberry Pi~\cite{shahid2026pqtls} or as ASIC kernels~\cite{dimatteo2026kem22}, on an attack-free path that does not decide which MQTT clients to admit. Among the works reviewed in Section~\ref{sec:related}, none classifies live MQTT-bound traffic in the packet path and protects the messages the subscriber receives, with both costs measured on the same gateway.
+
+This article presents a two-stage MQTT gateway integrating in-path intrusion prevention with post-quantum message protection. A Raspberry Pi gateway classifies MQTT-bound TCP flows in the kernel packet path. The evaluated clients seal each publish with ML-KEM-768, AES-256-GCM, and ML-DSA-65. The gateway verifies and decrypts a message the subscriber receives, then posts an independently protected envelope over HTTPS to a receiver that verifies, decrypts, and rejects replays. The contributions are as follows.
+\begin{enumerate}
+  \item \textit{Gateway:} In-path LightGBM intrusion prevention with asynchronous enforcement (NetfilterQueue), composed with post-quantum re-encryption. The evaluated clients seal each publish, and Stage~2 protects each message the subscriber receives (Section~\ref{sec:design}).
+  \item \textit{Live evaluation:} A three-Pi LAN with benign publishers on two addresses, attacks from one or both, and an HTTPS receiver, with connection-level blocking, effective-block accounting, per-verdict latency, and a two-segment delivery delay measured on those runs (Sections~\ref{sec:method} and~\ref{sec:results}).
+  \item \textit{Scheme comparison:} A ten-configuration comparison of the gateway's receiving-side cryptography (decapsulation, verification, decryption) at three payload sizes. At 5~KB, ML-KEM with ML-DSA or Falcon is faster than ECDH+ECDSA on that side, and ML-KEM-768 + ML-DSA-65 is the Level~3 point that stays within a few milliseconds, which supports the scheme used live. Signing and encapsulation were not compared (Section~\ref{sec:res-matrix}).
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:threat} states the threat model and Section~\ref{sec:design} the design. Section~\ref{sec:method} describes the evaluation. Section~\ref{sec:results} reports, in order, the offline classifier, the three-Pi IDS/IPS results, the cloud receiver, and the receiving-side scheme comparison. Section~\ref{sec:discussion} discusses the results, Section~\ref{sec:limits} states the limits, and Section~\ref{sec:conclusion} concludes.
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Machine-Learning Intrusion Detection for IoT}
+
+Flow features are low-dimensional, so recent IoT intrusion detectors favour tree ensembles and small neural nets that are cheap to evaluate~\cite{iot_ids_survey}. MQTTset~\cite{mqtt_ids_ml} made that evaluation MQTT-specific. CICIoMT2024~\cite{ciciomt2024} captures 18 attacks over MQTT, Wi-Fi, and Bluetooth in an IoMT testbed and publishes offline baselines. Later models push accuracy on stored traces: Abid et al.~\cite{abid2025gwo} combine grey-wolf feature selection with a CNN-enhanced LightGBM and report near-perfect accuracy on CICIoT2023 and CICIoMT2024; Wang et al.~\cite{wang2025skd} compress an IDS by self-knowledge distillation and report over 99\% accuracy at a smaller model; Soomro et al.~\cite{soomro2025roche} train a federated IIoT IDS and protect the model updates with homomorphic encryption. The reported quantities are accuracy, model size, or federated overhead on stored traces.
+
+\subsection{Post-Quantum Cryptography for IoT}
+
+Surveys single out lattice schemes as the practical fit for IoT~\cite{pqc_iot_survey}, and pqm4 showed that ML-KEM's predecessor finishes in under a millisecond on a Cortex-M4~\cite{kyber_arm}. Malina et al.~\cite{malina2024mqttpqc} argue for quantum-resistant MQTT, which is the right protocol target, but the argument stops at the cryptographic construction. The closest implementations are elsewhere. Shahid et al.~\cite{shahid2026pqtls} put ML-KEM and ML-DSA into TLS~1.3 with X.509 certificates on a Raspberry Pi~4 and measure handshake latency and certificate size. Di~Matteo et al.~\cite{dimatteo2026kem22} implement ML-KEM as a 22-nm accelerator and report area, power, and energy. Both report the cost of the NIST schemes on an attack-free path.
+
+\subsection{Gateway Defences and Alternatives}
+
+Two alternatives are not covered by the studies above. Rate limiting and connection limits in the firewall or broker, and signature-based intrusion prevention, are the usual gateway defences and need no trained model. Post-quantum TLS to the cloud, as measured by Shahid et al.~\cite{shahid2026pqtls}, would protect the uplink in the transport layer instead of per message. This article runs neither as a baseline (Section~\ref{sec:limits}).
+
+\subsection{Positioning}
+
+The reviewed studies emphasize complementary aspects of IoT security, including offline detection performance, cryptographic protocol overhead, and hardware efficiency. Table~\ref{tab:related} compares those capabilities. This work instead evaluates the interaction between in-path MQTT intrusion prevention and post-quantum message protection on a shared gateway. The evaluation therefore considers detection, connection blocking, benign-message delivery, and cryptographic processing together. The contribution lies in this joint experimental assessment rather than in a new classifier or cryptographic primitive. The ten-configuration timing in Section~\ref{sec:res-matrix} supports the live scheme: at a 5~KB payload, ML-KEM with ML-DSA or Falcon needs less receiving-side cryptographic time than ECDH+ECDSA, and ML-KEM-768 + ML-DSA-65 is the NIST Level~3 pair that remains inside a few milliseconds on the Pi.
+
+\begin{table*}[!t]
+\centering
+\caption{Comparison With Recent Related Work}
+\label{tab:related}
+\footnotesize
+\begin{tabular}{p{3.0cm}p{2.1cm}p{1.9cm}p{3.2cm}p{4.6cm}}
+\toprule
+\textbf{Work} & \textbf{Live MQTT path} & \textbf{IDS/IPS} & \textbf{PQC} & \textbf{Main metrics} \\
+\midrule
+Dadkhah et al.~\cite{ciciomt2024} & Dataset & Offline & -- & Dataset, baselines \\
+Abid et al.~\cite{abid2025gwo} & No & Offline & -- & Accuracy, F1, ROC \\
+Wang et al.~\cite{wang2025skd} & No & Offline & -- & Accuracy, model size \\
+Soomro et al.~\cite{soomro2025roche} & No & Federated & -- & Accuracy, FL overhead \\
+Shahid et al.~\cite{shahid2026pqtls} & TLS only & -- & ML-KEM/ML-DSA in TLS (Pi~4) & Handshake time, bytes \\
+Di~Matteo et al.~\cite{dimatteo2026kem22} & No & -- & ML-KEM in 22-nm ASIC & Area, power \\
+\midrule
+\textbf{This work} (Pi~4B, LAN receiver) & \textbf{Yes, MQTT} & \textbf{In-path IPS} & \textbf{Per-message re-encryption; 10 configs} & \textbf{Block and effective-block rate, delivery, verdict ms, crypto ms, delay segments} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Threat Model and Design Goals}
+\label{sec:threat}
+
+\textit{System:} Constrained IoT devices publish to a broker on a gateway host. The gateway admits or blocks client connections and forwards messages the subscriber receives over HTTPS to a cloud receiver. The receiver in this evaluation is a PC on the same LAN, not a wide-area uplink. On the device hop, each device holds the gateway ML-KEM public key and its own signing key (Section~\ref{sec:keys}).
+
+\textit{Adversaries:}
+\begin{itemize}
+  \item \textit{A1, local network attacker:} Reaches the broker port and launches connection floods, publish floods, SYN/UDP/ICMP floods, scans, and malformed MQTT packets to exhaust or probe the broker.
+  \item \textit{A2, HNDL observer:} Passively records gateway-to-cloud traffic and stores it until quantum key recovery becomes feasible.
+  \item \textit{A3, active uplink attacker:} Modifies, replays, or forges messages on the gateway-to-cloud link.
+  \item \textit{A4, device-hop attacker:} Observes or injects messages on the link between the devices and the gateway. MQTT runs over plain TCP, so the topic, device identifier, sequence number, message size, and timing are visible to A1 and A4. Payload confidentiality, origin, and replay rejection on this hop rest on G4.
+\end{itemize}
+Each goal below answers one adversary: G1 answers A1, G2 answers A2, G3 answers A3, and G4 answers A4. G5 limits the cost of all four.
+
+The gateway host is trusted. If it were compromised, the attacker would read every device plaintext, because Stage~2 decrypts it. The attacker would also hold the gateway ML-KEM private key that protects all device messages and the gateway signing key, so it could sign envelopes as the gateway. It would not hold the cloud KEM private key, but that gives no protection to data it has already read. Side channels and adversarial evasion of the classifier are also out of scope (Section~\ref{sec:limits}).
+
+\textit{Design Goals:}
+\begin{itemize}
+  \item \textit{G1:} Limit the broker resources consumed by A1 by classifying flows in the packet path and blocking client connections that the policy marks as attacks. The evaluation measures blocked connections and dropped packets. It does not measure broker CPU, memory, or connection load (Section~\ref{sec:limits}).
+  \item \textit{G2:} Confidentiality of cloud-bound payloads against A2 at NIST Level~3, by encapsulating a fresh AES-256-GCM key with ML-KEM-768. This holds only if the cloud private key is generated and stored securely (Section~\ref{sec:keys}). The evaluation shows that the receiver decapsulates and decrypts accepted envelopes. It does not record the uplink and attempt a later break, so it is not an HNDL attack experiment.
+  \item \textit{G3:} Integrity and gateway origin authentication against A3, by an ML-DSA-65 signature over the encoded envelope, plus rejection of a sequence number that is not strictly newer than the last accepted value for that device. The evaluation runs that check. It does not include an active forgery campaign against the uplink.
+  \item \textit{G4:} Confidentiality and device origin on the MQTT hop against A4, without a shared master secret. The device holds the gateway ML-KEM-768 public key and its own ML-DSA-65 signing key. Each message encapsulates a fresh shared secret to that public key, encrypts with AES-256-GCM, and signs the encoded ciphertext. The gateway decapsulates with a private key that stays on the gateway and checks the signature against the pinned device public key. One message key does not open another. This device cost is not part of the Stage~2 time.
+  \item \textit{G5:} Per-message overhead small relative to typical publish intervals, which are on the order of seconds.
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{System Design}
+\label{sec:design}
+
+\subsection{Overview}
+
+Fig.~\ref{fig:arch} shows the pipeline. All TCP and UDP traffic to and from the broker port enters a NetfilterQueue handled by Stage~1. Packets reach the Mosquitto broker unless that client connection has already been blocked. Stage~2 subscribes to device topics, re-encrypts each message it receives, and posts the envelope over HTTPS. The MQTT callback does not wait for the HTTP response. A message reaches Stage~2 only while the gateway's subscriber stays connected, so admission to the broker is not the same as re-encryption. Stage~1 is in the packet path but not strictly inline: each packet is accepted before it is classified, so enforcement is asynchronous and can affect only packets that arrive after a blocking verdict.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.4cm,
+    box/.style={draw, rounded corners=3pt, fill=blue!7, minimum height=0.6cm, minimum width=1.4cm, font=\small, align=center},
+    fwbox/.style={draw, rounded corners=3pt, fill=red!7, minimum height=0.6cm, font=\small, align=center},
+    gwbox/.style={draw, rounded corners=3pt, fill=green!10, minimum height=0.6cm, font=\small, align=center},
+    innerbox/.style={draw=gray!60, rounded corners=2pt, fill=white, font=\scriptsize, align=left, text width=2.8cm, inner sep=4pt},
+    arr/.style={-Stealth, thick},
+    darr/.style={-Stealth, dashed, gray!70},
+    lbl/.style={font=\scriptsize\itshape, midway, above}
+]
+\node[box] (iot) {IoT\\devices};
+\node[fwbox, right=1.2cm of iot, minimum width=2.0cm] (fw) {Stage 1\\LightGBM IPS};
+\node[box, right=1.2cm of fw] (broker) {MQTT\\broker};
+\node[gwbox, right=1.2cm of broker, minimum width=2.0cm] (gw) {Stage 2\\PQC gateway};
+\node[box, right=1.2cm of gw] (cloud) {Cloud\\receiver};
+\draw[arr] (iot) -- node[lbl]{TCP} (fw);
+\draw[arr] (fw) -- node[lbl]{admitted} (broker);
+\draw[arr] (broker) -- node[lbl]{subscribe} (gw);
+\draw[arr] (gw) -- node[lbl]{HTTPS} (cloud);
+\draw[->, red!70, thick] (fw.south) -- ++(0,-0.5) node[below, font=\scriptsize, red!80]{drop blocked flows};
+\node[innerbox, below=1.0cm of fw] (fwd) {\textbf{NFQUEUE}\\flow table (5-tuple)\\32 features $\to$ LightGBM\\blocklist client tuple};
+\node[innerbox, below=1.0cm of gw] (gwd) {\textbf{Re-encrypt}\\ML-KEM-768 encap\\AES-256-GCM encrypt\\ML-DSA-65 sign};
+\draw[darr] (gw.south) -- (gwd.north);
+\end{tikzpicture}
+\caption{Two-stage gateway. Stage~1 classifies flows in the kernel packet path and blocks a client connection after two consecutive attack verdicts. Stage~2 re-encrypts each message the subscriber receives and posts the envelope over HTTPS to the cloud receiver.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Stage 1: LightGBM Flow Classifier and IPS}
+\label{sec:stage1}
+
+\textit{Interception:} An \texttt{iptables} rule sends packets for the broker port to NFQUEUE. A user-space callback parses IP/TCP (and UDP) headers with \texttt{dpkt}. To keep classification off the critical path, each packet is \emph{accepted back to the kernel before} the classifier runs; inference time therefore delays only later packets waiting in the queue, not the current one.
+
+\textit{Flow State:} A bidirectional flow table keyed by the 5-tuple stores, for every packet, its frame length, IP TTL, TCP flags, header length, direction, and arrival time. A flow is classified 1)~when it terminates with FIN or RST after at least 3 packets; 2)~every 20 packets, so that long-lived connections such as MQTT sessions and publish floods receive one verdict per 20 packets; and 3)~by a background reaper when idle for 10~s. Flows that end or expire with fewer than 3 packets are logged as unclassified.
+
+\textit{Features:} Each verdict uses 32 CICIoMT2024 features computed over the packets collected so far: packet rate (three columns); the share of packets carrying each TCP flag (FIN, SYN, RST, PSH, ACK, ECE, CWR); 15 protocol indicators (application protocol by port, transport, and link layer); and the minimum, maximum, mean, and standard deviation of the frame lengths, the column named Tot size (computed as the mean frame length), and the derived Magnitude and Radius. \emph{UDP and other non-TCP packets:} the parser reports no TCP flags for a UDP datagram, so all seven flag shares are zero. The protocol indicators are set from the IP protocol number and from either endpoint's port (80, 443, 53, 23, 25, 22, and 6667) or, for DHCP, the destination port (67/68), so a UDP flow to the broker port sets the UDP indicator, clears the TCP indicator, and sets no application indicator. The ARP indicator is fixed at zero and the IPv and LLC indicators at one. Header length is read for UDP but is not a model input. We matched each column to the semantics of the released data, which differ from their names in places: lengths include the 14-byte Ethernet header, and flag columns are shares rather than counts. The other 13 dataset columns are not used because a live flow cannot reproduce them. Eleven depend on how the dataset was windowed during capture (header length, flag counts, total sum, IAT, Number, Covariance, Variance, and Weight), and two mix packets from different flows (Duration, which tracks the IP TTL in the released data, and Protocol Type).
+
+\textit{Classifier:} Features are standardized and passed to a 21-class LightGBM model~\cite{lightgbm2017} (benign plus 20 attack classes). The model predicts an attack when the arg-max class is not benign and the benign probability is below $1-\tau$, with $\tau = 0.5$.
+
+\textit{Client-Share Rule:} The broker forwards every published payload to the subscribers of its topic, so the flow of a subscriber carries the attack traffic that it receives. An attack prediction is therefore kept only if the client sent at least a share $\gamma = 0.3$ of the segment's payload bytes (of its packets, if the segment carries no payload); otherwise the verdict is benign. Payload bytes are used rather than packets because a QoS~1 subscriber acknowledges every forwarded message and so sends about half of the packets but few of the bytes. The model's raw prediction is logged with every verdict.
+
+\textit{Prevention:} In IPS mode, a client connection is blocked after $K = 2$ consecutive attack verdicts; a benign verdict resets the count. A block adds the client side of the flow (client IP, protocol, client port, broker port) to a blocklist; later packets matching it are dropped in the callback, and an \texttt{iptables} drop rule for the same tuple is inserted. Packets from the broker to a blocked connection are dropped as well and are no longer classified. Normalizing to the client side avoids blocking the broker's replies to other clients. Because the key includes the client port, a new connection from the same host is not covered by an earlier block. Blocks do not expire. Source addresses on an optional allow-list are exempt: their attack verdicts are logged but never blocked. In IDS mode, verdicts are logged and nothing is dropped.
+
+\textit{Enforcement Timing:} Three intervals separate a flow's first packet from its first dropped packet: 1)~\emph{collection time}, until the flow has reached a classification trigger (minimum packet count with FIN/RST, every $N$ packets, or 10~s of idleness) for the $K$-th consecutive time; 2)~\emph{classification processing time}, for feature extraction, inference, and decision; and 3)~\emph{enforcement delay}, from the blocking verdict to the next packet of the blocked tuple. Every packet before the blocking verdict is admitted to the broker. Stage~1 therefore cuts off the remainder of long-lived attack connections, such as publish floods, but cannot stop connections that finish before a second verdict: flows shorter than the minimum packet count are never classified, and a connection that receives only one verdict, such as a SYN-flood attempt classified on FIN/RST or a slow connection classified once when idle, is detected but never blocked. A connection can also receive its second verdict only after it has closed, as most connect-flood connections do. The block then names a finished tuple and drops nothing, so a block count alone overstates protection. Section~\ref{sec:res-three-pi} therefore also reports how many blocked connections saw a packet dropped afterwards, and the time from a flow's first packet to its block event.
+
+\subsection{Stage 2: Post-Quantum Re-Encryption}
+\label{sec:stage2}
+
+A \texttt{device\_kem} message is verified and opened before Stage~2. Device-hop verification and decryption are timed separately and are not added to the Stage~2 cryptographic time. Stage~2 then executes Algorithm~\ref{alg:reenc}: it encapsulates a fresh ML-KEM-768 shared secret to the cloud public key, encrypts the recovered plaintext with AES-256-GCM under that secret and a random 96-bit nonce, and signs the encoded envelope with the gateway's ML-DSA-65 key.
+
+\begin{algorithm}[!t]
+\caption{Stage 2 Re-Encryption of a Message $m$ Received by Stage 2}
+\label{alg:reenc}
+\begin{algorithmic}[1]
+\State $p \gets \textsc{DeviceOpen}(m)$ \Comment{verify and decapsulate; excluded from the Stage~2 timer}
+\State $(c_\mathrm{kem}, ss) \gets \textsc{ML-KEM-768.Encaps}(pk_\mathrm{cloud})$
+\State $\eta \xleftarrow{\$} \{0,1\}^{96}$
+\State $c_\mathrm{aes} \gets \textsc{AES-256-GCM}_{ss}(p, \eta)$
+\State $M \gets \textsc{Encode}(id, seq, c_\mathrm{kem}, \eta, c_\mathrm{aes})$
+\State $\sigma \gets \textsc{ML-DSA-65.Sign}(sk_\mathrm{gw}, M)$
+\State \textbf{return} $\{id, seq, c_\mathrm{kem}, \eta, c_\mathrm{aes}, \sigma\}$ \Comment{envelope for the cloud}
+\end{algorithmic}
+\end{algorithm}
+
+\textit{Signed Encoding:} $\textsc{Encode}$ outputs a fixed domain tag followed by the five fields $id$ (UTF-8), $seq$ (unsigned 64-bit, big-endian), $c_\mathrm{kem}$, $\eta$, and $c_\mathrm{aes}$, each prefixed by its 4-byte big-endian length. Length prefixes make the encoding unambiguous: two different field tuples can never produce the same signed bytes. The Stage~2 timings in Section~\ref{sec:res-cloud} were recorded with this encoding.
+
+\textit{Security Properties:} A fresh encapsulation gives each message its own key, so compromise of one message key does not expose the others. IND-CCA2 security of ML-KEM-768 is what G2 relies on, and EUF-CMA security of ML-DSA-65 over the encoded envelope is what G3 relies on. Binding the signature to $(id, seq)$ is what lets the receiver reject replays. Both hops use the 32-byte ML-KEM-768 shared secret directly as the AES-256-GCM key, with no key-derivation step and no associated data, which matches Algorithm~\ref{alg:reenc}. Identity and sequence number are authenticated by the signature, not by the AES-GCM tag. Signing the ciphertext, rather than the plaintext, stops an observer from testing guesses of a low-entropy sensor reading against a public signature. These are properties of the construction. They hold in a deployment only with authentic provisioning of the cloud public key and the gateway verification key (Section~\ref{sec:keys}). The device hop uses the same encapsulation pattern toward the gateway public key, under the device's own signature, which is what G4 relies on. The gateway still reads that plaintext, because Stage~2 re-encrypts it.
+
+\textit{Cloud Receiver:} A background thread posts each envelope over HTTPS. The gateway verifies the receiver's pinned certificate and host name. That TLS session is ordinary OpenSSL TLS and is not post-quantum, so it does not resist HNDL by itself. The signed ML-KEM envelope inside it does, and it also protects the payload from a TLS-terminating proxy or load balancer on the path. Post-quantum TLS would be an alternative to the per-message envelope and was not compared. The receiver holds the ML-KEM-768 private key, checks the ML-DSA-65 signature against a pinned gateway key, decapsulates, decrypts, and accepts the message only when its sequence number is strictly newer than the last accepted value for that device. An equal sequence number is a duplicate. An older one is a replay and is rejected. That rule would also reject a legitimate message that arrived late, so ordering matters. One gateway thread drains a first-in, first-out queue and posts one envelope at a time. It retries a failed POST (up to three attempts, with a short back-off) before it takes the next message, so a retry cannot overtake a later message. A retry of an already accepted message returns HTTP 200 as a duplicate. If the queue is full the message is dropped and logged, which leaves a gap that the receiver accepts. The sequence is therefore preserved from the gateway's MQTT callback onward. Reordering upstream of the callback, such as an MQTT QoS~1 redelivery, or a device that restarts and resets its sequence, would be rejected as a replay. No replay rejection occurred in E1--E5. The receiver in this evaluation is on the LAN. The uplink is not subjected to an active forgery or to an HNDL experiment, which is the limit already stated in G2 and G3.
+
+\subsection{Keys}
+\label{sec:keys}
+
+The device-to-gateway hop does not use a shared master secret. The gateway generates an ML-KEM-768 key pair and keeps the private key. Each device generates an ML-DSA-65 key pair and keeps the private key. The device is given only the gateway public key, and the gateway stores only that device's public key. Each public key is pinned by a SHA-256 fingerprint compared out of band. A stolen device key does not open any other device. The cloud KEM private key is created on the receiver, and the gateway signing key used on the HTTPS hop is created on the gateway. Each of those private keys stays on the machine that created it.
+
+The scheme comparison in Section~\ref{sec:res-matrix} still derives its keys from one laboratory secret, through HKDF-SHA256~\cite{rfc5869}, so both sides can reproduce a key that is already in memory. Those runs are not the live device hop. Their PQC key generation uses a deterministic SHAKE-256 stream. Encapsulation nonces and AES-GCM nonces on the live hops come from the system generator. Enrolment, hardware-backed private keys, rotation, and revocation are not in the measurement. The NIST levels name the parameter sets.
+
+\subsection{Implementation}
+
+The gateway is a Raspberry Pi~4B (BCM2711, four Cortex-A72 cores at 1.8~GHz, 4~GB LPDDR4) running Python~3.11, Mosquitto, Stage~1 (\texttt{NetfilterQueue}, \texttt{dpkt}, LightGBM), and Stage~2 (\texttt{liboqs-python}~\cite{oqs2023}, AES-GCM, Paho-MQTT). Two further Raspberry Pi~4B boards are the clients. A PC on the same Wi-Fi LAN is the HTTPS receiver. Timestamps use \texttt{time.perf\_counter\_ns()}, and logs are written on a background thread so that disk I/O stays off the timed path.
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Evaluation Methodology}
+\label{sec:method}
+
+\subsection{Classifier}
+\label{sec:training}
+
+The Stage~1 model is a 21-class LightGBM classifier on the 32 features of Section~\ref{sec:stage1}. Training uses the CICIoMT2024 Wi-Fi and MQTT rows together with local benign flow segments from the same generators used in the live runs. Those local segments are not part of the reported sessions, but they come from the same generators, so the benign flag rates reported live may be optimistic. Offline metrics use a stratified 70/30 split of the dataset's released test partition: 1,129,927 training rows and 484,255 held-out rows. The split is by row, so rows from one capture can fall on both sides. The test split is held out from training. It is not an independent capture.
+
+\subsection{Workloads}
+
+Four benign generators run on the client Pis: a steady publisher every 2~s, a mixed publisher at 1--3~s with idle gaps, a burst publisher (3--8 messages at 5~msg/s, then 5--15~s idle), and a QoS~1 subscriber to all device topics. Each publisher carries a device identifier and a monotonic sequence number. The gateway's own subscriber is infrastructure.
+
+Ten attack generators reproduce CICIoMT2024 families against the broker port: MQTT publish flood, malformed MQTT, slow connection (five held sockets), connect flood (serial and five threads), port scan, vulnerability scan, UDP flood (one and five threads), and TCP SYN flood. The publish flood sends 40 messages/s, inside the dataset's median rate for that class. The UDP floods send 500 datagrams/s, far below the dataset median of about 21,000--27,000 packets/s, because the Python NFQUEUE path cannot absorb that rate. The other generators send one event per second per thread. ICMP floods and MQTT replay are outside the live runs: ICMP has no broker port, and replay needs a recorded benign capture.
+
+\subsection{Three-Pi Runs}
+\label{sec:protocol}
+
+The gateway Pi runs Stage~1, Mosquitto, and Stage~2. Two client Pis source the workload. A PC on the same Wi-Fi LAN is the HTTPS receiver. Each session starts from a restarted broker and an empty blocklist, with $\tau = 0.5$, $\gamma = 0.3$, and $K = 2$.
+
+Five run types are each repeated three times. Means are over those repetitions.
+\begin{itemize}
+  \item \textit{E1:} Both client Pis publish only benign traffic, for 10~min, in IPS mode. Benign client addresses are allow-listed.
+  \item \textit{E2:} One client Pi stays benign. The other runs all ten attacks, each for 60~s with 20~s gaps. IDS mode.
+  \item \textit{E3:} The same traffic as E2, in IPS mode. The benign client address is allow-listed. The attacking address is not.
+  \item \textit{E4:} The ten attacks are split into two disjoint halves, one per client Pi, with benign publishers still running. IDS mode.
+  \item \textit{E5:} The same split as E4, in IPS mode. Client addresses are not allow-listed. The gateway's loopback subscriber is.
+\end{itemize}
+Connection-level block rates, Stage~1 and Stage~2 latencies, and recall with the UDP verdicts removed are computed from these sessions.
+
+Each client logs benign ports, attack-window start and end, and every benign publish. The clock offset between Pis is measured at session start. A flow from the gateway address is infrastructure. A flow from a logged benign port is benign. Any other client flow is attributed to the attack window that contains its first packet, extended by the flow timeout plus 5~s.
+
+Detection is scored per verdict. A long-lived flow is classified every 20 packets, so a busy source contributes more verdicts than a short one. Precision and recall use attack and benign-client verdicts. Infrastructure is reported separately. Where the supporting tables break recall down by family, macro-averaged recall is the unweighted mean of the ten family flag rates, so a flood with thousands of verdicts does not dominate a scan with one.
+
+Blocking is scored separately from detection. An attack connection is blocked when a block event is recorded for its client tuple. A block is effective when at least one later packet of that tuple is dropped, by the callback or by the \texttt{iptables} rule. Time to block runs from the flow's first packet to the block event. It includes collection time and classification time, and the enforcement delay is not separated out. Benign delivery is the share of successful publishes, return code 0, whose device and sequence number reach Stage~2. Packets before block are the packets of a blocked attack connection up to the verdict that blocked it. Attack packets dropped are the packets matched by a block rule or dropped in the callback for an attack tuple.
+
+\subsection{Cryptographic Measurements}
+
+Live Stage~2 cryptographic time is the sum of encapsulation, AES-GCM, and the signature on the gateway-to-cloud hop. It is not added to the Stage~1 verdict time, it does not include the device-hop open, and it does not include Wi-Fi transit or the HTTPS round trip. The fifteen live sessions sealed each benign publish on the device before Stage~2. Device-hop verification and decryption are timed separately. Receiver cryptographic time is signature verification, decapsulation, and decryption on accepted envelopes. Publish-to-accept time runs from the device's publish stamp to the receiver's accept stamp. The device and the receiver each measure their clock offset to the gateway with the median of five control-port pings (the receiver repeats this every 30~s), and both stamps are moved onto the gateway clock. The gateway also stamps each message when its MQTT callback receives it, which splits the delay into two segments: \emph{device to gateway} (publish stamp to MQTT receive, covering Wi-Fi and the broker) and \emph{gateway to receiver} (MQTT receive to accept, covering the Stage~2 handler, the queue wait, the HTTPS POST, and receiver verification and decryption). The offset error of a ping is half its round-trip asymmetry, so each segment carries that uncertainty, and a constant offset error moves delay from one segment to the other without changing the total. It is a LAN delay, not a wide-area delay.
+
+The scheme comparison times ten configurations at payloads of 5,120, 10,240, and 102,400 bytes, 600 messages each, all accepted by the gateway. Its cryptographic time is the receiving side of the gateway handler (decapsulation, decryption, and verification), which is the device-hop open of the live path, not the encapsulation and signing that Stage~2 performs. The comparison therefore says nothing about signing cost, where ML-DSA and ECDSA may differ in the other direction. Security level is the minimum NIST level of the KEM and the signature. ML-KEM, ML-DSA, Falcon, BIKE, FrodoKEM, and SLH-DSA use liboqs. ECDH and ECDSA use P-256 through OpenSSL. AES-256-GCM and ChaCha20-Poly1305 are symmetric references, not security-equivalent alternatives. The PQC handler regenerates its key pairs on every message, outside the cryptographic timer. The ECDH handler caches its static keys. That difference is why handler time and cryptographic time are reported separately, and why the choice of ML-KEM-768 + ML-DSA-65 is argued from cryptographic time at 5~KB.
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Results}
+\label{sec:results}
+
+\subsection{Offline Accuracy}
+\label{sec:res-offline}
+
+On the held-out set the 32-feature model reaches 71.5\% accuracy and 0.709 macro-F1 (Fig.~\ref{fig:offline}). Benign flows are recognized at 0.955 precision and 0.972 recall. Connection-oriented attacks stay separated: SYN floods at F1 0.96--0.98, MQTT connect floods at 0.88--0.99, port scans at 0.947. The loss sits in classes that the excluded windowing and timing columns used to separate, including UDP floods (F1 0.30--0.64) and vulnerability scan (0.306). A model on all 45 dataset columns reaches 97.85\% accuracy on a held-out set of the same size. Those extra columns cannot be computed from a live flow. Frame-length spread and TCP flag shares account for most of the split gain (37.5\% and 29.2\%), so the live model separates traffic by packet-size profile and flag mix.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_offline_per_class.png}
+\caption{Per-class precision, recall, and F1 of the 32-feature LightGBM model on the CICIoMT2024 held-out set.}
+\label{fig:offline}
+\end{figure}
+
+\subsection{Three-Pi IDS and IPS Evaluation}
+\label{sec:res-three-pi}
+
+Table~\ref{tab:three-pi} is the security result. Benign publishers run on two addresses, and attacks come from one address or from both.
+
+With both clients benign (E1), 0.3\% of benign verdicts were flagged (0.003$\pm$0.001), across eight long-lived connections in each repetition, and 0.999$\pm$0.000 of successful publishes reached Stage~2. No benign connection was blocked. Both benign addresses are allow-listed, so those attack verdicts are logged and never applied. There were no attacks, so precision and recall are undefined.
+
+When one client ran all ten attacks, IDS mode (E2) kept the UDP floods alive. Those floods produce 2,888 of about 4,114 attack verdicts (70.2\%) and are flagged on every verdict, which is why recall is high; without them, recall is 0.972$\pm$0.007. The same traffic in IPS mode (E3) cuts the floods off, leaving 12 UDP attack verdicts in each repetition (1.6\% of about 767 attack verdicts). Precision is 0.991$\pm$0.001 (0.998 in E2) because about 0.6\% of benign verdicts are flagged. Benign delivery is 1.000 and no benign connection is blocked. E3 exempts Pi~A. Macro-averaged recall falls to 0.907$\pm$0.011 because the publish flood and the malformed flow are cut off after a few verdicts. The remaining precision, recall, and F1 values are in Table~\ref{tab:three-pi}, and Table~\ref{tab:perrep} gives them for each repetition.\par
+
+Table~\ref{tab:family} gives detection by attack family, pooled over E2 and E4 (IDS) and over E3 and E5 (IPS). Every attack connection that received a verdict was flagged at least once: 2,555 connections in the IDS runs and 2,518 in the IPS runs. The weakest families by flag rate are malformed MQTT (0.90 in IDS) and the publish flood (0.97). In IPS mode the same two families fall to 0.68--0.71, because the block cuts them off after 17--19 verdicts and the early verdicts of a flow are the ambiguous ones. Those IPS rates rest on few verdicts and are coarse. Detection per connection is therefore a stronger result than detection per verdict, which the UDP floods dominate in IDS mode.
+
+Splitting the attack list across the two clients gives F1 0.995$\pm$0.003 in IDS mode (E4) and F1 0.985$\pm$0.002 in IPS mode (E5). E5 does not allow-list the client addresses. Benign delivery was 1.000$\pm$0.000, and no benign connection was blocked. E5 flagged 10 of 1,797 benign verdicts (0.6\%) over 12 benign connections in three repetitions. Zero blocks among 12 connections bounds the per-connection false-block probability only to about 24\% (Wilson 95\% interval), so E5 reports that no false block was observed under the two-verdict policy. It does not show that the rate is low, and no one-verdict run was made, so the policy is not shown to be the cause. E3 and E5 differ in both allow-listing and how the attacks are split across clients, so differences between them are not attributable to either factor alone. Precision and recall for E4 and E5 are in Table~\ref{tab:three-pi}.
+
+Table~\ref{tab:ips-block} is the IPS result. E3 blocked 79.7\% of labelled attack connections (1,000 of 1,254), and E5 blocked 78.2\% (988 of 1,264). No benign connection was blocked in E1, E3, or E5. Publish floods, malformed MQTT, and the UDP floods were blocked in every IPS run. Connect floods were blocked at 93.8\% (E3) and 96.6\% (E5) when serial, and at 95.1\% (E3) and 92.3\% (E5) with five threads. These block counts overstate protection. Connect-flood blocks fall into two groups (Fig.~\ref{fig:ttb}). Some arrive within 1~s of the first packet: 43 of 336 serial blocks and 926 of 1,603 five-thread blocks, with medians 0.05~s and 0.07~s. The rest arrive at about 10.5~s, the flow idle timeout, from the idle reaper, after the socket has closed: 293 serial and 677 five-thread blocks. Only 5 of 165 (E3) and 4 of 171 (E5) serial blocks dropped a later packet, and 310 of 810 (E3) and 273 of 793 (E5) five-thread blocks did. Overall, 336 of 1,254 attack connections (26.8\%) in E3 and 300 of 1,264 (23.7\%) in E5 were blocked \emph{and} saw a later packet dropped (Wilson 95\% intervals for blocked: 77.4--81.9\% and 75.8--80.4\%; for effective: 24.4--29.3\% and 21.5--26.2\%). Connections within a repetition are not independent, so these intervals are optimistic. The effective blocks are the long-lived floods: publish floods were blocked at a median 0.73~s, malformed MQTT at 3.1~s, and UDP floods at 0.09--0.42~s after their first packet. SYN floods and vulnerability scans were not blocked. The port scan was blocked in one E3 repetition and in none of the E5 repetitions. Each unblocked scan had already finished, so a block would have named a dead socket. All five slow-connection sockets stayed open until the attack window ended, because they never received two consecutive attack verdicts. Packets admitted before a block are the packets of the flow up to the blocking verdict, counted per blocked attack connection. Their median is 12 over all blocked connections in both E3 and E5, but that median is set by the roughly 1,000 short connect-flood connections (12 each). The long-lived floods admit more: 60 (publish flood), 40--60 (malformed MQTT), and 40 (UDP floods) packets, at least the two 20-packet verdicts that the rule requires. Separately, about 57,500 (E3) and 57,560 (E5) attack packets were dropped after blocks, summed over all blocked connections and averaged per repetition. Nearly all of them belong to the publish and UDP floods, so the two figures describe different populations. E2 and E4 log verdicts and do not block.
+
+The UDP-flood share of recall is a property of the mode: IDS sessions keep those floods alive, and IPS sessions cut them off.
+
+\begin{table}[!t]
+\centering
+\caption{Three-Pi Evaluation (Mean $\pm$ SD Over Three Repetitions). E2 and E3: One Client Runs All Attacks. E4 and E5: Attacks Split Across Two Clients. E1: Both Clients Benign. Delivery Is the Share of Benign Publishes With Return Code 0 That Reached Stage~2. Precision and Recall Are Per Verdict. In IDS Mode the UDP Floods Supply About 70\% of Attack Verdicts, and Recall Without Them Is 0.972 (E2) and 0.967 (E4). In IPS Mode They Supply About 1.6\%.}
+\label{tab:three-pi}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Run} & \textbf{Prec.} & \textbf{Recall} & \textbf{Delivery} \\
+\midrule
+E1 (IPS) & -- & -- & 0.999$\pm$0.000 \\
+E2 (IDS) & 0.998$\pm$0.001 & 0.992$\pm$0.002 & 1.000 \\
+E3 (IPS) & 0.991$\pm$0.001 & 0.987$\pm$0.007 & 1.000$\pm$0.000 \\
+E4 (IDS) & 0.999$\pm$0.000 & 0.990$\pm$0.005 & 1.000 \\
+E5 (IPS) & 0.996$\pm$0.001 & 0.974$\pm$0.003 & 1.000$\pm$0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Detection by Attack Family: Verdicts and Flag Rate, Pooled Over Three Repetitions. IDS Is E2 and E4. IPS Is E3 and E5, Where Blocking Cuts Flows Off After a Few Verdicts.}
+\label{tab:family}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Family} & \textbf{IDS} & \textbf{IPS} \\
+\midrule
+Connect flood, serial & 698 / 0.996 & 692 / 0.996 \\
+Connect flood, 5 threads & 3,509 / 0.988 & 3,429 / 0.978 \\
+Publish flood & 1,287 / 0.972 & 17 / 0.706 \\
+Malformed MQTT & 1,422 / 0.902 & 19 / 0.684 \\
+UDP flood, 1 thread & 8,473 / 1.000 & 12 / 1.000 \\
+UDP flood, 5 threads & 8,735 / 1.000 & 60 / 1.000 \\
+SYN flood & 360 / 1.000 & 358 / 1.000 \\
+Port scan & 6 / 1.000 & 7 / 1.000 \\
+Vulnerability scan & 12 / 1.000 & 12 / 1.000 \\
+Slow connection & 30 / 1.000 & 30 / 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Per-Repetition Results. Blocked and Effective Are Counts of Attack Connections Out of the Total in That Repetition (IPS Runs Only).}
+\label{tab:perrep}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Run} & \textbf{Rep.} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{Blocked} & \textbf{Effective} \\
+\midrule
+E2 & 90 & 0.997 & 0.989 & 0.993 & -- & -- \\
+E2 & 91 & 0.998 & 0.993 & 0.996 & -- & -- \\
+E2 & 92 & 0.999 & 0.992 & 0.995 & -- & -- \\
+E3 & 90 & 0.990 & 0.986 & 0.988 & 334/420 & 99/420 \\
+E3 & 91 & 0.992 & 0.995 & 0.993 & 327/409 & 100/409 \\
+E3 & 92 & 0.992 & 0.981 & 0.987 & 339/425 & 137/425 \\
+E4 & 90 & 0.999 & 0.984 & 0.991 & -- & -- \\
+E4 & 91 & 1.000 & 0.994 & 0.997 & -- & -- \\
+E4 & 92 & 0.999 & 0.992 & 0.996 & -- & -- \\
+E5 & 90 & 0.995 & 0.971 & 0.983 & 312/415 & 103/415 \\
+E5 & 91 & 0.996 & 0.976 & 0.986 & 340/423 & 101/423 \\
+E5 & 92 & 0.996 & 0.976 & 0.986 & 336/426 & 96/426 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Connection-Level Blocking on the Three-Pi IPS Runs (E3 / E5, Three Repetitions Each). Effective Means a Later Packet of the Blocked Tuple Was Dropped. Time to Block Is the Median From the Flow's First Packet. ``Closed'' Means the Unblocked Attempts Had Already Finished. ``Open'' Means the Broker Socket Stayed Up.}
+\label{tab:ips-block}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Attack family} & \textbf{Connections} & \textbf{Blocked} & \textbf{Effective} & \textbf{Time to block (s)} \\
+\midrule
+Publish flood & 3 / 3 & 3 / 3 & 3 / 3 & 0.73 / 0.72 \\
+Malformed MQTT & 3 / 3 & 3 / 3 & 3 / 3 & 3.08 / 3.14 \\
+UDP floods (both) & 18 / 18 & 18 / 18 & 15 / 17 & 0.10--0.42 \\
+Connect flood, serial & 176 / 177 & 165 / 171 & 5 / 4 & 10.5 / 10.5 \\
+Connect flood, five threads & 852 / 859 & 810 / 793 & 310 / 273 & 0.10 / 0.10 \\
+SYN flood (closed) & 178 / 180 & 0 / 0 & 0 / 0 & -- \\
+Vulnerability scan (closed) & 6 / 6 & 0 / 0 & 0 / 0 & -- \\
+Port scan (closed) & 3 / 3 & 1 / 0 & 0 / 0 & 10.1 / -- \\
+Slow connection (open) & 15 / 15 & 0 / 0 & 0 / 0 & -- \\
+\midrule
+All attack connections & 1,254 / 1,264 & 1,000 / 988 & 336 / 300 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_time_to_block.png}
+\caption{Time from a flow's first packet to its block event, for every blocked attack connection in E3 and E5 (points) with the median (bar). Connect-flood blocks form two groups: within 1~s, and at about 10.5~s from the idle reaper, after the socket has closed.}
+\label{fig:ttb}
+\end{figure}
+
+\subsection{Cloud Verification, Delivery, and Latency}
+\label{sec:res-cloud}
+
+HTTPS forwarding executes asynchronously and does not block the MQTT callback. Across the three dual-benign repetitions the receiver accepted 5,461 envelopes, 2,701 from Pi~A and 2,760 from Pi~B. Receiver cryptographic time is the ML-DSA-65 signature check, ML-KEM-768 decapsulation, and AES-256-GCM decryption. The median of those three operations was 0.211~ms. The median publish-to-accept time, with both stamps on the gateway clock, was 60~ms. Over all fifteen sessions the median publish-to-accept time was 59~ms. This is LAN delivery of the envelope. It is not a wide-area latency, and it is not an active attack on the uplink.
+
+Table~\ref{tab:segments} and Fig.~\ref{fig:delay} split that delay for all 17,038 accepted messages. The device-to-gateway segment has a median 19.4~ms and the gateway-to-receiver segment 38.9~ms. Inside the second segment, the HTTPS POST round trip is the largest part (median 33.4~ms), against 1.58~ms for the Stage~2 handler and 0.21~ms for receiver verification and decryption. The gateway opens a new connection for each POST (\texttt{urllib} without connection reuse), so that round trip includes a TCP and TLS handshake. Reusing the connection is a likely way to cut the second segment, but it was not tried. The median publish-to-accept time is similar in every run: 60.1 (E1), 59.1 (E2), 58.7 (E3), 58.3 (E4), and 58.0~ms (E5). Attacks and blocking therefore did not slow delivery of benign messages in the median, although the sessions differ in other ways and this is not a controlled comparison.
+
+\begin{table}[!t]
+\centering
+\caption{Publish-to-Accept Delay by Segment, All 17,038 Accepted Messages (ms). The Median Round Trip, Handler, and Receiver Rows Are Parts of the Second Segment, and Medians Do Not Add Exactly.}
+\label{tab:segments}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+\textbf{Segment} & \textbf{Median} & \textbf{P95} \\
+\midrule
+Device to gateway (publish to MQTT receive) & 19.4 & 42.1 \\
+Gateway to receiver (MQTT receive to accept) & 38.9 & 62.6 \\
+\quad HTTPS POST round trip & 33.4 & 52.6 \\
+\quad Stage~2 handler (median) & 1.58 & -- \\
+\quad Receiver verify and decrypt & 0.21 & 0.28 \\
+\midrule
+\textbf{Publish to accept} & \textbf{59.3} & \textbf{97.5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_delay_cdf.png}
+\caption{Cumulative distribution of the publish-to-accept delay and its two segments for all 17,038 accepted messages. Both stamps are on the gateway clock.}
+\label{fig:delay}
+\end{figure}
+
+Table~\ref{tab:delivery} follows message identifiers from the client publish log to the cloud log. The clients attempted 17,043 benign publishes, and all 17,043 were queued (return code 0). Stage~2 recorded 17,038 rows, one per identifier. The cloud accepted every one of those identifiers on the first POST. The join is HTTP 200 with reason \texttt{ok} in the gateway HTTPS log and event \texttt{accept} in the cloud log. Five queued publishes, all in E1, have no Stage~2 row: two in the first repetition, one in the second, and two in the third. E2--E5 have a Stage~2 row and an acceptance for every queued publish.
+
+
+\begin{table}[!t]
+\centering
+\caption{Message Accounting for E1--E5, Three Repetitions. Queued Publishes Have Return Code 0. Every Stage~2 Row Was a Distinct Message Identifier, Accepted on the First POST, and No Identifier Was Posted Again.}
+\label{tab:delivery}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Run} & \textbf{Attempted} & \textbf{Queued} & \textbf{Stage~2 rows} & \textbf{Accepted} \\
+\midrule
+E1 & 5,466 & 5,466 & 5,461 & 5,461 \\
+E2 & 3,760 & 3,760 & 3,760 & 3,760 \\
+E3 & 3,762 & 3,762 & 3,762 & 3,762 \\
+E4 & 2,016 & 2,016 & 2,016 & 2,016 \\
+E5 & 2,039 & 2,039 & 2,039 & 2,039 \\
+\midrule
+All & 17,043 & 17,043 & 17,038 & 17,038 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the 15 three-Pi sessions, Stage~1 recorded 51,874 verdicts. The median inspection time was 3.07~ms (P95 5.84~ms) on the 49,469 verdicts that recorded an inspection time. Inspection time runs from a packet's arrival in the queue callback to its verdict. The other 2,405 verdicts, 2,126 of them attack verdicts, were produced by the idle-flow reaper, which classifies a flow without a triggering packet, so the logger records no inspection time for them. The median therefore describes packet-triggered verdicts only. Classification time (feature extraction, inference, and decision) is recorded for all 51,874 verdicts, with a median 2.64~ms (P95 4.95~ms) overall and 2.72~ms (P95 5.03~ms) for the reaper verdicts, so the omission does not hide a slower path. Inference alone has a median 1.02~ms. Stage~2's 17,038 rows were opened as device-hop envelopes first, at a median 1.05~ms. Re-encryption then took a median 1.43~ms, and the full handler a median 1.58~ms. These are separate processing costs. They are not added to the 0.211~ms receiver cryptographic time, and they do not include Wi-Fi transit or the HTTPS round trip. Against publish intervals of seconds they meet G5. The uplink grows by a fixed 4,425~B per message (ML-KEM ciphertext, ML-DSA signature, nonce, and GCM tag), paid on the gateway-to-cloud hop, not by the device.
+
+\subsection{Receiving-Side Scheme Comparison}
+\label{sec:res-matrix}
+
+Table~\ref{tab:matrix} and Fig.~\ref{fig:matrix} support the choice of ML-KEM-768 + ML-DSA-65 on the live path, but it times the receiving side only (decapsulation, decryption, and verification), so it is supporting evidence and not a full selection argument. At a 5~KB payload, ML-KEM paired with ML-DSA or Falcon needs 0.56--0.77~ms of cryptographic time, 36--53\% less than ECDH+ECDSA at 1.21~ms. The gap is the key establishment: ML-KEM decapsulation takes 0.13--0.19~ms, against 0.62~ms for the P-256 ECDH timer.
+
+ML-KEM-768 + ML-DSA-65 is the NIST Level~3 point in that set. Its cryptographic time is 0.772~ms and its handler, which regenerates the PQC key pair on every message, is 2.32~ms. ML-KEM-512 + ML-DSA-44 is faster (0.562~ms) and only Level~1. Falcon-512 matches the cryptographic time (0.572~ms) and produces the smallest post-quantum message (9,253~B, against 13,216~B for the Level~3 pair), but the handler takes 22.5~ms because the key pair is rebuilt per message. SLH-DSA, FrodoKEM, and BIKE miss a realtime budget: cryptographic time from 1.72~ms to 36.6~ms, and handler time from 36.9~ms to 193~ms.
+
+The cost grows with payload size, and the ordering does not change. At 10~KB the ML-KEM pairings with ML-DSA or Falcon need 0.70--0.87~ms against 1.35~ms for ECDH+ECDSA. At 100~KB they need 3.14--3.50~ms against 3.73~ms, and ML-KEM-768 + ML-DSA-65 costs 1.9$\times$ an AES-256-GCM-only reference. The live gateway therefore uses ML-KEM-768 + ML-DSA-65: Level~3, under a millisecond of cryptography at 5~KB, and a handler of a few milliseconds on the Pi. A cached key would be required before Falcon or SLH-DSA could be reconsidered. A key-cached PQC handler was not measured. AES-only already expands a 5,120-byte payload to 7,314~B; the Level~3 envelope is 13,216~B.
+
+\begin{table*}[!t]
+\centering
+\caption{Gateway Receiving-Side Cost per Message (Median, ms, $N = 600$ per Payload). Crypto = Decapsulation + Decryption + Verification. Handler Includes Per-Message PQC Key Regeneration. Classical Static Keys Are Cached. $L$ Is the Minimum NIST Level of the Pair. Decap and Verify Are at 5~KB.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c r r r r r r r r r}
+\toprule
+ & & & & \multicolumn{3}{c}{\textbf{Crypto}} & \multicolumn{2}{c}{\textbf{Handler}} & \multicolumn{2}{c}{\textbf{Bytes}} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+\textbf{Scheme} & \textbf{L} & \textbf{Decap} & \textbf{Verify} & \textbf{5~KB} & \textbf{10~KB} & \textbf{100~KB} & \textbf{5~KB} & \textbf{100~KB} & \textbf{5~KB} & \textbf{100~KB} \\
+\midrule
+ChaCha20-Poly1305           & -- & --    & --    & 0.073 & 0.092 & 0.424  & 0.403   & 2.371   & 7,327  & 137,037 \\
+AES-256-GCM                 & -- & --    & --    & 0.143 & 0.232 & 1.861  & 0.474   & 3.829   & 7,314  & 137,024 \\
+ECDH + ECDSA P-256          & -- & 0.621 & 0.453 & 1.206 & 1.346 & 3.725  & 1.587   & 5.629   & 7,577  & 137,287 \\
+\midrule
+ML-KEM-512 + ML-DSA-44      & 1  & 0.130 & 0.260 & 0.562 & 0.714 & 3.283  & 1.852   & 6.177   & 11,604 & 141,314 \\
+ML-KEM-512 + Falcon-512     & 1  & 0.129 & 0.279 & 0.572 & 0.699 & 3.140  & 22.472  & 25.954  & 9,253  & 138,963 \\
+ML-KEM-768 + ML-DSA-65      & 3  & 0.194 & 0.433 & 0.772 & 0.867 & 3.497  & 2.321   & 6.603   & 13,216 & 142,926 \\
+ML-KEM-768 + SLH-DSA-128s   & 1  & 0.167 & 1.363 & 1.723 & 1.872 & 4.458  & 156.515 & 161.630 & 19,293 & 149,003 \\
+FrodoKEM-640 + ML-DSA-65    & 1  & 17.600 & 0.345 & 18.107 & 18.216 & 20.398 & 36.927 & 40.659 & 24,774 & 154,484 \\
+FrodoKEM-640 + SLH-DSA-128s & 1  & 17.859 & 1.374 & 19.410 & 19.542 & 21.858 & 193.054 & 196.846 & 30,851 & 160,561 \\
+BIKE-L1 + ML-DSA-44         & 1  & 36.126 & 0.248 & 36.550 & 36.670 & 39.093 & 81.711  & 85.673  & 12,677 & 142,387 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_scheme_matrix.png}
+\caption{Gateway receiving-side cryptographic latency and serialized message size for the ten configurations. The live scheme is ML-KEM-768 + ML-DSA-65.}
+\label{fig:matrix}
+\end{figure*}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Discussion}
+\label{sec:discussion}
+
+Stage~1 and Stage~2 answer different adversaries and are independent in cost: the verdict path runs in a different process from the Stage~2 handler, and the HTTPS post does not block the MQTT callback. Confidentiality of the envelope does not depend on the classifier being right, because a missed attack is still re-encrypted if the subscriber receives it. Blocking suppresses later packets of a connection, and messages admitted before enforcement may already have reached Stage~2.
+
+The central measurement result is the gap between blocking and protection. A block rate near 79\% suggests broad protection, but most blocks were applied to connect-flood connections that had already closed. The connections that matter for broker load, the long-lived floods, were cut off within 0.1--3.1~s after 40--60 of their packets had been admitted. Reporting only block counts would have hidden this, so effective-block accounting is part of the method and not a detail.
+
+The delay breakdown shows where time goes (Section~\ref{sec:res-cloud}). Device-hop opening, re-encryption, and receiver verification together take under 3~ms, while the HTTPS round trip takes a median 33~ms of the 59~ms publish-to-accept delay. The gateway opens a new TLS connection for every POST, so the handshake is paid per message. For these payloads the transport, not the post-quantum cryptography, dominates, and connection reuse is the obvious first change.
+
+The client-share rule is intended to keep the gateway subscriber alive. The broker copies published payloads to every subscriber, so a flow classifier sees the attack on the subscriber's connection, and blocking that connection would remove Stage~2's input. The subscriber was never blocked in these runs, but no run without the rule was made, so its effect is not measured.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\textit{Detection and blocking.}
+A block requires two consecutive attack verdicts because a benign MQTT session is long-lived and is classified every 20 packets, so the first false verdict should not cut it off. The same rule leaves some attacks uncut. A SYN flood attempt is classified once, on FIN or RST, and the socket is already gone. Most connect-flood connections reach a second verdict only after the socket has closed. A slow-connection socket holds a broker connection but sends too little to reach a second 20-packet verdict, so the idle reaper classifies it once and leaves it open. All five such sockets behaved this way in every E3 and E5 run. A policy that blocked on one idle verdict, or on hold time, would cover them, but it would also block a benign session on its first false verdict, and the exempt benign publishers in E1 and E3 do not measure that trade-off. Blocks are per tuple and do not expire, so a reconnecting attacker is not stopped. The UDP floods run at 500 datagrams/s rather than the dataset median of 21,000--27,000 because the Python NFQUEUE path cannot absorb that rate and still classify. The offline accuracy is 71.5\% on a row split of one dataset partition, and the training data include benign flows from the generators used live. An attacker who coaxes the broker into sending most of the payload bytes can fall below the client-share threshold.
+
+\textit{Evidence and measurement.}
+Only 12 benign connections were exposed to blocking (E5), and no one-verdict or no-client-share run was made, so no causal claim about those rules is supported. E3 and E5 differ in two factors, and each configuration has three repetitions. Broker and gateway CPU, memory, and connection load were not recorded, so G1 rests on blocked connections and dropped packets. No baseline such as \texttt{iptables} rate limiting, a Mosquitto connection limit, or a post-quantum TLS link to the cloud was run. The two delay segments depend on clock offsets measured by ping, so the split between them is less certain than their sum. Five queued E1 publishes never reached Stage~2, and 2,405 verdicts, mostly from the idle reaper, have no inspection time (Section~\ref{sec:res-cloud}).
+
+\textit{Cryptography and keys.}
+The scheme comparison is a single run of 600 messages per configuration and payload, covers the receiving side only, regenerates PQC keys per message while caching classical ones, and derives its keys from one laboratory secret so that it can be reproduced. The live hops use independent keys (Section~\ref{sec:keys}), with enrolment out of band. The gateway sees device plaintext because Stage~2 re-encrypts it. The evaluation shows that the receiver decapsulates and verifies envelopes. It does not record the uplink and attempt a later break, and it does not run an active forgery campaign.
+
+\textit{Scope.}
+The testbed is three Pis and one PC on one Wi-Fi LAN. Energy is not reported, because a joules-per-message figure would depend on the CPU governor, the Wi-Fi radio between publishes, and interpreter overhead, none of which was held fixed. ICMP floods and MQTT replay are outside the runs. Adversarial inputs shaped to look benign were not evaluated.
+
+% ═════════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:conclusion}
+
+A Raspberry Pi MQTT gateway can classify live flows in the packet path and re-encrypt the messages its subscriber receives. Across five configurations, every attack connection that received a verdict was flagged, per-verdict F1 was 0.985--0.995, and benign delivery was 0.999--1.000 with no benign connection blocked, although only 12 benign connections were exposed to blocking. The main finding is that blocking protects less than block counts suggest: 79.7\% and 78.2\% of attack connections were blocked, but only 26.8\% and 23.7\% saw a packet dropped afterwards. Long-lived floods were cut off within 0.1--3.1~s. Connect floods were mostly blocked after they had closed, and SYN floods and slow connections were not blocked. Stage~1 inspection (3.07~ms), device-hop opening (1.05~ms), re-encryption (1.43~ms), and receiver verification (0.21~ms) are small next to a 59~ms publish-to-accept delay that the HTTPS round trip dominates. The receiving-side benchmark supports ML-KEM-768 + ML-DSA-65 as the Level~3 scheme, but it does not cover signing. Future work is a control for single-verdict sockets and for reconnecting attackers, UDP floods at dataset rate, a comparison of signing and encapsulation cost, broker resource measurements against a rate-limiting baseline, and connection reuse on the uplink.
+
+\appendix[Abbreviations]
+\label{sec:abbr}
+
+The following abbreviations are used in this article.
+
+{\footnotesize
+\begin{tabular}{@{}p{2.15cm}p{5.55cm}@{}}
+AES-GCM  & Advanced Encryption Standard, Galois/Counter Mode \\
+ECDH     & elliptic-curve Diffie--Hellman \\
+ECDSA    & elliptic-curve digital signature algorithm \\
+HKDF     & HMAC-based key derivation function \\
+HNDL     & harvest now, decrypt later \\
+HTTPS    & Hypertext Transfer Protocol Secure \\
+IDS      & intrusion detection system \\
+IPS      & intrusion prevention system \\
+KEM      & key-encapsulation mechanism \\
+LAN      & local-area network \\
+ML-DSA   & module-lattice-based digital signature algorithm \\
+ML-KEM   & module-lattice-based key-encapsulation mechanism \\
+MQTT     & Message Queuing Telemetry Transport \\
+NFQUEUE  & Netfilter queue \\
+NIST     & National Institute of Standards and Technology \\
+PQC      & post-quantum cryptography \\
+SLH-DSA  & stateless hash-based digital signature algorithm \\
+TCP      & Transmission Control Protocol \\
+TLS      & Transport Layer Security \\
+UDP      & User Datagram Protocol \\
+\end{tabular}
+}
+
+\bibliographystyle{IEEEtran}
+\bibliography{bib/references_journal}
+
+\end{document}

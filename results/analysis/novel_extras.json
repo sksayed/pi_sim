@@ -1,0 +1,1360 @@
+{
+ "fanout": {
+  "E1": {
+   "by_role": {
+    "client subscriber": {
+     "in": {
+      "verdicts": 0,
+      "raw_attack_rate": null,
+      "final_attack_rate": null
+     },
+     "out": {
+      "verdicts": 4043,
+      "raw_attack_rate": 0.0017313875834776156,
+      "final_attack_rate": 0.0002473410833539451
+     }
+    },
+    "publisher": {
+     "in": {
+      "verdicts": 0,
+      "raw_attack_rate": null,
+      "final_attack_rate": null
+     },
+     "out": {
+      "verdicts": 2662,
+      "raw_attack_rate": 0.007137490608564989,
+      "final_attack_rate": 0.007137490608564989
+     }
+    },
+    "gateway subscriber": {
+     "in": {
+      "verdicts": 0,
+      "raw_attack_rate": null,
+      "final_attack_rate": null
+     },
+     "out": {
+      "verdicts": 701,
+      "raw_attack_rate": 0.0028530670470756064,
+      "final_attack_rate": 0.0014265335235378032
+     }
+    }
+   },
+   "subscriber_raw_attack_by_family": {},
+   "forwarded_to_gateway_subscriber_per_session": [
+    {
+     "publish_flood": 0,
+     "malformed": 0
+    },
+    {
+     "publish_flood": 0,
+     "malformed": 0
+    },
+    {
+     "publish_flood": 0,
+     "malformed": 0
+    }
+   ],
+   "benign_conns_without_logged_role": 0
+  },
+  "E2": {
+   "by_role": {
+    "gateway subscriber": {
+     "in": {
+      "verdicts": 1068,
+      "raw_attack_rate": 0.38670411985018727,
+      "final_attack_rate": 0.0
+     },
+     "out": {
+      "verdicts": 100,
+      "raw_attack_rate": 0.03,
+      "final_attack_rate": 0.03
+     }
+    },
+    "attack": {
+     "in": {
+      "verdicts": 12288,
+      "raw_attack_rate": 0.99462890625,
+      "final_attack_rate": 0.9916178385416666
+     },
+     "out": {
+      "verdicts": 54,
+      "raw_attack_rate": 1.0,
+      "final_attack_rate": 1.0
+     }
+    },
+    "client subscriber": {
+     "in": {
+      "verdicts": 2273,
+      "raw_attack_rate": 0.3682358117025957,
+      "final_attack_rate": 0.0
+     },
+     "out": {
+      "verdicts": 280,
+      "raw_attack_rate": 0.0035714285714285713,
+      "final_attack_rate": 0.0035714285714285713
+     }
+    },
+    "publisher": {
+     "in": {
+      "verdicts": 1481,
+      "raw_attack_rate": 0.010803511141120865,
+      "final_attack_rate": 0.010803511141120865
+     },
+     "out": {
+      "verdicts": 370,
+      "raw_attack_rate": 0.021621621621621623,
+      "final_attack_rate": 0.021621621621621623
+     }
+    }
+   },
+   "subscriber_raw_attack_by_family": {
+    "connect_flood": {
+     "verdicts": 158,
+     "raw_attack_rate": 0.006329113924050633
+    },
+    "connect_flood_ddos": {
+     "verdicts": 154,
+     "raw_attack_rate": 0.0
+    },
+    "flood": {
+     "verdicts": 1358,
+     "raw_attack_rate": 0.5736377025036818
+    },
+    "malformed": {
+     "verdicts": 722,
+     "raw_attack_rate": 0.6509695290858726
+    },
+    "port_scan": {
+     "verdicts": 164,
+     "raw_attack_rate": 0.0
+    },
+    "slowloris": {
+     "verdicts": 154,
+     "raw_attack_rate": 0.0
+    },
+    "syn_flood": {
+     "verdicts": 155,
+     "raw_attack_rate": 0.0
+    },
+    "udp_flood": {
+     "verdicts": 156,
+     "raw_attack_rate": 0.0
+    },
+    "udp_flood_ddos": {
+     "verdicts": 157,
+     "raw_attack_rate": 0.0
+    },
+    "vul_scan": {
+     "verdicts": 163,
+     "raw_attack_rate": 0.0
+    }
+   },
+   "forwarded_to_gateway_subscriber_per_session": [
+    {
+     "publish_flood": 2254,
+     "malformed": 60
+    },
+    {
+     "publish_flood": 2166,
+     "malformed": 60
+    },
+    {
+     "publish_flood": 2162,
+     "malformed": 60
+    }
+   ],
+   "benign_conns_without_logged_role": 0
+  },
+  "E4": {
+   "by_role": {
+    "attack": {
+     "in": {
+      "verdicts": 12180,
+      "raw_attack_rate": 0.9913793103448276,
+      "final_attack_rate": 0.990311986863711
+     },
+     "out": {
+      "verdicts": 10,
+      "raw_attack_rate": 1.0,
+      "final_attack_rate": 1.0
+     }
+    },
+    "gateway subscriber": {
+     "in": {
+      "verdicts": 895,
+      "raw_attack_rate": 0.4491620111731844,
+      "final_attack_rate": 0.0
+     },
+     "out": {
+      "verdicts": 40,
+      "raw_attack_rate": 0.05,
+      "final_attack_rate": 0.05
+     }
+    },
+    "client subscriber": {
+     "in": {
+      "verdicts": 1814,
+      "raw_attack_rate": 0.4503858875413451,
+      "final_attack_rate": 0.0
+     },
+     "out": {
+      "verdicts": 105,
+      "raw_attack_rate": 0.009523809523809525,
+      "final_attack_rate": 0.0
+     }
+    },
+    "publisher": {
+     "in": {
+      "verdicts": 854,
+      "raw_attack_rate": 0.00702576112412178,
+      "final_attack_rate": 0.00585480093676815
+     },
+     "out": {
+      "verdicts": 137,
+      "raw_attack_rate": 0.0364963503649635,
+      "final_attack_rate": 0.0364963503649635
+     }
+    }
+   },
+   "subscriber_raw_attack_by_family": {
+    "connect_flood": {
+     "verdicts": 22,
+     "raw_attack_rate": 0.0
+    },
+    "connect_flood_ddos": {
+     "verdicts": 157,
+     "raw_attack_rate": 0.006369426751592357
+    },
+    "flood": {
+     "verdicts": 1807,
+     "raw_attack_rate": 0.612617598229109
+    },
+    "malformed": {
+     "verdicts": 190,
+     "raw_attack_rate": 0.5842105263157895
+    },
+    "port_scan": {
+     "verdicts": 21,
+     "raw_attack_rate": 0.0
+    },
+    "slowloris": {
+     "verdicts": 154,
+     "raw_attack_rate": 0.0
+    },
+    "syn_flood": {
+     "verdicts": 23,
+     "raw_attack_rate": 0.0
+    },
+    "udp_flood": {
+     "verdicts": 21,
+     "raw_attack_rate": 0.0
+    },
+    "udp_flood_ddos": {
+     "verdicts": 152,
+     "raw_attack_rate": 0.0
+    },
+    "vul_scan": {
+     "verdicts": 162,
+     "raw_attack_rate": 0.0
+    }
+   },
+   "forwarded_to_gateway_subscriber_per_session": [
+    {
+     "publish_flood": 1906,
+     "malformed": 60
+    },
+    {
+     "publish_flood": 2321,
+     "malformed": 60
+    },
+    {
+     "publish_flood": 2323,
+     "malformed": 60
+    }
+   ],
+   "benign_conns_without_logged_role": 0
+  },
+  "client_share": {
+   "attack_raw_flags": {
+    "n": 24361,
+    "median": 1.0,
+    "p05": 0.3333,
+    "share_below_0.3": 0.0020524609006198433
+   },
+   "subscriber_raw_flags": {
+    "n": 2476,
+    "median": 0.0,
+    "p95": 0.0,
+    "share_at_or_above_0.3": 0.0024232633279483036
+   }
+  }
+ },
+ "prevention": {
+  "E3": {
+   "attack_conns": 1254,
+   "block_recall": 0.7974481658692185,
+   "effective_block_rate": 0.2679425837320574,
+   "effective_share_of_blocks": 0.336,
+   "prevented_packet_share": 0.9578917858144098,
+   "reply_reduction": 0.6926198177006763,
+   "residual_attack_pkts_per_run": 2753.6666666666665,
+   "time_to_effective_block_median_s": 0.07713210582733154,
+   "time_to_effective_block_p95_s": 0.4187670350074768,
+   "pkts_admitted_before_effective_block_median": 6.0,
+   "benign_conns": 12,
+   "benign_conns_blocked": 0,
+   "benign_delivery_mean": 1.0
+  },
+  "E5": {
+   "attack_conns": 1264,
+   "block_recall": 0.7816455696202531,
+   "effective_block_rate": 0.23734177215189872,
+   "effective_share_of_blocks": 0.30364372469635625,
+   "prevented_packet_share": 0.9577138025613,
+   "reply_reduction": 0.693663005814295,
+   "residual_attack_pkts_per_run": 2734.0,
+   "time_to_effective_block_median_s": 0.07648253440856934,
+   "time_to_effective_block_p95_s": 0.4106389999389649,
+   "pkts_admitted_before_effective_block_median": 6.0,
+   "benign_conns": 12,
+   "benign_conns_blocked": 0,
+   "benign_delivery_mean": 1.0
+  }
+ },
+ "escalation": {
+  "grid": [
+   {
+    "run": "E3",
+    "N": 2,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 254.0
+     },
+     {
+      "10.82.71.20": 251.1
+     },
+     {
+      "10.82.71.20": 251.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 400.6666666666667,
+    "attack_pkts_newly_stopped_per_run": 2576.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 177.66666666666652,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "connect_flood": {
+      "conns": 145,
+      "pkts": 994
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 2,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 254.0
+     },
+     {
+      "10.82.71.20": 251.1
+     },
+     {
+      "10.82.71.20": 251.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 400.6666666666667,
+    "attack_pkts_newly_stopped_per_run": 2576.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 177.66666666666652,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "connect_flood": {
+      "conns": 145,
+      "pkts": 994
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 5,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 258.0
+     },
+     {
+      "10.82.71.20": 253.9
+     },
+     {
+      "10.82.71.20": 253.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 398.0,
+    "attack_pkts_newly_stopped_per_run": 2558.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 195.66666666666652,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 137,
+      "pkts": 940
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 5,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 258.0
+     },
+     {
+      "10.82.71.20": 253.9
+     },
+     {
+      "10.82.71.20": 253.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 398.0,
+    "attack_pkts_newly_stopped_per_run": 2558.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 195.66666666666652,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 137,
+      "pkts": 940
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 10,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 263.1
+     },
+     {
+      "10.82.71.20": 258.9
+     },
+     {
+      "10.82.71.20": 257.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 393.6666666666667,
+    "attack_pkts_newly_stopped_per_run": 2528.6666666666665,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 225.0,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 124,
+      "pkts": 852
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 10,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 263.1
+     },
+     {
+      "10.82.71.20": 258.9
+     },
+     {
+      "10.82.71.20": 257.4
+     }
+    ],
+    "attack_conns_dropped_per_run": 393.6666666666667,
+    "attack_pkts_newly_stopped_per_run": 2528.6666666666665,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 225.0,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 124,
+      "pkts": 852
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 20,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 272.4
+     },
+     {
+      "10.82.71.20": 273.0
+     },
+     {
+      "10.82.71.20": 268.3
+     }
+    ],
+    "attack_conns_dropped_per_run": 382.0,
+    "attack_pkts_newly_stopped_per_run": 2450.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 303.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 89,
+      "pkts": 616
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E3",
+    "N": 20,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 272.4
+     },
+     {
+      "10.82.71.20": 273.0
+     },
+     {
+      "10.82.71.20": 268.3
+     }
+    ],
+    "attack_conns_dropped_per_run": 382.0,
+    "attack_pkts_newly_stopped_per_run": 2450.0,
+    "residual_attack_pkts_before": 2753.6666666666665,
+    "residual_attack_pkts_after": 303.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 852,
+      "pkts": 5628
+     },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
+     "connect_flood": {
+      "conns": 89,
+      "pkts": 616
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 2,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 93.6
+     },
+     {
+      "10.82.71.20": 85.5
+     },
+     {
+      "10.82.71.20": 88.1
+     }
+    ],
+    "attack_conns_dropped_per_run": 113.66666666666667,
+    "attack_pkts_newly_stopped_per_run": 519.6666666666666,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 2214.3333333333335,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "connect_flood": {
+      "conns": 155,
+      "pkts": 1067
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 2,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 93.6,
+      "10.82.71.15": 182.7
+     },
+     {
+      "10.82.71.20": 85.5,
+      "10.82.71.15": 183.5
+     },
+     {
+      "10.82.71.20": 88.1,
+      "10.82.71.15": 183.5
+     }
+    ],
+    "attack_conns_dropped_per_run": 398.6666666666667,
+    "attack_pkts_newly_stopped_per_run": 2550.0,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 184.0,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 834,
+      "pkts": 5473
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "connect_flood": {
+      "conns": 155,
+      "pkts": 1067
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 5,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 96.6
+     },
+     {
+      "10.82.71.20": 88.6
+     },
+     {
+      "10.82.71.20": 95.6
+     }
+    ],
+    "attack_conns_dropped_per_run": 109.33333333333333,
+    "attack_pkts_newly_stopped_per_run": 490.3333333333333,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 2243.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "connect_flood": {
+      "conns": 142,
+      "pkts": 979
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 5,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 96.6,
+      "10.82.71.15": 182.7
+     },
+     {
+      "10.82.71.20": 88.6,
+      "10.82.71.15": 184.5
+     },
+     {
+      "10.82.71.20": 95.6,
+      "10.82.71.15": 184.5
+     }
+    ],
+    "attack_conns_dropped_per_run": 391.0,
+    "attack_pkts_newly_stopped_per_run": 2500.0,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 234.0,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 824,
+      "pkts": 5411
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "connect_flood": {
+      "conns": 142,
+      "pkts": 979
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 10,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 101.6
+     },
+     {
+      "10.82.71.20": 100.2
+     },
+     {
+      "10.82.71.20": 103.6
+     }
+    ],
+    "attack_conns_dropped_per_run": 101.33333333333333,
+    "attack_pkts_newly_stopped_per_run": 435.3333333333333,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 2298.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "connect_flood": {
+      "conns": 118,
+      "pkts": 814
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 10,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 101.6,
+      "10.82.71.15": 183.7
+     },
+     {
+      "10.82.71.20": 100.2,
+      "10.82.71.15": 185.6
+     },
+     {
+      "10.82.71.20": 103.6,
+      "10.82.71.15": 185.6
+     }
+    ],
+    "attack_conns_dropped_per_run": 378.0,
+    "attack_pkts_newly_stopped_per_run": 2412.3333333333335,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 321.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 809,
+      "pkts": 5313
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "connect_flood": {
+      "conns": 118,
+      "pkts": 814
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 20,
+    "protect": true,
+    "escalated_ips": [
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 113.7
+     },
+     {
+      "10.82.71.20": 111.2
+     },
+     {
+      "10.82.71.20": 113.7
+     }
+    ],
+    "attack_conns_dropped_per_run": 90.66666666666667,
+    "attack_pkts_newly_stopped_per_run": 361.3333333333333,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 2372.6666666666665,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "connect_flood": {
+      "conns": 86,
+      "pkts": 592
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   },
+   {
+    "run": "E5",
+    "N": 20,
+    "protect": false,
+    "escalated_ips": [
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ],
+     [
+      "10.82.71.15",
+      "10.82.71.20"
+     ]
+    ],
+    "escalated_after_s": [
+     {
+      "10.82.71.20": 113.7,
+      "10.82.71.15": 186.8
+     },
+     {
+      "10.82.71.20": 111.2,
+      "10.82.71.15": 188.7
+     },
+     {
+      "10.82.71.20": 113.7,
+      "10.82.71.15": 191.7
+     }
+    ],
+    "attack_conns_dropped_per_run": 347.3333333333333,
+    "attack_pkts_newly_stopped_per_run": 2208.6666666666665,
+    "residual_attack_pkts_before": 2734.0,
+    "residual_attack_pkts_after": 525.3333333333335,
+    "benign_conns_dropped": 0,
+    "infra_conns_dropped": 0,
+    "by_family_total": {
+     "connect_flood_ddos": {
+      "conns": 749,
+      "pkts": 4924
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
+     },
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
+     },
+     "connect_flood": {
+      "conns": 86,
+      "pkts": 592
+     },
+     "udp_flood_ddos": {
+      "conns": 15,
+      "pkts": 600
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
+     "port_scan": {
+      "conns": 3,
+      "pkts": 12
+     }
+    }
+   }
+  ]
+ },
+ "context": {
+  "E1": {
+   "benign-only address": {
+    "clear": 4184,
+    "watch": 1277,
+    "n": 5461,
+    "hostile_share": 0.0,
+    "watch_share": 0.23383995605200514
+   }
+  },
+  "E2": {
+   "benign-only address": {
+    "clear": 2507,
+    "watch": 1253,
+    "n": 3760,
+    "hostile_share": 0.0,
+    "watch_share": 0.33324468085106385
+   }
+  },
+  "E3": {
+   "benign-only address": {
+    "clear": 2788,
+    "watch": 974,
+    "n": 3762,
+    "hostile_share": 0.0,
+    "watch_share": 0.25890483785220625
+   }
+  },
+  "E4": {
+   "shared address (also attacking)": {
+    "clear": 181,
+    "watch": 1835,
+    "n": 2016,
+    "hostile_share": 0.0,
+    "watch_share": 0.910218253968254
+   }
+  },
+  "E5": {
+   "shared address (also attacking)": {
+    "clear": 409,
+    "hostile": 1074,
+    "watch": 556,
+    "n": 2039,
+    "hostile_share": 0.5267287886218734,
+    "watch_share": 0.27268268759195685
+   }
+  }
+ }
+}

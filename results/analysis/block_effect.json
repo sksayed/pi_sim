@@ -1,0 +1,168 @@
+{
+  "E3": {
+    "families": {
+      "connect_flood": {
+        "conns": 176,
+        "blocked": 165,
+        "effective": 5,
+        "ttb_median_s": 10.454997539520264,
+        "ttb_p95_s": 10.979407787322998
+      },
+      "connect_flood_ddos": {
+        "conns": 852,
+        "blocked": 810,
+        "effective": 310,
+        "ttb_median_s": 0.09544205665588379,
+        "ttb_p95_s": 10.824193239212036
+      },
+      "flood": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 0.7332518100738525,
+        "ttb_p95_s": 0.7332518100738525
+      },
+      "malformed": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 3.079542398452759,
+        "ttb_p95_s": 3.079542398452759
+      },
+      "port_scan": {
+        "conns": 3,
+        "blocked": 1,
+        "effective": 0,
+        "ttb_median_s": 10.093945980072021,
+        "ttb_p95_s": 10.093945980072021
+      },
+      "slowloris": {
+        "conns": 15,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      },
+      "syn_flood": {
+        "conns": 178,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      },
+      "udp_flood": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 0.09651637077331543,
+        "ttb_p95_s": 0.09651637077331543
+      },
+      "udp_flood_ddos": {
+        "conns": 15,
+        "blocked": 15,
+        "effective": 12,
+        "ttb_median_s": 0.4183320999145508,
+        "ttb_p95_s": 0.43762636184692383
+      },
+      "vul_scan": {
+        "conns": 6,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      }
+    },
+    "total": {
+      "conns": 1254,
+      "blocked": 1000,
+      "effective": 336
+    },
+    "benign_conns": 12,
+    "benign_verdicts": 3292,
+    "benign_flagged": 20,
+    "benign_blocked": 0
+  },
+  "E5": {
+    "families": {
+      "connect_flood": {
+        "conns": 177,
+        "blocked": 171,
+        "effective": 4,
+        "ttb_median_s": 10.473191499710083,
+        "ttb_p95_s": 10.988346099853516
+      },
+      "connect_flood_ddos": {
+        "conns": 859,
+        "blocked": 793,
+        "effective": 273,
+        "ttb_median_s": 0.095977783203125,
+        "ttb_p95_s": 10.881214141845703
+      },
+      "flood": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 0.7243633270263672,
+        "ttb_p95_s": 0.7243633270263672
+      },
+      "malformed": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 3.135420799255371,
+        "ttb_p95_s": 3.135420799255371
+      },
+      "port_scan": {
+        "conns": 3,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      },
+      "slowloris": {
+        "conns": 15,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      },
+      "syn_flood": {
+        "conns": 180,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      },
+      "udp_flood": {
+        "conns": 3,
+        "blocked": 3,
+        "effective": 3,
+        "ttb_median_s": 0.09392714500427246,
+        "ttb_p95_s": 0.09392714500427246
+      },
+      "udp_flood_ddos": {
+        "conns": 15,
+        "blocked": 15,
+        "effective": 14,
+        "ttb_median_s": 0.41614818572998047,
+        "ttb_p95_s": 0.43321681022644043
+      },
+      "vul_scan": {
+        "conns": 6,
+        "blocked": 0,
+        "effective": 0,
+        "ttb_median_s": null,
+        "ttb_p95_s": null
+      }
+    },
+    "total": {
+      "conns": 1264,
+      "blocked": 988,
+      "effective": 300
+    },
+    "benign_conns": 12,
+    "benign_verdicts": 1797,
+    "benign_flagged": 10,
+    "benign_blocked": 0
+  }
+}

@@ -1,0 +1,3929 @@
+{
+ "outcomes": {
+  "E1": {
+   "by_kind": {
+    "benign": {
+     "blocked": 0,
+     "flagged_not_blocked": 11,
+     "classified_never_flagged": 13,
+     "unclassified": 0
+    },
+    "infrastructure": {
+     "blocked": 0,
+     "flagged_not_blocked": 1,
+     "classified_never_flagged": 2,
+     "unclassified": 0
+    }
+   },
+   "by_family": {},
+   "block_confusion": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 0,
+    "TN": 24,
+    "block_recall": null,
+    "block_precision": null
+   },
+   "detect_confusion": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 11,
+    "TN": 13
+   }
+  },
+  "E2": {
+   "by_kind": {
+    "infrastructure": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "attack": {
+     "blocked": 0,
+     "flagged_not_blocked": 1269,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "benign": {
+     "blocked": 0,
+     "flagged_not_blocked": 8,
+     "classified_never_flagged": 4,
+     "unclassified": 0
+    }
+   },
+   "by_family": {
+    "connect_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 177,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "connect_flood_ddos": {
+     "blocked": 0,
+     "flagged_not_blocked": 866,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "malformed": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "port_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "slowloris": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "syn_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 178,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood_ddos": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "vul_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "detect_confusion": {
+    "TP": 1269,
+    "FN": 0,
+    "FP": 8,
+    "TN": 4
+   }
+  },
+  "E3": {
+   "by_kind": {
+    "infrastructure": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "benign": {
+     "blocked": 0,
+     "flagged_not_blocked": 8,
+     "classified_never_flagged": 4,
+     "unclassified": 0
+    },
+    "attack": {
+     "blocked": 1000,
+     "flagged_not_blocked": 254,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "by_family": {
+    "connect_flood": {
+     "blocked": 165,
+     "flagged_not_blocked": 11,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "connect_flood_ddos": {
+     "blocked": 810,
+     "flagged_not_blocked": 42,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "flood": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "malformed": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "port_scan": {
+     "blocked": 1,
+     "flagged_not_blocked": 2,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "slowloris": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "syn_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 178,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood_ddos": {
+     "blocked": 15,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "vul_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "block_confusion": {
+    "TP": 1000,
+    "FN": 254,
+    "FP": 0,
+    "TN": 12,
+    "block_recall": 0.7974481658692185,
+    "block_precision": 1.0
+   },
+   "detect_confusion": {
+    "TP": 1254,
+    "FN": 0,
+    "FP": 8,
+    "TN": 4
+   }
+  },
+  "E4": {
+   "by_kind": {
+    "attack": {
+     "blocked": 0,
+     "flagged_not_blocked": 1278,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "infrastructure": {
+     "blocked": 0,
+     "flagged_not_blocked": 2,
+     "classified_never_flagged": 1,
+     "unclassified": 0
+    },
+    "benign": {
+     "blocked": 0,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 6,
+     "unclassified": 0
+    }
+   },
+   "by_family": {
+    "connect_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 177,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "connect_flood_ddos": {
+     "blocked": 0,
+     "flagged_not_blocked": 873,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "malformed": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "port_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "slowloris": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "syn_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 180,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood_ddos": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "vul_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "detect_confusion": {
+    "TP": 1278,
+    "FN": 0,
+    "FP": 6,
+    "TN": 6
+   }
+  },
+  "E5": {
+   "by_kind": {
+    "benign": {
+     "blocked": 0,
+     "flagged_not_blocked": 8,
+     "classified_never_flagged": 4,
+     "unclassified": 0
+    },
+    "infrastructure": {
+     "blocked": 0,
+     "flagged_not_blocked": 1,
+     "classified_never_flagged": 2,
+     "unclassified": 0
+    },
+    "attack": {
+     "blocked": 988,
+     "flagged_not_blocked": 276,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "by_family": {
+    "connect_flood": {
+     "blocked": 171,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "connect_flood_ddos": {
+     "blocked": 793,
+     "flagged_not_blocked": 66,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "flood": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "malformed": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "port_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 3,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "slowloris": {
+     "blocked": 0,
+     "flagged_not_blocked": 15,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "syn_flood": {
+     "blocked": 0,
+     "flagged_not_blocked": 180,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood": {
+     "blocked": 3,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "udp_flood_ddos": {
+     "blocked": 15,
+     "flagged_not_blocked": 0,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    },
+    "vul_scan": {
+     "blocked": 0,
+     "flagged_not_blocked": 6,
+     "classified_never_flagged": 0,
+     "unclassified": 0
+    }
+   },
+   "block_confusion": {
+    "TP": 988,
+    "FN": 276,
+    "FP": 0,
+    "TN": 12,
+    "block_recall": 0.7816455696202531,
+    "block_precision": 1.0
+   },
+   "detect_confusion": {
+    "TP": 1264,
+    "FN": 0,
+    "FP": 8,
+    "TN": 4
+   }
+  }
+ },
+ "prevention": {
+  "E2_vs_E3": {
+   "families": {
+    "connect_flood": {
+     "ids_to_broker": 419.3333333333333,
+     "ips_to_broker": 403,
+     "ips_dropped": 3,
+     "reduction": 0.03895071542130357,
+     "ids_broker_replies": 295.3333333333333,
+     "ips_broker_replies": 283.6666666666667
+    },
+    "connect_flood_ddos": {
+     "ids_to_broker": 1990.6666666666667,
+     "ips_to_broker": 1876,
+     "ips_dropped": 68.66666666666667,
+     "reduction": 0.057602143335566014,
+     "ids_broker_replies": 1389.6666666666667,
+     "ips_broker_replies": 1312
+    },
+    "flood": {
+     "ids_to_broker": 2151.3333333333335,
+     "ips_to_broker": 31,
+     "ips_dropped": 11.333333333333334,
+     "reduction": 0.9855903315773163,
+     "ids_broker_replies": 2145.3333333333335,
+     "ips_broker_replies": 29
+    },
+    "malformed": {
+     "ids_to_broker": 2987,
+     "ips_to_broker": 50,
+     "ips_dropped": 21,
+     "reduction": 0.983260796786073,
+     "ids_broker_replies": 1750.6666666666667,
+     "ips_broker_replies": 30
+    },
+    "port_scan": {
+     "ids_to_broker": 4,
+     "ips_to_broker": 4,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 2,
+     "ips_broker_replies": 2.3333333333333335
+    },
+    "slowloris": {
+     "ids_to_broker": 25,
+     "ips_to_broker": 25,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 20,
+     "ips_broker_replies": 20
+    },
+    "syn_flood": {
+     "ids_to_broker": 118.66666666666667,
+     "ips_to_broker": 118.66666666666667,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 59.333333333333336,
+     "ips_broker_replies": 59.333333333333336
+    },
+    "udp_flood": {
+     "ids_to_broker": 28244.666666666668,
+     "ips_to_broker": 40,
+     "ips_dropped": 28172.333333333332,
+     "reduction": 0.9985838034319163,
+     "ids_broker_replies": 0,
+     "ips_broker_replies": 0
+    },
+    "udp_flood_ddos": {
+     "ids_to_broker": 29448.333333333332,
+     "ips_to_broker": 200,
+     "ips_dropped": 29225.333333333332,
+     "reduction": 0.9932084441677514,
+     "ids_broker_replies": 0,
+     "ips_broker_replies": 0
+    },
+    "vul_scan": {
+     "ids_to_broker": 6,
+     "ips_to_broker": 6,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 6,
+     "ips_broker_replies": 6
+    }
+   },
+   "total_ids": 65395.0,
+   "total_ips": 2753.6666666666665,
+   "total_reduction": 0.9578917858144098,
+   "replies_ids": 5668.333333333334,
+   "replies_ips": 1742.3333333333335,
+   "replies_reduction": 0.6926198177006763
+  },
+  "E4_vs_E5": {
+   "families": {
+    "connect_flood": {
+     "ids_to_broker": 408,
+     "ips_to_broker": 405.3333333333333,
+     "ips_dropped": 2,
+     "reduction": 0.0065359477124183885,
+     "ids_broker_replies": 288.6666666666667,
+     "ips_broker_replies": 286.6666666666667
+    },
+    "connect_flood_ddos": {
+     "ids_to_broker": 2025,
+     "ips_to_broker": 1879.3333333333333,
+     "ips_dropped": 69.33333333333333,
+     "reduction": 0.0719341563786009,
+     "ids_broker_replies": 1425.3333333333333,
+     "ips_broker_replies": 1318.3333333333333
+    },
+    "flood": {
+     "ids_to_broker": 2139.6666666666665,
+     "ips_to_broker": 27.666666666666668,
+     "ips_dropped": 11.333333333333334,
+     "reduction": 0.9870696370151114,
+     "ids_broker_replies": 2131,
+     "ips_broker_replies": 25.666666666666668
+    },
+    "malformed": {
+     "ids_to_broker": 2987,
+     "ips_to_broker": 26.666666666666668,
+     "ips_dropped": 27,
+     "reduction": 0.9910724249525723,
+     "ids_broker_replies": 1742.6666666666667,
+     "ips_broker_replies": 20
+    },
+    "port_scan": {
+     "ids_to_broker": 4,
+     "ips_to_broker": 4,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 2,
+     "ips_broker_replies": 2
+    },
+    "slowloris": {
+     "ids_to_broker": 25,
+     "ips_to_broker": 25,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 20,
+     "ips_broker_replies": 20
+    },
+    "syn_flood": {
+     "ids_to_broker": 120,
+     "ips_to_broker": 120,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 60,
+     "ips_broker_replies": 60
+    },
+    "udp_flood": {
+     "ids_to_broker": 28225.333333333332,
+     "ips_to_broker": 40,
+     "ips_dropped": 28242,
+     "reduction": 0.9985828333884453,
+     "ids_broker_replies": 0,
+     "ips_broker_replies": 0
+    },
+    "udp_flood_ddos": {
+     "ids_to_broker": 28714.666666666668,
+     "ips_to_broker": 200,
+     "ips_dropped": 29213,
+     "reduction": 0.9930349182763745,
+     "ids_broker_replies": 0,
+     "ips_broker_replies": 0
+    },
+    "vul_scan": {
+     "ids_to_broker": 6,
+     "ips_to_broker": 6,
+     "ips_dropped": 0,
+     "reduction": 0.0,
+     "ids_broker_replies": 6,
+     "ips_broker_replies": 6
+    }
+   },
+   "total_ids": 64654.666666666664,
+   "total_ips": 2734.0,
+   "total_reduction": 0.9577138025613,
+   "replies_ids": 5675.666666666667,
+   "replies_ips": 1738.6666666666665,
+   "replies_reduction": 0.693663005814295
+  }
+ },
+ "delay": {
+  "E1": {
+   "in": {
+    "publish_to_accept_ms": {
+     "n": 0
+    },
+    "jitter_ms_median_over_devices": null,
+    "stage1_inspection_benign_ms": {
+     "n": 0
+    },
+    "stage2_reencrypt_ms": {
+     "n": 0
+    },
+    "device_open_ms": {
+     "n": 0
+    }
+   },
+   "out": {
+    "publish_to_accept_ms": {
+     "n": 5461,
+     "median": 60.10169,
+     "p95": 96.046048,
+     "p99": 137.2868892,
+     "iqr": 16.264246,
+     "mean": 65.77330808533236,
+     "sd": 31.19145333955024
+    },
+    "jitter_ms_median_over_devices": 15.343390909376684,
+    "stage1_inspection_benign_ms": {
+     "n": 7293,
+     "median": 3.315699,
+     "p95": 6.2559126,
+     "p99": 10.589009359999999,
+     "iqr": 1.4130260000000003,
+     "mean": 3.934567603044014,
+     "sd": 1.7568285615627017
+    },
+    "stage2_reencrypt_ms": {
+     "n": 5461,
+     "median": 1.463198,
+     "p95": 3.730899,
+     "p99": 6.4685172,
+     "iqr": 0.9057899999999999,
+     "mean": 1.8277800756271747,
+     "sd": 1.1471258542461336
+    },
+    "device_open_ms": {
+     "n": 5461,
+     "median": 1.053036,
+     "p95": 2.292276,
+     "p99": 4.3128733999999875,
+     "iqr": 0.4765330000000001,
+     "mean": 1.340706664347189,
+     "sd": 2.2213812148290906
+    }
+   }
+  },
+  "E2": {
+   "in": {
+    "publish_to_accept_ms": {
+     "n": 3041,
+     "median": 59.251664,
+     "p95": 99.338888,
+     "p99": 172.8822665999998,
+     "iqr": 17.228408,
+     "mean": 76.13101181091747,
+     "sd": 183.83593283086188
+    },
+    "jitter_ms_median_over_devices": 13.31343483188406,
+    "stage1_inspection_benign_ms": {
+     "n": 4773,
+     "median": 3.327629,
+     "p95": 8.500448599999999,
+     "p99": 15.454814479999971,
+     "iqr": 1.6850239999999999,
+     "mean": 4.308721117326629,
+     "sd": 3.637829137136471
+    },
+    "stage2_reencrypt_ms": {
+     "n": 3040,
+     "median": 1.401537,
+     "p95": 3.794580549999999,
+     "p99": 6.7937639800000085,
+     "iqr": 0.8828354999999999,
+     "mean": 1.774417888486842,
+     "sd": 1.2575352808901465
+    },
+    "device_open_ms": {
+     "n": 3040,
+     "median": 1.0512700000000001,
+     "p95": 2.2685679499999987,
+     "p99": 4.9246377900000144,
+     "iqr": 0.5321312499999998,
+     "mean": 1.3286091851973685,
+     "sd": 0.7712537441042615
+    }
+   },
+   "out": {
+    "publish_to_accept_ms": {
+     "n": 719,
+     "median": 57.981758,
+     "p95": 83.1337237,
+     "p99": 104.04971404000005,
+     "iqr": 15.473124499999997,
+     "mean": 60.697595176634216,
+     "sd": 13.095935640853028
+    },
+    "jitter_ms_median_over_devices": 11.741464493333334,
+    "stage1_inspection_benign_ms": {
+     "n": 728,
+     "median": 3.323151,
+     "p95": 5.959534799999999,
+     "p99": 8.48392432,
+     "iqr": 1.7106837500000003,
+     "mean": 3.9112591634615383,
+     "sd": 1.3859710155621692
+    },
+    "stage2_reencrypt_ms": {
+     "n": 720,
+     "median": 1.3596,
+     "p95": 3.974502499999998,
+     "p99": 5.972335429999989,
+     "iqr": 0.9859812499999998,
+     "mean": 1.760623238888889,
+     "sd": 1.118046636428014
+    },
+    "device_open_ms": {
+     "n": 720,
+     "median": 1.044845,
+     "p95": 2.233153349999999,
+     "p99": 3.5570605099999777,
+     "iqr": 0.6638842499999998,
+     "mean": 1.3177103833333335,
+     "sd": 0.6634751700454168
+    }
+   }
+  },
+  "E3": {
+   "in": {
+    "publish_to_accept_ms": {
+     "n": 3041,
+     "median": 59.036668,
+     "p95": 96.340423,
+     "p99": 129.74546479999992,
+     "iqr": 20.360664999999997,
+     "mean": 64.08586504044722,
+     "sd": 32.62332387550411
+    },
+    "jitter_ms_median_over_devices": 14.47418948397436,
+    "stage1_inspection_benign_ms": {
+     "n": 3011,
+     "median": 3.355485,
+     "p95": 6.229149,
+     "p99": 10.050865800000006,
+     "iqr": 1.6848955000000005,
+     "mean": 3.999930899036865,
+     "sd": 1.6723818022396368
+    },
+    "stage2_reencrypt_ms": {
+     "n": 3041,
+     "median": 1.405422,
+     "p95": 3.597186,
+     "p99": 5.978637399999984,
+     "iqr": 0.9253210000000001,
+     "mean": 1.7469770680697139,
+     "sd": 1.1320396530656067
+    },
+    "device_open_ms": {
+     "n": 3041,
+     "median": 1.042155,
+     "p95": 2.259077,
+     "p99": 3.5007079999999995,
+     "iqr": 0.632984,
+     "mean": 1.3155805037816508,
+     "sd": 0.6760500223864422
+    }
+   },
+   "out": {
+    "publish_to_accept_ms": {
+     "n": 721,
+     "median": 57.710772,
+     "p95": 87.245317,
+     "p99": 101.83137419999996,
+     "iqr": 16.914514000000004,
+     "mean": 59.65757849237171,
+     "sd": 14.297422967165208
+    },
+    "jitter_ms_median_over_devices": 12.507609868421053,
+    "stage1_inspection_benign_ms": {
+     "n": 727,
+     "median": 3.355725,
+     "p95": 5.9728106,
+     "p99": 9.16100804,
+     "iqr": 1.699421,
+     "mean": 3.9421694442916095,
+     "sd": 1.3961976851187088
+    },
+    "stage2_reencrypt_ms": {
+     "n": 721,
+     "median": 1.401885,
+     "p95": 3.877046,
+     "p99": 6.107193999999997,
+     "iqr": 0.9711890000000001,
+     "mean": 1.7674123384188627,
+     "sd": 1.1030166189746087
+    },
+    "device_open_ms": {
+     "n": 721,
+     "median": 1.045364,
+     "p95": 2.279223,
+     "p99": 3.0231259999999955,
+     "iqr": 0.686488,
+     "mean": 1.3211287656033288,
+     "sd": 0.5754471253067305
+    }
+   }
+  },
+  "E4": {
+   "in": {
+    "publish_to_accept_ms": {
+     "n": 1753,
+     "median": 58.620396,
+     "p95": 103.96033459999995,
+     "p99": 197.03251088000027,
+     "iqr": 18.645914999999995,
+     "mean": 66.48409698459783,
+     "sd": 54.327755689211244
+    },
+    "jitter_ms_median_over_devices": 13.497523133663368,
+    "stage1_inspection_benign_ms": {
+     "n": 3529,
+     "median": 3.185414,
+     "p95": 5.7239363999999995,
+     "p99": 9.363045719999967,
+     "iqr": 1.373268,
+     "mean": 3.727608557098328,
+     "sd": 1.4322594713455101
+    },
+    "stage2_reencrypt_ms": {
+     "n": 1753,
+     "median": 1.434589,
+     "p95": 3.5240896,
+     "p99": 5.724800920000001,
+     "iqr": 0.9113200000000001,
+     "mean": 1.7166665447803766,
+     "sd": 1.019976335373816
+    },
+    "device_open_ms": {
+     "n": 1753,
+     "median": 1.055039,
+     "p95": 2.155220999999999,
+     "p99": 2.869649520000001,
+     "iqr": 0.554769,
+     "mean": 1.2935049806046777,
+     "sd": 0.5980630473308032
+    }
+   },
+   "out": {
+    "publish_to_accept_ms": {
+     "n": 263,
+     "median": 57.208249,
+     "p95": 88.55606259999996,
+     "p99": 113.11446099999998,
+     "iqr": 18.06521699999999,
+     "mean": 60.39146690114069,
+     "sd": 15.032970615850898
+    },
+    "jitter_ms_median_over_devices": 14.276464363636366,
+    "stage1_inspection_benign_ms": {
+     "n": 275,
+     "median": 3.372157,
+     "p95": 5.9247551,
+     "p99": 23.234760219999995,
+     "iqr": 1.8501104999999995,
+     "mean": 4.217813523636363,
+     "sd": 2.884029661222079
+    },
+    "stage2_reencrypt_ms": {
+     "n": 263,
+     "median": 1.430422,
+     "p95": 4.356490499999994,
+     "p99": 6.42648786,
+     "iqr": 0.9677374999999999,
+     "mean": 1.828671680608365,
+     "sd": 1.221781566805549
+    },
+    "device_open_ms": {
+     "n": 263,
+     "median": 1.091368,
+     "p95": 2.2478206999999992,
+     "p99": 2.9295803399999967,
+     "iqr": 0.8215515000000001,
+     "mean": 1.3696921673003801,
+     "sd": 0.6318403746196567
+    }
+   }
+  },
+  "E5": {
+   "in": {
+    "publish_to_accept_ms": {
+     "n": 1779,
+     "median": 58.217409,
+     "p95": 109.09569769999999,
+     "p99": 161.55556268,
+     "iqr": 22.116610999999992,
+     "mean": 68.17499797301855,
+     "sd": 62.17660437572873
+    },
+    "jitter_ms_median_over_devices": 17.206831207920793,
+    "stage1_inspection_benign_ms": {
+     "n": 1772,
+     "median": 3.4234454999999997,
+     "p95": 8.56320909999999,
+     "p99": 16.6242332,
+     "iqr": 1.8253412500000001,
+     "mean": 4.40286007054176,
+     "sd": 2.7251016759817395
+    },
+    "stage2_reencrypt_ms": {
+     "n": 1779,
+     "median": 1.423384,
+     "p95": 4.1544626,
+     "p99": 8.07054786000001,
+     "iqr": 0.9071060000000002,
+     "mean": 1.8547134249578414,
+     "sd": 1.4349448860733216
+    },
+    "device_open_ms": {
+     "n": 1779,
+     "median": 1.057075,
+     "p95": 2.2593009999999984,
+     "p99": 6.181349020000007,
+     "iqr": 0.5662665000000001,
+     "mean": 1.3841355205171444,
+     "sd": 1.1055228867638716
+    }
+   },
+   "out": {
+    "publish_to_accept_ms": {
+     "n": 260,
+     "median": 56.3405635,
+     "p95": 87.34758274999996,
+     "p99": 107.22209775000006,
+     "iqr": 15.895339000000007,
+     "mean": 59.299981200000005,
+     "sd": 13.718730119567109
+    },
+    "jitter_ms_median_over_devices": 12.841111000000001,
+    "stage1_inspection_benign_ms": {
+     "n": 269,
+     "median": 3.309243,
+     "p95": 6.091677799999999,
+     "p99": 7.1968938799999975,
+     "iqr": 1.747979,
+     "mean": 3.8896593754646838,
+     "sd": 1.1829781410087559
+    },
+    "stage2_reencrypt_ms": {
+     "n": 260,
+     "median": 1.442644,
+     "p95": 3.1450645499999985,
+     "p99": 4.985201500000023,
+     "iqr": 0.996272,
+     "mean": 1.6997027269230767,
+     "sd": 0.8548715436366034
+    },
+    "device_open_ms": {
+     "n": 260,
+     "median": 1.04477,
+     "p95": 2.21674125,
+     "p99": 2.507311660000002,
+     "iqr": 0.7935792500000002,
+     "mean": 1.3220206884615386,
+     "sd": 0.5403482869821655
+    }
+   }
+  }
+ },
+ "reconnect": {
+  "E3": [
+   {
+    "session": "E3_rep90",
+    "blocklist_size": 334,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 419,
+      "of_which_blocked": 333,
+      "unblocked_later_attack_pkts_admitted": 286,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 1240
+     }
+    }
+   },
+   {
+    "session": "E3_rep91",
+    "blocklist_size": 327,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 408,
+      "of_which_blocked": 326,
+      "unblocked_later_attack_pkts_admitted": 262,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 1274
+     }
+    }
+   },
+   {
+    "session": "E3_rep92",
+    "blocklist_size": 339,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 424,
+      "of_which_blocked": 338,
+      "unblocked_later_attack_pkts_admitted": 284,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 1248
+     }
+    }
+   }
+  ],
+  "E5": [
+   {
+    "session": "E5_rep90",
+    "blocklist_size": 312,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 121,
+      "of_which_blocked": 57,
+      "unblocked_later_attack_pkts_admitted": 145,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 691
+     },
+     "10.82.71.15": {
+      "attack_conns_after_first_block": 292,
+      "of_which_blocked": 253,
+      "unblocked_later_attack_pkts_admitted": 254,
+      "benign_publishes_after_first_block_same_ip": 654,
+      "benign_publishes_total_session": 691
+     }
+    }
+   },
+   {
+    "session": "E5_rep91",
+    "blocklist_size": 340,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 121,
+      "of_which_blocked": 60,
+      "unblocked_later_attack_pkts_admitted": 124,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 668
+     },
+     "10.82.71.15": {
+      "attack_conns_after_first_block": 300,
+      "of_which_blocked": 278,
+      "unblocked_later_attack_pkts_admitted": 135,
+      "benign_publishes_after_first_block_same_ip": 636,
+      "benign_publishes_total_session": 668
+     }
+    }
+   },
+   {
+    "session": "E5_rep92",
+    "blocklist_size": 336,
+    "by_ip": {
+     "10.82.71.20": {
+      "attack_conns_after_first_block": 121,
+      "of_which_blocked": 57,
+      "unblocked_later_attack_pkts_admitted": 145,
+      "benign_publishes_after_first_block_same_ip": 0,
+      "benign_publishes_total_session": 680
+     },
+     "10.82.71.15": {
+      "attack_conns_after_first_block": 303,
+      "of_which_blocked": 277,
+      "unblocked_later_attack_pkts_admitted": 149,
+      "benign_publishes_after_first_block_same_ip": 645,
+      "benign_publishes_total_session": 680
+     }
+    }
+   }
+  ]
+ },
+ "robustness": {
+  "replay_agreement_deployed": 1.0,
+  "verdicts": 41355,
+  "grid": [
+   {
+    "tau": 0.3,
+    "gamma": 0.0,
+    "precision": 0.9341590612777053,
+    "recall": 0.993029512473504,
+    "benign_flag_rate": 0.12247663884727869,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 34
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 8
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2081
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 71
+     }
+    }
+   },
+   {
+    "tau": 0.3,
+    "gamma": 0.1,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.3,
+    "gamma": 0.2,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.3,
+    "gamma": 0.3,
+    "precision": 0.997742756299762,
+    "recall": 0.9909913582259905,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2048
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.3,
+    "gamma": 0.5,
+    "precision": 0.9976554359152483,
+    "recall": 0.9366541659872819,
+    "benign_flag_rate": 0.003851915257864327,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 726
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.3,
+    "gamma": 0.7,
+    "precision": 0.9979963570127505,
+    "recall": 0.8933637697700962,
+    "benign_flag_rate": 0.0031385976175190814,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 21
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.0,
+    "precision": 0.9341590612777053,
+    "recall": 0.993029512473504,
+    "benign_flag_rate": 0.12247663884727869,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 34
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 8
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2081
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 71
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.1,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.2,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.3,
+    "precision": 0.997742756299762,
+    "recall": 0.9909913582259905,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2048
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.5,
+    "precision": 0.9976554359152483,
+    "recall": 0.9366541659872819,
+    "benign_flag_rate": 0.003851915257864327,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 726
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.4,
+    "gamma": 0.7,
+    "precision": 0.9979963570127505,
+    "recall": 0.8933637697700962,
+    "benign_flag_rate": 0.0031385976175190814,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 21
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.0,
+    "precision": 0.9341590612777053,
+    "recall": 0.993029512473504,
+    "benign_flag_rate": 0.12247663884727869,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 34
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 8
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2081
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 71
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.1,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.2,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.3,
+    "precision": 0.997742756299762,
+    "recall": 0.9909913582259905,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2048
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.5,
+    "precision": 0.9976554359152483,
+    "recall": 0.9366541659872819,
+    "benign_flag_rate": 0.003851915257864327,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 726
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.5,
+    "gamma": 0.7,
+    "precision": 0.9979963570127505,
+    "recall": 0.8933637697700962,
+    "benign_flag_rate": 0.0031385976175190814,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 21
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.0,
+    "precision": 0.9341590612777053,
+    "recall": 0.993029512473504,
+    "benign_flag_rate": 0.12247663884727869,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 34
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 8
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2081
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 71
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.1,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.2,
+    "precision": 0.9977440525020509,
+    "recall": 0.9915620414152944,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.3,
+    "precision": 0.997742756299762,
+    "recall": 0.9909913582259905,
+    "benign_flag_rate": 0.003923247021898851,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2048
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.5,
+    "precision": 0.9976554359152483,
+    "recall": 0.9366541659872819,
+    "benign_flag_rate": 0.003851915257864327,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 25
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 726
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.6,
+    "gamma": 0.7,
+    "precision": 0.9979963570127505,
+    "recall": 0.8933637697700962,
+    "benign_flag_rate": 0.0031385976175190814,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 21
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.0,
+    "precision": 0.9343947822750815,
+    "recall": 0.9927849339638024,
+    "benign_flag_rate": 0.12197731649903702,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 32
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 8
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2081
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 71
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.1,
+    "precision": 0.9978253733792877,
+    "recall": 0.9913174629055928,
+    "benign_flag_rate": 0.0037805834938298023,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 23
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.2,
+    "precision": 0.9978253733792877,
+    "recall": 0.9913174629055928,
+    "benign_flag_rate": 0.0037805834938298023,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 23
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2061
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 59
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.3,
+    "precision": 0.9978241234912555,
+    "recall": 0.9907467797162889,
+    "benign_flag_rate": 0.0037805834938298023,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 23
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2048
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.5,
+    "precision": 0.9977414871438499,
+    "recall": 0.9364095874775803,
+    "benign_flag_rate": 0.003709251729795278,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 23
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 726
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.7,
+    "gamma": 0.7,
+    "precision": 0.9980867346938775,
+    "recall": 0.8931191912603946,
+    "benign_flag_rate": 0.002995934089450032,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 19
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.0,
+    "precision": 0.9356416576798644,
+    "recall": 0.9902576226968857,
+    "benign_flag_rate": 0.11919537770169056,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 31
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 7
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2035
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 105
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.1,
+    "precision": 0.9979429793886535,
+    "recall": 0.988790151638676,
+    "benign_flag_rate": 0.0035665882017262285,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 22
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 5
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2015
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.2,
+    "precision": 0.9979429793886535,
+    "recall": 0.988790151638676,
+    "benign_flag_rate": 0.0035665882017262285,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 22
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 5
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2015
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 94
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 58
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.3,
+    "precision": 0.9979417939324086,
+    "recall": 0.9882194684493723,
+    "benign_flag_rate": 0.0035665882017262285,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 22
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 5
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2002
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 81
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 57
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.5,
+    "precision": 0.9978688239387613,
+    "recall": 0.9352274580140225,
+    "benign_flag_rate": 0.003495256437691704,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 22
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 712
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.8,
+    "gamma": 0.7,
+    "precision": 0.9982219385429014,
+    "recall": 0.8925077449861406,
+    "benign_flag_rate": 0.0027819387973464582,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 18
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.0,
+    "precision": 0.9392702832453192,
+    "recall": 0.9570357084624165,
+    "benign_flag_rate": 0.1082816178044083,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 29
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 7
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 1282
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 100
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 6
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 6
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 65
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.1,
+    "precision": 0.9981691999829693,
+    "recall": 0.9556497635741072,
+    "benign_flag_rate": 0.0030672658534845565,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 20
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 4
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 1263
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 89
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 54
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.2,
+    "precision": 0.9981691999829693,
+    "recall": 0.9556497635741072,
+    "benign_flag_rate": 0.0030672658534845565,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 20
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 4
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 1263
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 89
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 54
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.3,
+    "precision": 0.9981681080390236,
+    "recall": 0.9550790803848035,
+    "benign_flag_rate": 0.0030672658534845565,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 20
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 4
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 1250
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 76
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 53
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.5,
+    "precision": 0.998167379352474,
+    "recall": 0.9324963313223544,
+    "benign_flag_rate": 0.002995934089450032,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 20
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2547
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 702
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 70
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    }
+   },
+   {
+    "tau": 0.9,
+    "gamma": 0.7,
+    "precision": 0.9983085714285714,
+    "recall": 0.8901842491439752,
+    "benign_flag_rate": 0.0026392752692774094,
+    "K1": {
+     "benign": {
+      "conns": 48,
+      "would_block": 18
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 3
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 2184
+     }
+    },
+    "K2": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 50
+     }
+    },
+    "K3": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    },
+    "K4": {
+     "benign": {
+      "conns": 48,
+      "would_block": 0
+     },
+     "infrastructure": {
+      "conns": 9,
+      "would_block": 0
+     },
+     "attack": {
+      "conns": 2547,
+      "would_block": 48
+     }
+    }
+   }
+  ]
+ },
+ "detect_time": {
+  "E2": {
+   "connect_flood": {
+    "conns_detected": 177,
+    "median_s": 0.022928476333618164,
+    "p95_s": 0.03086886405944824,
+    "median_pkts_at_first_flag": 9.0
+   },
+   "connect_flood_ddos": {
+    "conns_detected": 866,
+    "median_s": 0.034272074699401855,
+    "p95_s": 0.05169951915740967,
+    "median_pkts_at_first_flag": 9.0
+   },
+   "flood": {
+    "conns_detected": 3,
+    "median_s": 0.2911381721496582,
+    "p95_s": 0.32536466121673585,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "malformed": {
+    "conns_detected": 3,
+    "median_s": 0.01949286460876465,
+    "p95_s": 0.01953921318054199,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "port_scan": {
+    "conns_detected": 3,
+    "median_s": 0.014043092727661133,
+    "p95_s": 0.01618928909301758,
+    "median_pkts_at_first_flag": 4.0
+   },
+   "slowloris": {
+    "conns_detected": 15,
+    "median_s": 0.011171340942382812,
+    "p95_s": 0.017929029464721677,
+    "median_pkts_at_first_flag": 6.0
+   },
+   "syn_flood": {
+    "conns_detected": 178,
+    "median_s": 0.011816024780273438,
+    "p95_s": 0.01818192005157471,
+    "median_pkts_at_first_flag": 3.0
+   },
+   "udp_flood": {
+    "conns_detected": 3,
+    "median_s": 0.03939199447631836,
+    "p95_s": 0.04194223880767822,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "udp_flood_ddos": {
+    "conns_detected": 15,
+    "median_s": 0.19878530502319336,
+    "p95_s": 0.21229808330535888,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "vul_scan": {
+    "conns_detected": 6,
+    "median_s": 0.010702729225158691,
+    "p95_s": 0.016296863555908203,
+    "median_pkts_at_first_flag": 6.0
+   }
+  },
+  "E4": {
+   "connect_flood": {
+    "conns_detected": 177,
+    "median_s": 0.023729801177978516,
+    "p95_s": 0.03171610832214355,
+    "median_pkts_at_first_flag": 9.0
+   },
+   "connect_flood_ddos": {
+    "conns_detected": 873,
+    "median_s": 0.03249859809875488,
+    "p95_s": 0.04781470298767088,
+    "median_pkts_at_first_flag": 9.0
+   },
+   "flood": {
+    "conns_detected": 3,
+    "median_s": 0.25914454460144043,
+    "p95_s": 0.2639622211456299,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "malformed": {
+    "conns_detected": 3,
+    "median_s": 0.026258230209350586,
+    "p95_s": 2.7376453876495357,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "port_scan": {
+    "conns_detected": 3,
+    "median_s": 0.008804798126220703,
+    "p95_s": 0.009145545959472656,
+    "median_pkts_at_first_flag": 4.0
+   },
+   "slowloris": {
+    "conns_detected": 15,
+    "median_s": 0.013091802597045898,
+    "p95_s": 0.019751715660095214,
+    "median_pkts_at_first_flag": 6.0
+   },
+   "syn_flood": {
+    "conns_detected": 180,
+    "median_s": 0.011497020721435547,
+    "p95_s": 0.02167686223983764,
+    "median_pkts_at_first_flag": 3.0
+   },
+   "udp_flood": {
+    "conns_detected": 3,
+    "median_s": 0.041573524475097656,
+    "p95_s": 0.043345069885253905,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "udp_flood_ddos": {
+    "conns_detected": 15,
+    "median_s": 0.2006990909576416,
+    "p95_s": 0.20959694385528563,
+    "median_pkts_at_first_flag": 20.0
+   },
+   "vul_scan": {
+    "conns_detected": 6,
+    "median_s": 0.01334989070892334,
+    "p95_s": 0.022803962230682373,
+    "median_pkts_at_first_flag": 6.0
+   }
+  }
+ },
+ "load": {
+  "peak_pkts_per_s": 1222,
+  "bins": [
+   {
+    "pkts_per_s": "0-50",
+    "n": 6935,
+    "median": 3.341169,
+    "p95": 6.216463499999999,
+    "p99": 10.591498859999987,
+    "iqr": 1.8250069999999994,
+    "mean": 4.0470975130497475,
+    "sd": 1.7744523094128564
+   },
+   {
+    "pkts_per_s": "50-200",
+    "n": 17009,
+    "median": 3.200838,
+    "p95": 6.023694199999998,
+    "p99": 10.563387439999856,
+    "iqr": 1.296701,
+    "mean": 3.8019833128343814,
+    "sd": 2.3040452912460205
+   },
+   {
+    "pkts_per_s": "200-500",
+    "n": 12938,
+    "median": 3.027444,
+    "p95": 6.236574349999998,
+    "p99": 12.89695586999999,
+    "iqr": 1.0590977500000003,
+    "mean": 3.674934325011594,
+    "sd": 2.603321556470121
+   },
+   {
+    "pkts_per_s": "500-1000",
+    "n": 11272,
+    "median": 2.877313,
+    "p95": 4.3164253499999985,
+    "p99": 6.737211259999999,
+    "iqr": 0.3776617499999997,
+    "mean": 3.1411735839247696,
+    "sd": 1.4699552651321515
+   },
+   {
+    "pkts_per_s": "1000-max",
+    "n": 1315,
+    "median": 2.856436,
+    "p95": 4.1956231,
+    "p99": 5.728592359999984,
+    "iqr": 0.25217899999999993,
+    "mean": 3.0444157414448667,
+    "sd": 0.6323785463046977
+   }
+  ]
+ },
+ "receiver": {
+  "cpu_percent": {
+   "n": 2036,
+   "median": 0.0,
+   "p95": 0.0,
+   "p99": 3.7450000000001182,
+   "iqr": 0.0,
+   "mean": 0.32804518664047155,
+   "sd": 6.202743887879471
+  },
+  "rss_mb": {
+   "n": 2036,
+   "median": 40.931640625,
+   "p95": 42.7578125,
+   "p99": 42.8931640625,
+   "iqr": 2.2578125,
+   "mean": 40.908135974336936,
+   "sd": 1.2237133176041555
+  }
+ }
+}

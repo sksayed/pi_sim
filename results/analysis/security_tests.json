@@ -1,0 +1,211 @@
+{
+ "kem": "ML-KEM-768",
+ "sig": "ML-DSA-65",
+ "n_per_case": 100,
+ "uplink_G2_G3": {
+  "valid envelope": {
+   "n": 100,
+   "expected": "accept",
+   "matched": 100,
+   "outcomes": {
+    "accept": 100
+   },
+   "median_ms": 0.0561845
+  },
+  "AES ciphertext bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.034276
+  },
+  "KEM ciphertext bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.035024
+  },
+  "nonce bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0328705
+  },
+  "sequence number changed": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.034688
+  },
+  "device id changed": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0341075
+  },
+  "signature bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.034642
+  },
+  "signed by unpinned key": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.033425
+  },
+  "fields spliced from two envelopes": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0415005
+  },
+  "device-hop signature on uplink": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0346825
+  },
+  "encapsulated to wrong cloud key": {
+   "n": 100,
+   "expected": "decrypt_failed",
+   "matched": 100,
+   "outcomes": {
+    "decrypt_failed": 100
+   },
+   "median_ms": 0.0533475
+  },
+  "truncated base64 field": {
+   "n": 100,
+   "expected": "malformed",
+   "matched": 100,
+   "outcomes": {
+    "malformed": 100
+   },
+   "median_ms": 0.002897
+  },
+  "exact resend of accepted envelopes": {
+   "n": 100,
+   "first_pass": {
+    "accept": 100
+   },
+   "second_pass": {
+    "replay": 99,
+    "duplicate": 1
+   },
+   "expected": "N-1 replay (409) + 1 duplicate (200, not stored)",
+   "matched": 100,
+   "accepted_twice": 0
+  }
+ },
+ "device_hop_G4": {
+  "valid envelope": {
+   "n": 100,
+   "expected": "open",
+   "matched": 100,
+   "outcomes": {
+    "open": 100
+   },
+   "median_ms": 0.051963
+  },
+  "AES ciphertext bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.034199
+  },
+  "KEM ciphertext bit flip": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.034169
+  },
+  "sequence number changed": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0337255
+  },
+  "device id changed": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0357475
+  },
+  "device B key claims device A": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0410065
+  },
+  "sealed to wrong gateway key": {
+   "n": 100,
+   "expected": "decrypt_failed",
+   "matched": 100,
+   "outcomes": {
+    "decrypt_failed": 100
+   },
+   "median_ms": 0.0586585
+  },
+  "uplink-domain signature on device hop": {
+   "n": 100,
+   "expected": "bad_signature",
+   "matched": 100,
+   "outcomes": {
+    "bad_signature": 100
+   },
+   "median_ms": 0.0414445
+  },
+  "fresh KEM ciphertext per message": {
+   "n": 100,
+   "distinct_kem_ct": 100,
+   "distinct_nonce": 100
+  }
+ },
+ "uplink_plaintext_G2": {
+  "n": 100,
+  "envelopes_containing_plaintext": 0
+ }
+}

@@ -152,7 +152,7 @@ def ensure_tls(ip: str) -> None:
 def write_env_cloud(ip: str) -> None:
     saved: dict[str, str] = {}
     if ENV_CLOUD.exists():
-        for key in ("GATEWAY_SSH", "GATEWAY_SSH_DIR"):
+        for key in ("GATEWAY_SSH", "GATEWAY_SSH_DIR", "GATEWAY_CONTROL_HOST"):
             m = re.search(rf"^{key}=(.+)$", ENV_CLOUD.read_text(), re.M)
             if m:
                 saved[key] = m.group(1).strip()
