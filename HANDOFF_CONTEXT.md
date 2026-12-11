@@ -1,5 +1,14 @@
 # Handoff context (journal evaluation + next stage)
 
+> **Superseded (2026-12-11).** This file records an earlier stage of the project and is kept as history. For current design and workflow use `CLAUDE.md`, `docs/phase4_runbook.md`, and `paper/journal/main.tex`. Statements below that are no longer true:
+>
+> - **Cloud receiver:** implemented (`cloud/https_server.py`) and used in the live runs; G2/G3 were tested locally.
+> - **Keys:** the device hop and uplink use independent per-party keys (`device_hop/provision.py`, `cloud/provision.py`); `MASTER_SECRET` is only used by the legacy scheme benchmark.
+> - **Testbed:** three Pis (gateway, Pi A, Pi B) plus a PC receiver, not two Pis.
+> - **Reported runs:** the journal now reports E1–E5, reps 90–92 (three-Pi + cloud). The R1–R5 numbers below (reps 6–9) are from the earlier two-Pi campaign.
+> - **Stage 2:** opens a device-hop envelope first, and has a device-hop replay guard and an optional 27-byte admission context; two-level escalation and the admission context were evaluated by trace-driven replay.
+> - **Paper:** restructured and condensed since this note; do not take the section or table references below as current.
+
 This file saves the working context from the Cursor chat that produced the labelled two-Pi evaluation and the IEEE IoT Journal manuscript updates. Use it before implementing a **new stage** or changing Stage 1 / Stage 2.
 
 **Do not treat this as a source of measured numbers for the paper.** Numbers below are a snapshot of what was reported. Canonical figures live in `paper/journal/main.tex` and `results/analysis/`. Project architecture for day-to-day coding is in `CLAUDE.md`.

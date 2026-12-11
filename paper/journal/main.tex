@@ -7,7 +7,7 @@
 \graphicspath{{figures/}}
 \usepackage{booktabs}
 \usepackage{array}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\textwidth-2\tabcolsep\relax}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\textwidth-2\tabcolsep-1.2\arrayrulewidth\relax}}
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{algorithm}
@@ -63,6 +63,42 @@ Section~\ref{sec:related} reviews background and related work, Section~\ref{sec:
 \section{Background and Related Work}
 \label{sec:related}
 
+\begin{table*}[!t]
+\centering
+\caption{Comparative Analysis of Recent IoT Security Frameworks}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|L{0.16}|L{0.19}|L{0.20}|L{0.18}|L{0.27}|}
+\hline
+\textbf{Reference} & \textbf{Methodology} & \textbf{Key Contribution} & \textbf{Limitations} & \textbf{Comparative Advantage} \\
+\hline
+Wang et al.~\cite{wang2025skd} (2025) & Self-knowledge distillation & Lightweight intrusion detection & Offline evaluation & Live inline detection and active intrusion prevention \\
+\hline
+Kumar and Swarnkar~\cite{kumar2026mgids} (2026) & Graph-based IDS & Known and unknown attack detection & Live enforcement not established & Practical packet-level enforcement with effective prevention metrics \\
+\hline
+Karam et al.~\cite{karam2025isaaf} (2025) & DT--GRU and automated firewall & Real-time attack mitigation & Batch-induced detection delay & Incremental flow inspection with integrated PQC protection \\
+\hline
+Binh et al.~\cite{binh2026p4mqtt} (2026) & Protocol-aware P4 pipeline & Low-latency policy enforcement & Emulated network evaluation & Physical edge deployment with integrated IPS and PQC \\
+\hline
+Rizzo et al.~\cite{rizzo2025mqttv5} (2025) & Trust-based subscriber monitoring & Subscriber starvation mitigation & Shared-subscription-specific mitigation & Broker-aware attribution mitigating subscriber misclassification \\
+\hline
+Malina et al.~\cite{malina2024mqttpqc} (2024) & Quantum-resistant MQTT & Secure broadcast communication & IPS integration not established & Combined intrusion prevention and two-hop PQC protection \\
+\hline
+Shahid et al.~\cite{shahid2026pqtls} (2026) & Lattice-based TLS authentication & Practical PQC authentication & Transport-focused evaluation & Message-level PQC protection under concurrent network attacks \\
+\hline
+Jaigirdar et al.~\cite{jaigirdar2023provenance} (2023) & Security-aware provenance graphs & Security-aware data propagation & PQ-signed IPS context not reported & Compact, cryptographically signed intrusion-risk context$^{\dagger}$ \\
+\hline
+Almalki and Alshammari~\cite{almalki2026mqtths} (2026) & Hierarchical IDS and secure proxy & Formally verified hybrid security & Classical public-key cryptography & Post-quantum payload protection with broker-aware intrusion prevention \\
+\hline
+Al-Sadi and Tawalbeh~\cite{alsadi2026pqfed} (2026) & PQC and federated learning & Secure distributed anomaly detection & Inline IPS not established & Live MQTT enforcement with measured effective attack suppression \\
+\hline
+\end{tabular}
+\par\vspace{3pt}
+\parbox{\textwidth}{\scriptsize Comparative advantages indicate differences in architectural capabilities and evaluation scope rather than direct performance comparisons under identical experimental conditions. $^{\dagger}$The signed admission-context extension was evaluated through trace-driven replay and local security tests.}
+\end{table*}
+
 \subsection{MQTT Communication and Security}
 
 MQTT decouples publishers from subscribers through a broker that forwards each published message to every client with a matching subscription~\cite{mqtt_oasis}, which makes the broker the main attack surface. Morelli et al.~\cite{morelli2021dos} exhaust the message queues of Mosquitto, VerneMQ, and EMQ~X and use the broker to amplify traffic toward connected clients, and MQTTactic~\cite{yuan2024mqttactic} model-checks open-source brokers and uncovers authorization flaws that permit unauthorized access. Subscribers are exposed as well: Rizzo et al.~\cite{rizzo2025mqttv5} show that malicious members of an MQTTv5 shared subscription can starve legitimate ones and detect them with trust scores. Because the broker forwards whatever is published, the traffic on a benign subscriber's connection carries other clients' payloads, including an attacker's. A detector placed beside the broker must therefore attribute traffic to the client that sent it, a requirement that evaluations of isolated flows do not exercise.
@@ -82,33 +118,6 @@ For MQTT, Samandari and Gritti~\cite{samandari2023pqmqtt} authenticate clients w
 \subsection{Integrated Security Frameworks and Research Positioning}
 
 Table~\ref{tab:related} compares ten recent works with this gateway by architectural capability and evaluation scope. Several frameworks combine detection with cryptography. MQTT-HS~\cite{almalki2026mqtths} places a security proxy with inline enforcement in front of the broker and protects payloads with ECDH-derived AES-256-GCM keys; it also provides formal verification of its cryptographic core and controlled key refresh, which this work does not attempt. Al-Sadi and Tawalbeh~\cite{alsadi2026pqfed} deploy Kyber-based encapsulation, ML-DSA signatures, and AES-GCM, a cryptographic configuration closely related to that of Stage~2, together with federated anomaly detection, PQC-TLS, and quantum-resilient storage on a Raspberry Pi~5. Jaigirdar et al.~\cite{jaigirdar2023provenance} attach security metadata to data provenance so that consumers can assess how data was handled. This work investigates different operational properties: how broker fan-out causes a flow classifier to misclassify benign subscribers, how much a reactive IPS actually prevents, measured as admitted attack packets, and how live packet-path enforcement interacts with post-quantum protection of both hops.
-
-\begin{table*}[!t]
-\centering
-\caption{Comparative Analysis of Recent IoT Security Frameworks}
-\label{tab:related}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{L{0.16}L{0.19}L{0.20}L{0.18}L{0.27}}
-\toprule
-\textbf{Reference} & \textbf{Methodology} & \textbf{Key Contribution} & \textbf{Limitations} & \textbf{Comparative Advantage} \\
-\midrule
-Wang et al.~\cite{wang2025skd} & Self-knowledge distillation & Lightweight intrusion detection & Offline evaluation & Live inline detection and active intrusion prevention \\
-Kumar and Swarnkar~\cite{kumar2026mgids} & Graph-based IDS & Known and unknown attack detection & Live enforcement not established & Practical packet-level enforcement with effective prevention metrics \\
-Karam et al.~\cite{karam2025isaaf} & DT--GRU and automated firewall & Real-time attack mitigation & Batch-induced detection delay & Incremental flow inspection with integrated PQC protection \\
-Binh et al.~\cite{binh2026p4mqtt} & Protocol-aware P4 pipeline & Low-latency policy enforcement & Emulated network evaluation & Physical edge deployment with integrated IPS and PQC \\
-Rizzo et al.~\cite{rizzo2025mqttv5} & Trust-based subscriber monitoring & Subscriber starvation mitigation & Shared-subscription-specific mitigation & Broker-aware attribution mitigating subscriber misclassification \\
-Malina et al.~\cite{malina2024mqttpqc} & Quantum-resistant MQTT & Secure broadcast communication & IPS integration not established & Combined intrusion prevention and two-hop PQC protection \\
-Shahid et al.~\cite{shahid2026pqtls} & Lattice-based TLS authentication & Practical PQC authentication & Transport-focused evaluation & Message-level PQC protection under concurrent network attacks \\
-Jaigirdar et al.~\cite{jaigirdar2023provenance} & Security-aware provenance graphs & Security-aware data propagation & PQ-signed IPS context not reported & Compact, cryptographically signed intrusion-risk context$^{\dagger}$ \\
-Almalki and Alshammari~\cite{almalki2026mqtths} & Hierarchical IDS and secure proxy & Formally verified hybrid security & Classical public-key cryptography & Post-quantum payload protection with broker-aware intrusion prevention \\
-Al-Sadi and Tawalbeh~\cite{alsadi2026pqfed} & PQC and federated learning & Secure distributed anomaly detection & Inline IPS not established & Live MQTT enforcement with measured effective attack suppression \\
-\bottomrule
-\end{tabular}
-\par\vspace{3pt}
-\parbox{\textwidth}{\scriptsize Comparative advantages indicate differences in architectural capabilities and evaluation scope rather than direct performance comparisons under identical experimental conditions. $^{\dagger}$The signed admission-context extension was evaluated through trace-driven replay and local security tests.}
-\end{table*}
 
 % ═════════════════════════════════════════════════════════════════════════════
 \section{Threat Model and Design Goals}
