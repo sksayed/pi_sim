@@ -1,0 +1,44 @@
+{
+  "E3": {
+    "effective_blocks": 336,
+    "first_packet_to_first_attack_verdict_ms": {
+      "median": 37.35506534576416,
+      "p95": 181.04052543640137
+    },
+    "first_attack_verdict_to_block_ms": {
+      "median": 40.28487205505371,
+      "p95": 215.82812070846558
+    },
+    "first_packet_to_block_ms": {
+      "median": 77.13210582733154,
+      "p95": 418.7670350074768
+    },
+    "inspection_per_verdict_ms": {
+      "median": 2.973157,
+      "p95": 5.264302699999997,
+      "n": 687
+    },
+    "verdicts_up_to_block_median": 2.0
+  },
+  "E5": {
+    "effective_blocks": 300,
+    "first_packet_to_first_attack_verdict_ms": {
+      "median": 37.17911243438721,
+      "p95": 195.0271010398865
+    },
+    "first_attack_verdict_to_block_ms": {
+      "median": 39.84177112579346,
+      "p95": 204.48410511016849
+    },
+    "first_packet_to_block_ms": {
+      "median": 76.48253440856934,
+      "p95": 410.6389999389649
+    },
+    "inspection_per_verdict_ms": {
+      "median": 2.91475,
+      "p95": 6.1810719,
+      "n": 619
+    },
+    "verdicts_up_to_block_median": 2.0
+  }
+}

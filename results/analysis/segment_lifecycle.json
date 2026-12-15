@@ -1,0 +1,72 @@
+{
+  "E3": {
+    "connect_flood": {
+      "connections": 176,
+      "total_packets_median": 12.0,
+      "segment_patterns": {
+        "9 (packet) + 3 (reaper)": 145,
+        "7 (packet) + 3 (packet)": 18,
+        "9 (packet)": 8,
+        "5 (packet) + 3 (packet)": 3,
+        "9 (packet) + 3 (packet)": 1,
+        "8 (packet) + 4 (packet)": 1
+      },
+      "two_attack_verdicts": 165,
+      "second_verdict_by_reaper": 145,
+      "first_verdict_s_median": 0.022839447,
+      "second_verdict_s_median": 10.449734565
+    },
+    "connect_flood_ddos": {
+      "connections": 852,
+      "total_packets_median": 12.0,
+      "segment_patterns": {
+        "7 (packet) + 3 (packet)": 337,
+        "9 (packet) + 3 (reaper)": 327,
+        "9 (packet) + 3 (packet)": 113,
+        "9 (packet)": 29,
+        "8 (packet) + 4 (packet)": 21,
+        "8 (packet) + 4 (packet) + 3 (packet)": 5,
+        "5 (packet) + 3 (packet) + 3 (packet)": 4,
+        "5 (packet) + 3 (packet)": 3
+      },
+      "two_attack_verdicts": 804,
+      "second_verdict_by_reaper": 332,
+      "first_verdict_s_median": 0.0344267375,
+      "second_verdict_s_median": 0.0901558875
+    }
+  },
+  "E5": {
+    "connect_flood": {
+      "connections": 177,
+      "total_packets_median": 12,
+      "segment_patterns": {
+        "9 (packet) + 3 (reaper)": 148,
+        "7 (packet) + 3 (packet)": 21,
+        "9 (packet)": 6,
+        "8 (packet) + 4 (packet)": 2
+      },
+      "two_attack_verdicts": 171,
+      "second_verdict_by_reaper": 148,
+      "first_verdict_s_median": 0.023167394,
+      "second_verdict_s_median": 10.467096834
+    },
+    "connect_flood_ddos": {
+      "connections": 859,
+      "total_packets_median": 12,
+      "segment_patterns": {
+        "9 (packet) + 3 (reaper)": 339,
+        "7 (packet) + 3 (packet)": 331,
+        "9 (packet) + 3 (packet)": 93,
+        "5 (packet) + 3 (packet)": 37,
+        "9 (packet)": 19,
+        "8 (packet) + 4 (packet)": 9,
+        "5 (packet) + 3 (packet) + 3 (packet) + 3 (packet)": 8,
+        "8 (packet) + 4 (packet) + 3 (packet)": 7
+      },
+      "two_attack_verdicts": 783,
+      "second_verdict_by_reaper": 343,
+      "first_verdict_s_median": 0.03137765,
+      "second_verdict_s_median": 0.089839037
+    }
+  }
+}
