@@ -68,11 +68,11 @@ Testbed: gateway Pi (Mosquitto + Stage 1 + Stage 2), client Pi A, client Pi B, P
 |---|---|---|---|
 | Two-Pi (conference / early journal) | R1–R5 | `PAPER_REPS = (6, 7, 8, 9)` | Historical; `analyze.py` defaults to these |
 | Phase 4, three-Pi + cloud (**current journal**) | E1–E5 | **90, 91, 92** | Reported in `main.tex` |
-| Phase 5, live validation | I0, A0–A3, P1–P5 (+P5N), G0, G3 | **93, 94, 95**; dry runs 900+ | Code ready, not yet run. **Runbook: `docs/phase5_runbook.md`** |
+| Phase 5, live validation (39 sessions) | I0, A0–A3, P1–P5, P5N, G0, G3 | **93, 94, 95**; dry runs 900+ | Code ready, not yet run. **Runbook: `docs/phase5_runbook.md`** |
 
 E1 benign (IPS); E2 one client attacks (IDS); E3 = E2 in IPS; E4 attacks split across both clients (IDS); E5 = E4 in IPS. Full runbook: `docs/phase4_runbook.md`.
 
-Phase 5 replaces the paper's computed-from-logs results with live ones and adds a resource ablation; reps 90–92 stay the source for everything already live. I0 idle baseline; A0–A3 stage ablation (none / IPS / PQC / both) with CPU, RAM, queue and temperature logged by `experiments/resource_monitor.py`; P1–P5 = E1–E5 with the admission context on, escalation on in P3/P5; G0/G3 = E3 without allow-list at γ = 0 / 0.3. Energy is not measured (no power meter). On Pi A one command runs a whole block in the planned order, after a preflight (same code fingerprint on all Pis, Pi B polling, cloud reachable, `GW_DEVICE_IP_MAP` matches); rerunning it resumes:
+Phase 5 replaces the paper's computed-from-logs results with live ones and adds a resource ablation; reps 90–92 stay the source for everything already live. I0 idle baseline; A0–A3 stage ablation (none / IPS / PQC / both) with CPU, RAM, queue and temperature logged by `experiments/resource_monitor.py`; P1–P5 = E1–E5 with the admission context on, escalation on in P3/P5, and P5N = P5 with escalation protection off; G0/G3 = E3 without allow-list at γ = 0 / 0.3. Energy is not measured (no power meter). On Pi A one command runs a whole block in the planned order, after a preflight (same code fingerprint on all Pis, Pi B polling, cloud reachable, `GW_DEVICE_IP_MAP` matches); rerunning it resumes:
 ```bash
 sudo .venv/bin/python experiments/client_runner.py --block A|P|G [--dry-run]
 python experiments/phase5_check.py --reps 93 94 95      # after each block, on the merged results

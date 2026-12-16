@@ -24,7 +24,7 @@ E4/E5 partition ATTACKS so the combined schedule matches one full pass (E2/E3 vo
 
 Phase 5 (live validation, docs/phase5_runbook.md). Reported reps 93–95; dry runs 900+.
   A0–A3  E1 load; stage ablation: none / IPS only / PQC only / both
-  P1–P5  E1–E5 with the admission context on; escalation on in P3, P5 (P5N: protection off)
+  P1–P5  E1–E5 with the admission context on; escalation on in P3, P5, P5N (P5N: protection off)
   G0/G3  E3 topology, IPS, no allow-list; client share γ = 0 / 0.3
   I0     idle baseline: Mosquitto only, no clients, 300 s (first in every A rep)
   Run a whole block with  client_runner.py --block A|P|G [--dry-run]  (order below).
@@ -154,14 +154,14 @@ PHASE5_RUNS = ("I0", "A0", "A1", "A2", "A3", "P1", "P2", "P3", "P4", "P5", "P5N"
 PHASE5_REPS = (93, 94, 95)
 PHASE5_DRY_REP = 900          # dry runs use the rep-93 order with this rep number
 PHASE5_COOLDOWN_S = 120       # pause between sessions of a block (gateway cools down)
-# Fixed, pre-randomised order per block and rep. P5N is optional: run it with --runs P5N.
+# Fixed, pre-randomised order per block and rep (39 sessions in all).
 PHASE5_ORDER = {
     "A": {93: ["I0", "A2", "A0", "A3", "A1"],
           94: ["I0", "A1", "A3", "A0", "A2"],
           95: ["I0", "A0", "A2", "A1", "A3"]},
-    "P": {93: ["P1", "P3", "P5", "P2", "P4"],
-          94: ["P4", "P2", "P1", "P5", "P3"],
-          95: ["P5", "P1", "P4", "P3", "P2"]},
+    "P": {93: ["P1", "P5N", "P3", "P5", "P2", "P4"],
+          94: ["P4", "P2", "P1", "P5", "P3", "P5N"],
+          95: ["P5N", "P5", "P1", "P4", "P3", "P2"]},
     "G": {93: ["G3", "G0"],
           94: ["G0", "G3"],
           95: ["G3", "G0"]},

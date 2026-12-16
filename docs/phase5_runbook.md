@@ -6,7 +6,7 @@
 - New reported reps: **93, 94, 95**. Dry runs: reps **900+** (never reported, never used for tuning reported numbers).
 - Settings are fixed before the campaign. Any code change after the first reported session means a new campaign.
 
-## 1. Runs (12 run types × 3 reps = 36 sessions, + optional P5N)
+## 1. Runs (13 run types × 3 reps = 39 sessions)
 
 | Run | Topology (as) | Stage 1 | Stage 2 | Extra settings | Replaces in paper |
 |---|---|---|---|---|---|
@@ -14,16 +14,15 @@
 | A0 | E1 (Pi A + Pi B benign) | off | off | — | new ablation/resource table |
 | A1 | E1 | IPS | off | — | ablation |
 | A2 | E1 | off | on (cloud) | — | ablation |
-| A3 | E1 | IPS | on (cloud) | — (same as E1) | ablation |
+| A3 | E1 | IPS | on (cloud) | — (E1 settings; see Section 2a) | ablation |
 | P1 | E1 | IPS | on | context | context: benign-only addresses, no attack |
 | P2 | E2 | IDS | on | context | context: benign-only address under attack |
 | P3 | E3 | IPS | on | context + escalation | escalation (attack-only host), context |
 | P4 | E4 | IDS | on | context | context: shared address, no blocks (91% watch) |
 | P5 | E5 | IPS | on | context + escalation | escalation (shared host), context (52.7% hostile) |
+| P5N | E5 | IPS | on | context + escalation, **protection off** | "without this safeguard" (91.4%) |
 | G0 | E3, **no allow-list** | IPS, **γ = 0** | on | — | "six of nine" subscriber blocks; 12.3% |
 | G3 | E3, **no allow-list** | IPS, γ = 0.3 | on | — | 0.39%; 2,081 → 2,048 attack blocks |
-
-Optional **P5N** = P5 with `FW_ESCALATE_PROTECT=false`. Needed only to keep the sentence "Without this safeguard … reduced residual admissions by 91.4%". If skipped, delete that sentence.
 
 **Removed from the paper, not rerun:** the τ/K sweep (Fig. 5b) and the escalation curve over N (Fig. `fig:escalation`). Each point is its own configuration.
 
@@ -31,11 +30,11 @@ Optional **P5N** = P5 with `FW_ESCALATE_PROTECT=false`. Needed only to keep the 
 
 | Setting | Value | Runs |
 |---|---|---|
-| `FW_CONTEXT_FILE`, `GW_CONTEXT_FILE` | `results/gateway/<session>/context.json` (same file) | P1–P5 |
-| `GW_DEVICE_IP_MAP` | `pi1=<Pi A IP>,pi2=<Pi B IP>` (in `.env`) | P1–P5 |
-| `CLOUD_QUARANTINE_AT` | `hostile` (default; label only, messages still accepted) | P1–P5 |
-| `FW_ESCALATE_AFTER_N` / `FW_ESCALATE_WINDOW_S` | 5 / 60 | P3, P5 |
-| `FW_ESCALATE_PROTECT` / `FW_PROTECT_AFTER` | true / 3 (code defaults) | P3, P5 |
+| `FW_CONTEXT_FILE`, `GW_CONTEXT_FILE` | `results/gateway/<session>/context.json` (same file) | P1–P5N |
+| `GW_DEVICE_IP_MAP` | `pi1=<Pi A IP>,pi2=<Pi B IP>` (in `.env`) | P1–P5N |
+| `CLOUD_QUARANTINE_AT` | `hostile` (default; label only, messages still accepted) | P1–P5N |
+| `FW_ESCALATE_AFTER_N` / `FW_ESCALATE_WINDOW_S` | 5 / 60 | P3, P5, P5N |
+| `FW_ESCALATE_PROTECT` / `FW_PROTECT_AFTER` | true / 3 (code defaults); **false** in P5N | P3, P5, P5N |
 | `FW_MIN_CLIENT_SHARE` | 0 | G0 |
 | allow-list | none (no loopback, no Pi A) | G0, G3 |
 | everything else | `plan.FIXED_FW_SETTINGS` (τ = 0.5, γ = 0.3, K = 2) | all |
@@ -58,6 +57,21 @@ Escalation and context stay **off** in A and G runs, so each run tests one thing
 
 **Already logged, no change:** firewall events `address_escalated`, `packet_dropped_escalated`; cloud `uplink.jsonl` per-message `admission_risk` and `quarantined`; Stage 2 CSV timings.
 
+## 2a. Comparability with reps 90–92 (state these in the paper)
+
+Same as reps 90–92: classifier and scaler files, the 32 features, τ = 0.5, γ = 0.3 (except G0), K = 2, flow-segment triggers, the benign workloads, the attack generators and rates, the session timing, the three-Pi topology, the hotspot and the cloud receiver.
+
+Different, by design or since the 90–92 commit (`cd44630`):
+- **Device-hop replay guard on** (`GW_DEVICE_REPLAY_GUARD=1`, added after 90–92). It touches Stage 2 only; an MQTT redelivery with the same sequence number is now dropped at the gateway instead of being marked duplicate at the receiver.
+- **Resource monitor running** in every Phase 5 session (its own CPU and RSS are logged, so they can be subtracted).
+- **Uplink status file** written once a second by the uplink thread.
+- **Admission context** (P runs): per-packet address tracking in Stage 1, a context file written once a second, and 27 B more per envelope (version-2 envelope).
+- **Escalation** (P3, P5, P5N): new connections from an escalated address are dropped at the first packet.
+- **Allow-list removed** (G0, G3), so the loopback subscriber and Pi A can be blocked.
+- **Run order and 120 s cool-down** differ from 90–92; temperature is logged so thermal effects can be checked.
+
+Compare P3/P5 with E3/E5 only on Stage 1 quantities (admitted attack packets, blocks). Do not compare ablation CPU with 90–92 (no resource data there).
+
 ## 3. How a block runs (one command on Pi A)
 
 ```bash
@@ -68,10 +82,10 @@ sudo .venv/bin/python experiments/client_runner.py --block A --dry-run  # one re
 | Block | Rep 93 | Rep 94 | Rep 95 |
 |---|---|---|---|
 | A | I0, A2, A0, A3, A1 | I0, A1, A3, A0, A2 | I0, A0, A2, A1, A3 |
-| P | P1, P3, P5, P2, P4 | P4, P2, P1, P5, P3 | P5, P1, P4, P3, P2 |
+| P | P1, P5N, P3, P5, P2, P4 | P4, P2, P1, P5, P3, P5N | P5N, P5, P1, P4, P3, P2 |
 | G | G3, G0 | G0, G3 | G3, G0 |
 
-The order is fixed in `plan.PHASE5_ORDER`. Between sessions Pi A waits 120 s so the gateway cools down. Estimated time (Pi A prints its own estimate): A ≈ 3.0 h, P ≈ 3.4 h, G ≈ 1.7 h; a dry run takes about a third. P5N, if wanted: `--runs P5N --reps 3 --first-rep 93`.
+The order is fixed in `plan.PHASE5_ORDER`. Between sessions Pi A waits 120 s so the gateway cools down. Estimated time (Pi A prints its own estimate): A ≈ 3.0 h, P ≈ 3.9 h, G ≈ 1.7 h; a dry run takes about a third.
 
 **Before the first session** Pi A asks the agent for a preflight and refuses to start if any check fails:
 
@@ -125,7 +139,36 @@ A failed session: fix the cause and rerun the block command. Never edit result f
 - [ ] Keep `results/cloud/uplink.jsonl` on the PC (do not delete or rotate); sessions are matched by time.
 - [ ] Do not edit code once rep 93 has started. A change means a new campaign.
 
-## 7. Expected effects (do not tune on them)
+## 7. Analysis rules (`experiments/phase5_analysis.py`, written on the dry runs)
+
+**Resource table** (per run type; mean over the three reps with the min–max across reps):
+
+| Quantity | Statistic | When the component is off |
+|---|---|---|
+| CPU, system and per process | mean and P95 of the 1 Hz samples, above I0 | process absent → N/A |
+| RAM | mean and peak RSS per process; system used above I0 | process absent → N/A |
+| NFQUEUE backlog | peak of the 1 Hz samples (a sampled peak, not the true maximum) | Stage 1 off (I0, A0, A2) → N/A, not 0 |
+| NFQUEUE drops | counter at the end minus counter at the start | Stage 1 off → N/A |
+| Uplink queue | peak depth; queue-full drops | Stage 2 off (I0, A0, A1) → N/A, not 0 |
+| Temperature | maximum; any throttling flag set (yes/no) | always measured |
+
+A blank in `resources.csv` means "not available" and must never be averaged as zero.
+
+**Report as measured.** G0/G3, P3/P5/P5N and the context runs use new sessions and live enforcement, so their false-positive rates, subscriber blocks, escalation reductions and context shares are reported as measured, even if they differ a lot from the earlier log-computed values (12.3%, 0.39%, six of nine, 92.9%, 17.9%, 91.4%, 52.7%). Do not adjust settings to reproduce them.
+
+## 8. Planned manuscript changes (after the analysis)
+
+| Current content | Phase 5 version |
+|---|---|
+| Timed-processing table | Resource ablation table (keep the 1.43 ms and ~3 ms timing figures) |
+| Policy sweep figure (Fig. 5b) | Live attribution comparison, G0 vs G3 |
+| Escalation table (computed from logs) | Live escalation table: P3, P5, P5N |
+| Admission-context figure (computed from logs) | Live admission-context figure: P1–P5 |
+| Escalation curve over N | Remove |
+| Limitations about replay, resources, queue backlog | Remove where resolved |
+| Energy limitation | Keep |
+
+## 9. Expected effects (do not tune on them)
 
 - P3/P5: escalation drops later connections from the attacking address at the first packet, so later attacks in Pi B's schedule are refused. Report what is measured; it will differ from the replay estimates.
 - G0: the gateway's own subscriber and Pi A's subscriber may be blocked during publish and malformed floods, and Stage 2 delivery may fall (the gateway reconnects on a new port after its keepalive expires). That is the result being measured.
