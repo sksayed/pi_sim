@@ -55,7 +55,9 @@ Escalation and context stay **off** in A and G runs, so each run tests one thing
 
 **Idle baseline:** run I0 opens every A rep automatically (Mosquitto only, no clients, 300 s), so CPU and RAM can be reported above idle.
 
-**Already logged, no change:** firewall events `address_escalated`, `packet_dropped_escalated`; cloud `uplink.jsonl` per-message `admission_risk` and `quarantined`; Stage 2 CSV timings.
+**Cloud uploads, one log per session:** `results/gateway/<session>/cloud_uplink.jsonl` holds every message's HTTPS result (accepted, duplicate, rejected by the replay rules, or failed), end-to-end and round-trip times, and the cloud's `admission_risk` and `quarantined` verdict. The analysis uses this file, so no clock matching between the PC and the gateway is needed. The PC's own log (`results/cloud/uplink*.jsonl`) is the cross-check, matched by device id and sequence number.
+
+**Already logged, no change:** firewall events `address_escalated`, `packet_dropped_escalated`; Stage 2 CSV timings.
 
 ## 2a. Comparability with reps 90–92 (state these in the paper)
 
@@ -93,7 +95,8 @@ The order is fixed in `plan.PHASE5_ORDER`. Between sessions Pi A waits 120 s so 
 |---|---|
 | Stale code on one Pi (Phase 4 had a stale Pi A) | Gateway, Pi A and Pi B compare a fingerprint of the experiment code; any difference stops the block. Diff two machines with `python experiments/plan.py --fingerprint -v`. |
 | Pi B not running, or crashed | Pi B reports to the agent every 2 s; the block will not start without it. In `--auto`, Pi B now waits indefinitely between blocks (was 1 h). |
-| Cloud receiver not started on the PC | The agent opens a TCP connection to `CLOUD_URL` before every run with Stage 2. |
+| Cloud receiver not started, PC asleep, or PC address changed | Before every run with Stage 2 the agent calls the receiver's `/health` over TLS with the pinned certificate, as the uplink does. A stale certificate (the PC got a new address and `setup_pc` issued a new one) stops the block here instead of failing every upload. |
+| Cloud log too big for GitHub (`uplink.jsonl` is already 49 MB; the limit is 100 MB) | The receiver starts a new `results/cloud/uplink_<time>.jsonl` past 40 MB. The Phase 4 file stays unchanged. |
 | Hotspot gave a Pi a new address | Context runs check `GW_DEVICE_IP_MAP` against the real addresses of Pi A and Pi B. |
 | Session interrupted (Phase 4 rep 10) | Pi A marks a session `completed` only when it ends normally. Rerun the same command: finished sessions are skipped, the interrupted one is moved to `results/*/_aborted/` and run again. |
 | Agent exited after each run list | Block mode no longer sends `finish`; the agent and Pi B stay up for the next block. |
@@ -109,14 +112,14 @@ The same checks run again at every session start, so a Pi that drops out mid-blo
 **Gateway `.env`:** `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Do not set context or escalation variables there.
 
 **Start, in this order:**
-1. PC: `python -m cloud.https_server`
+1. PC: `python -m cloud.https_server`. Set Windows sleep to **Never** while plugged in and pause Windows Update for the campaign; a sleeping PC fails every upload. If the PC's address changes, copy the new bundle to the gateway and run `python -m cloud.setup_gateway` there (preflight says so).
 2. Gateway: `sudo .venv/bin/python experiments/gateway_agent.py`
 3. Pi B: `sudo .venv/bin/python experiments/extra_client.py --tag pi2 --auto` (leave it running for all blocks)
 4. Pi A: the block command (Section 3). `sudo` is needed for the SYN flood.
 
 **Sequence:** dry runs of A, P, G (`--dry-run`) → `python experiments/phase5_check.py --reps 900` → write and test the analysis on the dry runs → blocks A, P, G (reps 93–95), checking after each.
 
-**After each block:** push results from the gateway first, then Pi A, Pi B and the PC (`git add results && git commit && git push`, to `origin` and `gitlab`); pull everything on one machine and run
+**After each block:** push results from the gateway first, then Pi A, Pi B and the PC (`git add results && git commit && git push`, to `origin` and `gitlab`; on the PC this includes every `results/cloud/uplink*.jsonl`); pull everything on one machine and run
 ```bash
 python experiments/phase5_check.py --reps 93 94 95
 ```
@@ -128,15 +131,17 @@ A failed session: fix the cause and rerun the block command. Never edit result f
 - `experiments/gateway_agent.py` — stage switches, preflight, peer tracking, aborted sessions kept, resource monitor.
 - `experiments/client_runner.py` — `--block`, `--dry-run`, preflight, resume, cooldown.
 - `experiments/extra_client.py` — reports tag and code fingerprint; waits indefinitely with `--auto`.
-- `experiments/resource_monitor.py` — new. `gateway/cloud_uplink.py` — queue status file.
-- `experiments/phase5_check.py` — new. Checks settings, files, resource log, throttling, completion and code fingerprints.
+- `experiments/resource_monitor.py` — new. `gateway/cloud_uplink.py` — queue status file; the cloud's context verdict is kept with each upload result.
+- `cloud/https_server.py` — log rotation at 40 MB (`CLOUD_LOG_MAX_MB`).
+- `experiments/phase5_check.py` — new. Checks settings, files, resource log, throttling, completion, code fingerprints, and cloud acceptance and context tags per session.
 - Still to write: `experiments/phase5_analysis.py`, after the dry runs and against their real output.
 
 ## 6. Prepare before the campaign (user)
 
 - [ ] Fixed IPs for Pi A and Pi B (hotspot DHCP reservation); otherwise update `GW_DEVICE_IP_MAP` when preflight says so.
 - [ ] Same physical setup as reps 90–92 (hotspot, positions, OS, SD card); no HDMI or extra USB devices on the gateway. Write down any difference.
-- [ ] Keep `results/cloud/uplink.jsonl` on the PC (do not delete or rotate); sessions are matched by time.
+- [ ] Keep every `results/cloud/uplink*.jsonl` on the PC; do not delete or edit them. Rotation is automatic.
+- [ ] PC: sleep off, Windows Update paused, plugged in, same Wi-Fi as the Pis.
 - [ ] Do not edit code once rep 93 has started. A change means a new campaign.
 
 ## 7. Analysis rules (`experiments/phase5_analysis.py`, written on the dry runs)

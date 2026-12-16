@@ -37,6 +37,27 @@ BIND = os.getenv("CLOUD_BIND", "0.0.0.0")
 LOG_PATH = Path(os.getenv("CLOUD_LOG", str(REPO_ROOT / "results" / "cloud" / "uplink.jsonl")))
 REPLAY_PATH = Path(os.getenv("CLOUD_REPLAY", str(REPO_ROOT / "results" / "cloud" / "replay_state.json")))
 MAX_BODY = 256 * 1024
+# Start a new log file past this size (GitHub refuses files over 100 MB).
+# The full file stays as it was; readers take results/cloud/uplink*.jsonl.
+LOG_MAX_BYTES = int(float(os.getenv("CLOUD_LOG_MAX_MB", "40")) * 1e6)
+
+
+def _fresh_log_path(base: Path) -> Path:
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    path, n = base.with_name(f"{base.stem}_{stamp}{base.suffix}"), 1
+    while path.exists():
+        path, n = base.with_name(f"{base.stem}_{stamp}-{n}{base.suffix}"), n + 1
+    return path
+
+
+def pick_log_path(base: Path) -> Path:
+    """base, or the newest rotated file below the limit, or a new rotated file."""
+    if not base.exists() or base.stat().st_size < LOG_MAX_BYTES:
+        return base
+    rotated = sorted(base.parent.glob(f"{base.stem}_*{base.suffix}"), key=lambda p: p.stat().st_mtime)
+    if rotated and rotated[-1].stat().st_size < LOG_MAX_BYTES:
+        return rotated[-1]
+    return _fresh_log_path(base)
 
 
 def reset_replay_file(path: Path) -> None:
@@ -101,6 +122,7 @@ class CloudState:
         self.proc = psutil.Process()
         self.proc.cpu_percent(interval=None)
         LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        self.log_path = pick_log_path(LOG_PATH)
 
     def set_clock_offset(self, offset_ns: int) -> None:
         with self.offset_lock:
@@ -131,8 +153,12 @@ class CloudState:
         record["mean_verify_decrypt_ns"] = int(crypto_sum / crypto_n) if crypto_n else None
         line = json.dumps(record, separators=(",", ":"))
         with self.log_lock:
-            with LOG_PATH.open("a") as fh:
+            with self.log_path.open("a") as fh:
                 fh.write(line + "\n")
+                size = fh.tell()
+            if size >= LOG_MAX_BYTES:
+                self.log_path = _fresh_log_path(LOG_PATH)
+                print(f"[CLOUD] log reached {size / 1e6:.0f} MB; continuing in {self.log_path.name}")
 
 
 STATE: CloudState | None = None
@@ -441,7 +467,7 @@ def main() -> int:
     stop = threading.Event()
     threading.Thread(target=_resource_loop, args=(stop,), daemon=True).start()
     threading.Thread(target=_clock_loop, args=(stop,), daemon=True).start()
-    print(f"[CLOUD] HTTPS on {BIND}:{PORT}  log={LOG_PATH}  replay={REPLAY_PATH}")
+    print(f"[CLOUD] HTTPS on {BIND}:{PORT}  log={STATE.log_path if STATE else LOG_PATH}  replay={REPLAY_PATH}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

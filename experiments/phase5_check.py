@@ -10,9 +10,9 @@ Run after each block, first on the dry runs (reps 900+), then on reps 93–95:
 For each session it checks that the gateway applied the planned settings
 (stages, client share, escalation, context, allow-list), that the expected
 files exist, that the resource log covers the session, that the Pi did not
-throttle, and that Pi A and Pi B logs are present. With results/cloud/uplink.jsonl
-present it also counts context-tagged messages for context runs. It reads
-results only and changes nothing.
+throttle, that Pi A and Pi B logs are present, and, from the session's
+cloud_uplink.jsonl, that the cloud accepted the messages (with context tags in
+context runs). It reads results only and changes nothing.
 """
 
 from __future__ import annotations
@@ -30,7 +30,6 @@ from experiments import plan  # noqa: E402
 
 GW = REPO / "results" / "gateway"
 CL = REPO / "results" / "client"
-CLOUD = REPO / "results" / "cloud" / "uplink.jsonl"
 
 
 def _fw_events(path: Path) -> dict:
@@ -47,17 +46,28 @@ def _fw_events(path: Path) -> dict:
     return counts
 
 
-def _cloud_ctx(t0: int, t1: int) -> dict:
+def _uploads(path: Path) -> tuple[dict, dict]:
+    """Upload outcomes and cloud context tags from a session's cloud_uplink.jsonl."""
+    reasons: dict[str, int] = {}
     risks: dict[str, int] = {}
-    if not CLOUD.exists():
-        return risks
-    with CLOUD.open() as fh:
+    with path.open() as fh:
         for line in fh:
-            if '"admission_risk"' not in line:
+            try:
+                rec = json.loads(line)
+            except ValueError:
                 continue
-            rec = json.loads(line)
-            if rec.get("event") == "accept" and t0 <= int(rec.get("t_ns", 0)) <= t1:
+            if rec.get("event") != "https_result":
+                continue
+            if rec.get("ok"):
+                r = "duplicate" if rec.get("duplicate") else "ok"
+            elif rec.get("http_status") in (400, 401, 409):
+                r = f"rejected:{rec.get('reason')}"   # cloud refused it (signature, replay rules)
+            else:
+                r = "failed"                          # not delivered after retries
+            reasons[r] = reasons.get(r, 0) + 1
+            if rec.get("ok") and rec.get("admission_risk"):
                 risks[rec["admission_risk"]] = risks.get(rec["admission_risk"], 0) + 1
+    return reasons, risks
     return risks
 
 
@@ -152,13 +162,31 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
     if len(set(fps.values())) > 1:
         fails.append(f"code differs between machines: {fps}")
 
-    # cloud context tags
-    if want["context"] and want["stage2"] and CLOUD.exists():
-        risks = _cloud_ctx(meta["start_wall_ns"] - 5_000_000_000, meta["stop_wall_ns"] + 30_000_000_000)
-        if not risks:
-            fails.append("no context-tagged messages at the cloud in this window")
+    # cloud uploads (gateway side, one log per session)
+    up = sdir / "cloud_uplink.jsonl"
+    if want["stage2"]:
+        if not up.exists():
+            fails.append("cloud_uplink.jsonl missing: the gateway did not post to the cloud")
         else:
-            warns.append(f"cloud context tags {risks}")
+            reasons, risks = _uploads(up)
+            sent = sum(reasons.values())
+            ok = reasons.get("ok", 0) + reasons.get("duplicate", 0)
+            if not ok:
+                fails.append(f"no message accepted by the cloud {reasons}")
+            elif ok < 0.99 * sent:
+                warns.append(f"cloud accepted {ok}/{sent} {reasons}")
+            if want["context"]:
+                if not risks:
+                    fails.append("no context-tagged message accepted by the cloud")
+                else:
+                    warns.append(f"cloud context tags {risks}")
+        st = sdir / "uplink_status.json"
+        if st.exists():
+            s = json.loads(st.read_text())
+            if s.get("dropped") or s.get("qsize"):
+                warns.append(f"uplink queue at stop: qsize {s.get('qsize')}, dropped {s.get('dropped')}")
+    elif up.exists():
+        fails.append("cloud_uplink.jsonl present although Stage 2 was off")
     return run_id, fails, warns
 
 
@@ -173,8 +201,6 @@ def main() -> int:
         if run in plan.PHASE5_RUNS and rep.isdigit() and (not args.reps or int(rep) in args.reps):
             sessions.append(sdir)
     print(f"plan {plan.PLAN_ID}; {len(sessions)} Phase 5 sessions")
-    if not CLOUD.exists():
-        print("(results/cloud/uplink.jsonl not found: cloud context counts skipped)")
 
     bad = 0
     for sdir in sessions:

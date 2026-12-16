@@ -33,11 +33,13 @@ import shutil
 import signal
 import socket
 import socketserver
+import ssl
 import subprocess
 import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -158,16 +160,36 @@ def _load_env() -> dict:
 
 
 def _cloud_reachable(env: dict) -> str:
-    """'' if the HTTPS receiver accepts a TCP connection, else the reason."""
+    """'' if GET /health succeeds over TLS with the pinned cloud certificate, else the reason.
+
+    Same TLS settings as gateway/cloud_uplink.py, so a stale certificate (the PC's
+    address changed and setup_pc issued a new one) fails here, not in the run.
+    """
     url = urllib.parse.urlparse(env.get("CLOUD_URL", ""))
     if not url.hostname:
         return "CLOUD_URL is not set in .env"
     port = url.port or 443
     try:
         socket.create_connection((url.hostname, port), timeout=3).close()
-        return ""
     except OSError as exc:
-        return f"cloud receiver {url.hostname}:{port} not reachable ({exc}): start python -m cloud.https_server on the PC"
+        return (f"cloud receiver {url.hostname}:{port} not reachable ({exc}): start "
+                "python -m cloud.https_server on the PC and keep the PC awake")
+    cert = env.get("CLOUD_TLS_CERT", "")
+    if cert and not Path(cert).is_absolute():
+        cert = str(REPO_ROOT / cert)
+    if not cert or not Path(cert).exists():
+        return f"CLOUD_TLS_CERT missing on the gateway ({cert or 'not set'}): run python -m cloud.setup_gateway"
+    try:
+        ctx = ssl.create_default_context()
+        ctx.load_verify_locations(cert)
+        health = f"{url.scheme}://{url.netloc}/health"
+        with urllib.request.urlopen(health, context=ctx, timeout=5) as resp:
+            if resp.status == 200:
+                return ""
+            return f"cloud /health answered HTTP {resp.status}"
+    except (OSError, ssl.SSLError, ValueError) as exc:
+        return (f"cloud TLS check failed ({exc}). If the PC address changed, copy the new bundle "
+                "from the PC and run python -m cloud.setup_gateway on the gateway")
 
 
 class Agent:
@@ -310,6 +332,9 @@ class Agent:
         env.update(run.get("fw_overrides", {}))
         if run.get("monitor"):
             env["GW_UPLINK_STATUS_FILE"] = str(out / "uplink_status.json")
+            # One upload log per Phase 5 session: every message's HTTPS result and
+            # the cloud's context verdict, matched without clock offsets.
+            env["GW_CLOUD_LOG"] = str(out / "cloud_uplink.jsonl")
         print(f"[AGENT] FW_ALLOW_IPS={allow_csv or '(none)'}  extra_file={allow_file.name}")
 
         if stage1:

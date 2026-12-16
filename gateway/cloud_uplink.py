@@ -143,6 +143,8 @@ class CloudUplink:
                         "t_verify_decrypt_ns": last_body.get("t_verify_decrypt_ns"),
                         "attempts": attempts,
                         "reason": "duplicate" if last_body.get("duplicate") else "ok",
+                        "admission_risk": last_body.get("admission_risk"),
+                        "quarantined": last_body.get("quarantined"),
                     })
                     break
                 if last_status in (400, 401, 409):
@@ -162,6 +164,7 @@ class CloudUplink:
                         "t_verify_decrypt_ns": last_body.get("t_verify_decrypt_ns"),
                         "attempts": attempts,
                         "reason": last_body.get("reason", "rejected"),
+                        "admission_risk": last_body.get("admission_risk"),
                     })
                     break
                 reason = last_body.get("reason", f"http_{last_status}")
