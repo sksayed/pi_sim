@@ -49,7 +49,8 @@ Escalation and context stay **off** in A and G runs, so each run tests one thing
 - NFQUEUE backlog and drops from `/proc/net/netfilter/nfnetlink_queue`;
 - broker load as Mosquitto CPU and RSS, plus packets through Stage 1 (NFQUEUE id sequence). The monitor does not subscribe to `$SYS`, so it adds no broker connection for Stage 1 to inspect;
 - uplink queue depth (`gateway/cloud_uplink.py`);
-- SoC temperature and throttling flags (`vcgencmd measure_temp`, `get_throttled`).
+- SoC temperature and throttling flags (`vcgencmd measure_temp`, `get_throttled`);
+- CPU clock in MHz (`cpu_mhz`). The governor stays `ondemand` (600–1800 MHz), as in reps 90–92, so the clock rises with load.
 
 **Energy: not measured.** The Pi 4B has no built-in power sensor and no external meter is available, so "energy consumption" stays in the paper's limitations sentence. Do not estimate energy from CPU load.
 
@@ -150,7 +151,7 @@ A failed session: fix the cause and rerun the block command. Never edit result f
 
 | Quantity | Statistic | When the component is off |
 |---|---|---|
-| CPU, system and per process | mean and P95 of the 1 Hz samples, above I0 | process absent → N/A |
+| CPU, system and per process | mean and P95 of the 1 Hz samples, above I0, reported with the mean CPU clock (CPU % at 600 MHz is less work than at 1800 MHz) | process absent → N/A |
 | RAM | mean and peak RSS per process; system used above I0 | process absent → N/A |
 | NFQUEUE backlog | peak of the 1 Hz samples (a sampled peak, not the true maximum) | Stage 1 off (I0, A0, A2) → N/A, not 0 |
 | NFQUEUE drops | counter at the end minus counter at the start | Stage 1 off → N/A |

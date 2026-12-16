@@ -10,7 +10,7 @@ idle baseline before each ablation block (agent stopped, Mosquitto running):
 
 Each row: system CPU (total and per core), load, RAM; CPU % (100 = one core),
 RSS and thread count of mosquitto, the firewall, gateway.py and this monitor;
-NFQUEUE counters; uplink queue depth; SoC temperature; throttling flags.
+NFQUEUE counters; uplink queue depth; SoC temperature; throttling flags; CPU clock (MHz).
 
 The monitor opens no broker connection, so Stage 1 never inspects its traffic.
 """
@@ -31,6 +31,9 @@ import psutil
 PROCS = ("mosquitto", "firewall", "gateway", "monitor")
 NFQUEUE_PROC = Path("/proc/net/netfilter/nfnetlink_queue")
 THERMAL = Path("/sys/class/thermal/thermal_zone0/temp")
+# All four Pi 4 cores share one clock. The ondemand governor moves it between
+# 600 and 1800 MHz, so CPU % at different loads is work at different speeds.
+CPU_FREQ = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 THROTTLE_EVERY_S = 5.0
 
 
@@ -97,6 +100,13 @@ def _temp_c() -> str:
         return ""
 
 
+def _cpu_mhz() -> str:
+    try:
+        return str(int(CPU_FREQ.read_text().strip()) // 1000)
+    except (OSError, ValueError):
+        return ""
+
+
 def _throttled() -> str:
     try:
         out = subprocess.run(["vcgencmd", "get_throttled"], capture_output=True,
@@ -141,7 +151,7 @@ def main() -> int:
               + ["load1", "mem_used_mb", "mem_avail_mb"]
               + [f"{n}_{m}" for n in PROCS for m in ("cpu_pct", "rss_mb", "threads")]
               + ["nfq_queue_total", "nfq_dropped", "nfq_user_dropped", "nfq_id_seq",
-                 "uplink_qsize", "uplink_status_age_s", "temp_c", "throttled"])
+                 "uplink_qsize", "uplink_status_age_s", "temp_c", "throttled", "cpu_mhz"])
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -193,6 +203,7 @@ def main() -> int:
                 throttled = _throttled()
                 next_throttle = now + THROTTLE_EVERY_S
             row["throttled"] = throttled
+            row["cpu_mhz"] = _cpu_mhz()
             w.writerow(row)
 
             if t_end is not None and now >= t_end:
