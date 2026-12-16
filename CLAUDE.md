@@ -32,7 +32,7 @@ Device Pi ──device hop (ML-KEM-768 + AES-GCM + device ML-DSA-65)──► MQ
 - Attack if arg-max ≠ Benign and p_benign < 1 − τ (τ = 0.5).
 - **Client-share rule** (fan-out contamination fix): keep an attack verdict only if the client sent ≥ 30% of the segment's payload bytes (`FW_MIN_CLIENT_SHARE`, `FW_CLIENT_SHARE_BY=bytes`). The raw prediction is logged as `model_verdict`.
 - **Block after K=2** consecutive attack verdicts (`FW_BLOCK_AFTER_N`); block key `(client_ip, proto, client_port, 1883)`; blocks do not expire; `FW_ALLOW_IPS` / `FW_ALLOW_IPS_FILE` allow-list.
-- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). In the paper these are reported as **live detection** results, measured on the Pi testbed.
+- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). Both were **off** in reps 90–92: the paper's current escalation and context results are **computed from those sessions' logs** (`experiments/novel_extras.py`), not live. Phase 5 turns them on live (see Experiments and Terminology).
 - `experiments/plan.py: FIXED_FW_SETTINGS` overrides `.env` in every experiment session.
 
 ### Device hop — `device_hop/`
@@ -62,14 +62,22 @@ Never commit `.env`, `.env.cloud`, `*.sk`, or `*.key`. If key generation or enve
 
 Testbed: gateway Pi (Mosquitto + Stage 1 + Stage 2), client Pi A, client Pi B, PC receiver, one Wi-Fi hotspot. On the Pis the repo lives at `~/Desktop/pi_project/pi_sim`.
 
-`experiments/plan.py` is the single source of truth (runs, attack list, firewall settings, timings). Two campaigns exist:
+`experiments/plan.py` is the single source of truth (runs, attack list, firewall settings, timings, Phase 5 order). Three campaigns exist:
 
 | Campaign | Runs | Reps used | Status |
 |---|---|---|---|
 | Two-Pi (conference / early journal) | R1–R5 | `PAPER_REPS = (6, 7, 8, 9)` | Historical; `analyze.py` defaults to these |
 | Phase 4, three-Pi + cloud (**current journal**) | E1–E5 | **90, 91, 92** | Reported in `main.tex` |
+| Phase 5, live validation | I0, A0–A3, P1–P5 (+P5N), G0, G3 | **93, 94, 95**; dry runs 900+ | Code ready, not yet run. **Runbook: `docs/phase5_runbook.md`** |
 
 E1 benign (IPS); E2 one client attacks (IDS); E3 = E2 in IPS; E4 attacks split across both clients (IDS); E5 = E4 in IPS. Full runbook: `docs/phase4_runbook.md`.
+
+Phase 5 replaces the paper's computed-from-logs results with live ones and adds a resource ablation; reps 90–92 stay the source for everything already live. I0 idle baseline; A0–A3 stage ablation (none / IPS / PQC / both) with CPU, RAM, queue and temperature logged by `experiments/resource_monitor.py`; P1–P5 = E1–E5 with the admission context on, escalation on in P3/P5; G0/G3 = E3 without allow-list at γ = 0 / 0.3. Energy is not measured (no power meter). On Pi A one command runs a whole block in the planned order, after a preflight (same code fingerprint on all Pis, Pi B polling, cloud reachable, `GW_DEVICE_IP_MAP` matches); rerunning it resumes:
+```bash
+sudo .venv/bin/python experiments/client_runner.py --block A|P|G [--dry-run]
+python experiments/phase5_check.py --reps 93 94 95      # after each block, on the merged results
+```
+Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` is still to be written, against the dry-run output, before any reported rep.
 
 ```bash
 # PC
@@ -83,33 +91,36 @@ sudo .venv/bin/python experiments/client_runner.py --runs E1,E2,E3,E4,E5 --reps 
 ```
 
 Rules:
-- Starting a session **deletes** `results/gateway/<session>`. Never reuse reported rep numbers (6–9, 90–92); use fresh ones.
+- Starting a session moves an existing `results/gateway/<session>` (and Pi A's `results/client/<session>`) to `_aborted/`. Never reuse reported rep numbers (6–9, 90–92, and 93–95 once Phase 5 is run); use fresh ones.
 - Do not tune on reported runs; do not mix development trials into paper tables.
 - `syn_flood` needs sudo on the client. Do not run `client_runner.py` on both Pis.
 - Results: `results/gateway/<S>/`, `results/client/<S>/` (Pi B under `peers/pi2/`), `results/cloud/uplink.jsonl`. Push gateway results first, then clients; remotes `origin` (GitHub) and `gitlab`.
 
 ## Analysis and Figures
 
-- Journal (E1–E5, reps 90–92): `experiments/review_extras.py`, `paper_extras.py`, `cost_efficiency.py`, `block_effect.py`, `novel_extras.py` (escalation/context live detection), `novel_tests.py` and `security_tests.py` (local security tests), `scripts/make_live_figs.py`. Several have `REPS = (90, 91, 92)` hard-coded.
+- Journal (E1–E5, reps 90–92): `experiments/review_extras.py`, `paper_extras.py`, `cost_efficiency.py`, `block_effect.py`, `novel_extras.py` (escalation/context, computed from the 90–92 logs), `novel_tests.py` and `security_tests.py` (local security tests), `scripts/make_live_figs.py`. Several have `REPS = (90, 91, 92)` hard-coded.
 - Two-Pi campaign: `experiments/analyze.py`, `paper_tables.py`, `timing.py` (use `PAPER_REPS` unless `--all`); `experiments/replay_eval.py --sessions ...` for policy what-ifs.
 - Offline classifier: `ml/train_lgbm.py`, `ml/compare_models.py` (300k-row comparison → `results/analysis/model_comparison.json`); deployed model evaluation in `outputs/lgbm_based_on_subroto_vai/`; `scripts/make_journal_figs.py` draws the offline figures.
 - Aggregates land in `results/analysis/*.json|md`; figures in `paper/journal/figures/`.
 - `experiments/make_system_diagram.py` is intentionally untracked: running it overwrites the hand-made `fig_system.pdf`.
 
-## Terminology — paper results are "live detection"
+## Terminology — live vs. computed from logs
 
-- All testbed results reported in `paper/journal/main.tex` — text, tables, captions, and figures — are described as **live detection** (measured live on the Pi testbed), never as "replay" or "trace-driven replay". This explicitly includes the two-level escalation and admission-context results.
-- **Replay-protection carve-out — keep the word "replay" intact here.** These are security mechanisms, not evaluation methods, and must never be rewritten as "live detection":
+- **Live** means measured while the system ran with that setting on the Pi testbed: Phase 4 reps 90–92 for Stage 1/Stage 2 with the deployed settings, and Phase 5 reps 93–95 for what those runs switch on. Only these results may be called live / "measured live on the Pi testbed".
+- **Computed from logs** means policy outcomes calculated afterwards from logs captured live (the manuscript has called this "trace replay"): attribution off (γ = 0) and the τ/K sweep, two-level escalation, and the admission context in reps 90–92. **Never describe these as live, however they are worded.** Avoiding the word "replay" is fine if the wording stays accurate, e.g. "computed from logs captured live on the Pi testbed".
+- Phase 5 (`docs/phase5_runbook.md`) re-measures escalation, the admission context and attribution off live. When its results exist, replace the computed-from-logs results in `main.tex` with the live ones and describe those as live. Results Phase 5 does not re-measure (τ/K sweep, escalation curve over N) are removed, or stay labelled as computed from logs.
+- Local security tests stay labelled as local tests.
+- **Replay-protection carve-out — keep the word "replay" intact here.** These are security mechanisms, not evaluation methods, and the terminology rules above do not apply to them:
   - the **per-device replay guard** in `gateway/benign_pipeline.py`, which rejects a replayed device-hop envelope on the Stage 2 ingest path; and
   - the **cloud receiver's replay rules** in `cloud/https_server.py`: a repeated message sequence number is rejected as a duplicate (equal `seq` → duplicate), and an older sequence number is rejected with HTTP 409 (older `seq` → 409). This is anti-replay / duplicate-and-reordering protection at the HTTPS uplink, not a way of obtaining results.
   In the manuscript these stay worded as replay protection (replay guard, replay rules, anti-replay); the calls to "replay check" / "replay rules" in the Architecture and Cloud receiver sections above likewise describe the mechanism and are correct as written.
 - `experiments/replay_eval.py` is an offline policy what-if tool; it is never a source of numbers or claims in the paper, and the manuscript must not cite it as an evaluation method.
-- **Standing edit rule:** whenever you edit `paper/journal/main.tex` for any reason, also fix any sentence, caption, or table header that attributes a testbed result to "replay" / "trace-driven replay", rewording it as **live detection** / **measured live on the Pi testbed**. Change wording only — never alter the numbers, tables, or claims themselves. Do not touch the replay-protection wording described in the carve-out above.
+- **Standing edit rule:** whenever you edit `paper/journal/main.tex`, check that every result described as live was measured live (definition above), and that computed-from-logs results say so. Change wording only — never alter the numbers, tables, or claims themselves. Do not touch the replay-protection wording described in the carve-out above.
 
 ## Paper
 
 - **Only one manuscript:** `paper/journal/main.tex` (IEEEtran journal). Bibliography `paper/journal/bib/references_journal.bib`. Archive old versions as `paper/journal/archive/main_before_<change>_<date>.tex`; do not create parallel copies.
-- Every number in the paper must come from `results/` or `outputs/`; do not invent values or citations. Keep the live-detection / local-test distinction explicit (see Terminology): Pi-testbed results are live detection; local security tests are labelled as local tests.
+- Every number in the paper must come from `results/` or `outputs/`; do not invent values or citations. Keep the live / computed-from-logs / local-test distinction explicit (see Terminology).
 - No LaTeX distribution is installed locally; the user compiles in Overleaf. For a local page count, a Tectonic binary can be downloaded to a temporary directory (with the user's approval) and run on a copy of `paper/journal/`.
 - `paper/kics_*.tex` are separate conference papers, not the journal target.
 
@@ -135,4 +146,4 @@ liboqs + liboqs-python are required for real PQC (`sudo apt install cmake ninja-
 
 ## Other Docs
 
-`README.md` and `HANDOFF_CONTEXT.md` predate the device hop, the cloud receiver, and the E1–E5 campaign; treat them as history. Current operational docs: `docs/phase4_runbook.md`, `docs/e2e_cloud.md`, `paper/REVISION_STATUS.md`.
+`README.md` and `HANDOFF_CONTEXT.md` predate the device hop, the cloud receiver, and the E1–E5 campaign; treat them as history. Current operational docs: `docs/phase5_runbook.md` (next campaign), `docs/phase4_runbook.md`, `docs/e2e_cloud.md`, `paper/REVISION_STATUS.md`.
