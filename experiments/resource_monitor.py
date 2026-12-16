@@ -13,6 +13,10 @@ RSS and thread count of mosquitto, the firewall, gateway.py and this monitor;
 NFQUEUE counters; uplink queue depth; SoC temperature; throttling flags; CPU clock (MHz).
 
 The monitor opens no broker connection, so Stage 1 never inspects its traffic.
+Searching the process table costs this monitor several % of a core, so a missing
+process named with --expect (all of them when none is given) is looked for every
+SEARCH_EVERY_S, and any other only every STRAY_EVERY_S, which still catches a stray
+firewall or gateway in a run with that stage off. The agent passes the PIDs it started.
 """
 
 from __future__ import annotations
@@ -35,6 +39,8 @@ THERMAL = Path("/sys/class/thermal/thermal_zone0/temp")
 # 600 and 1800 MHz, so CPU % at different loads is work at different speeds.
 CPU_FREQ = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 THROTTLE_EVERY_S = 5.0
+SEARCH_EVERY_S = 10.0
+STRAY_EVERY_S = 60.0
 
 
 def _matches(name: str, proc: psutil.Process) -> bool:
@@ -56,6 +62,14 @@ def _find(name: str) -> psutil.Process | None:
         if _matches(name, proc):
             return proc
     return None
+
+
+def _alive(proc: psutil.Process) -> bool:
+    """A crashed child of the agent stays a zombie until the agent reaps it."""
+    try:
+        return proc.is_running() and proc.status() != psutil.STATUS_ZOMBIE
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        return False
 
 
 def _prime(proc: psutil.Process | None) -> psutil.Process | None:
@@ -123,6 +137,8 @@ def main() -> int:
     ap.add_argument("--duration", type=float, default=0.0, help="seconds; 0 = until SIGINT/SIGTERM")
     ap.add_argument("--pid", action="append", default=[], metavar="NAME=PID",
                     help="known PID for firewall or gateway (otherwise found by command line)")
+    ap.add_argument("--expect", action="append", default=[], choices=PROCS[:3],
+                    help="process expected to run (repeat); only these are searched for. Default: all")
     ap.add_argument("--uplink-status", default="", help="JSON status file written by gateway/cloud_uplink.py")
     ap.add_argument("--queue-num", type=int, default=0)
     args = ap.parse_args()
@@ -145,6 +161,8 @@ def main() -> int:
             except psutil.NoSuchProcess:
                 pass
 
+    expect = set(args.expect or PROCS[:3])
+    next_search = {n: 0.0 for n in PROCS[:3]}
     ncores = psutil.cpu_count() or 1
     psutil.cpu_percent(percpu=True)
     fields = (["t_ns", "cpu_total_pct"] + [f"cpu{i}_pct" for i in range(ncores)]
@@ -182,12 +200,14 @@ def main() -> int:
 
             for name in PROCS:
                 proc = procs[name]
-                if proc is None or not proc.is_running():
-                    proc = procs[name] = _prime(_find(name)) if name != "monitor" else proc
-                    if proc is not None:
-                        continue  # primed this tick; the first reading comes next tick
+                if proc is not None and not _alive(proc):
+                    proc = procs[name] = None
                 if proc is None:
-                    continue
+                    if name not in next_search or now < next_search[name]:
+                        continue
+                    next_search[name] = now + (SEARCH_EVERY_S if name in expect else STRAY_EVERY_S)
+                    procs[name] = _prime(_find(name))
+                    continue  # primed this tick (if found); the first reading comes next tick
                 try:
                     with proc.oneshot():
                         row[f"{name}_cpu_pct"] = f"{proc.cpu_percent(None):.1f}"

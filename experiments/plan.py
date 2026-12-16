@@ -174,6 +174,9 @@ _CODE_PATHS = ("experiments/plan.py", "experiments/client_runner.py", "experimen
                "experiments/results_fs.py", "firewall", "gateway", "shared", "device_hop",
                "benign_clients", "attack_clients", "cloud")
 _REPO = Path(__file__).resolve().parents[1]
+# Model files Stage 1 loads; a different model would change every verdict.
+_DATA_FILES = ("firewall/lightgbm_model.txt", "firewall/standard_scaler.pkl",
+               "firewall/feature_columns.json", "firewall/label_encoder.pkl")
 
 
 def code_files() -> list[Path]:
@@ -184,7 +187,8 @@ def code_files() -> list[Path]:
     except (OSError, subprocess.SubprocessError):
         files = [str(p.relative_to(_REPO)) for c in _CODE_PATHS for p in
                  ([_REPO / c] if c.endswith(".py") else sorted((_REPO / c).rglob("*.py")))]
-    return [_REPO / f for f in sorted(files) if (_REPO / f).is_file()]
+    files += list(_DATA_FILES)
+    return [_REPO / f for f in sorted(set(files)) if (_REPO / f).is_file()]
 
 
 def code_fingerprint() -> str:

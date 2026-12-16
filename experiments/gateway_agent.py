@@ -125,10 +125,16 @@ def _restart_mosquitto() -> None:
         raise RuntimeError("Mosquitto still not listening on 0.0.0.0:1883 after config change")
 
 
-def _stop_procs(procs: dict[str, subprocess.Popen]) -> None:
+def _stop_procs(procs: dict[str, subprocess.Popen]) -> dict[str, int]:
+    """Stop the session's processes; return {name: exit code} of any that had
+    already exited (a crashed stage), so the session can be failed."""
+    early = {}
     for name in ("monitor", "gateway", "firewall"):
         proc = procs.get(name)
-        if proc is None or proc.poll() is not None:
+        if proc is None:
+            continue
+        if proc.poll() is not None:
+            early[name] = proc.returncode
             continue
         os.killpg(os.getpgid(proc.pid), signal.SIGINT)
         try:
@@ -136,6 +142,7 @@ def _stop_procs(procs: dict[str, subprocess.Popen]) -> None:
         except subprocess.TimeoutExpired:
             os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
             proc.wait()
+    return early
 
 
 _SECRET_HINTS = ("KEY", "_SK", "_PK", "SECRET", "TRUST", "CERT", "PATH", "PASS", "TOKEN")
@@ -296,6 +303,7 @@ class Agent:
         _sh(["pkill", "-f", "firewall/mqtt_firewall\\.py"])
         _sh(["pkill", "-f", "gateway/gateway\\.py"])
         _sh(["pkill", "-f", "experiments/resource_monitor\\.py"])
+        self.procs.clear()   # entries left by a start that failed half-way
         _clear_ips_blocks(plan.MQTT_PORT, False)
         _restart_mosquitto()
         _clean_nfqueue_rules(plan.MQTT_PORT, 0, False)
@@ -324,6 +332,9 @@ class Agent:
         # Phase 5 switches. Clear them first so a value left in .env cannot leak into a run.
         env.update({"FW_CONTEXT_FILE": "", "GW_CONTEXT_FILE": "", "FW_ESCALATE_AFTER_N": "0",
                     "GW_UPLINK_STATUS_FILE": ""})
+        # The context window and the protection count are read in every context run,
+        # not only in escalation runs: pin them so a value in .env cannot apply.
+        env.update({k: plan.ESCALATION_SETTINGS[k] for k in ("FW_ESCALATE_WINDOW_S", "FW_PROTECT_AFTER")})
         if run.get("context"):
             ctx = str(out / "context.json")
             env.update({"FW_CONTEXT_FILE": ctx, "GW_CONTEXT_FILE": ctx})
@@ -363,9 +374,10 @@ class Agent:
             mon = [PYTHON, str(REPO_ROOT / "experiments" / "resource_monitor.py"),
                    "--out", str(out / "resources.csv"),
                    "--uplink-status", env["GW_UPLINK_STATUS_FILE"]]
+            mon += ["--expect", "mosquitto"]
             for name in ("firewall", "gateway"):
                 if name in self.procs:
-                    mon += ["--pid", f"{name}={self.procs[name].pid}"]
+                    mon += ["--pid", f"{name}={self.procs[name].pid}", "--expect", name]
             self.procs["monitor"] = subprocess.Popen(
                 mon, cwd=REPO_ROOT, env=env, stdout=open(out / "monitor_console.log", "w"),
                 stderr=subprocess.STDOUT, preexec_fn=os.setsid,
@@ -401,6 +413,8 @@ class Agent:
             "gw_time": time.time(),
             "host": socket.gethostname(),
             "session": self.session,
+            # Tells a rerun of the same session name apart from the interrupted attempt.
+            "start_ns": meta.get("start_wall_ns"),
             "run": run_id,
             "rep": meta.get("rep"),
             "pi_b": run_cfg.get("pi_b"),
@@ -448,9 +462,12 @@ class Agent:
         out = self.session_dir
         (out / "iptables_counters.txt").write_text(_sh(["iptables", "-L", "INPUT", "-v", "-x", "-n"]).stdout)
         (out / "iptables_rules.txt").write_text(_sh(["iptables", "-S"]).stdout)
-        _stop_procs(self.procs)
+        early = _stop_procs(self.procs)
         self.procs.clear()
         _clear_ips_blocks(plan.MQTT_PORT, False)
+        if early:
+            print(f"[AGENT] WARNING: exited before the stop: {early}")
+        self.meta["exited_early"] = early
 
         jsonl = out / "firewall.jsonl"
         if jsonl.exists():

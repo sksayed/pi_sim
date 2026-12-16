@@ -68,7 +68,31 @@ def _uploads(path: Path) -> tuple[dict, dict]:
             if rec.get("ok") and rec.get("admission_risk"):
                 risks[rec["admission_risk"]] = risks.get(rec["admission_risk"], 0) + 1
     return reasons, risks
-    return risks
+
+
+def _attack_names(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    return [r["attack"] for r in csv.DictReader(path.open()) if r.get("attack")]
+
+
+def _throttle_problems(values: list[str]) -> list[str]:
+    """vcgencmd get_throttled: bits 0-3 = now, bits 16-19 = since boot (sticky)."""
+    vals = []
+    for v in values:
+        try:
+            vals.append(int(v, 16))
+        except ValueError:
+            pass
+    if not vals:
+        return []
+    out = []
+    now = sorted({hex(v & 0xF) for v in vals if v & 0xF})
+    if now:
+        out.append(f"throttled or under-voltage during the session {now}")
+    if (vals[-1] & ~vals[0]) & 0xF0000:
+        out.append(f"new throttle event since boot ({hex(vals[0])} -> {hex(vals[-1])})")
+    return out
 
 
 def check(sdir: Path) -> tuple[str, list[str], list[str]]:
@@ -91,6 +115,9 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
     expect(fw.get("FW_MIN_CLIENT_SHARE") == gamma, f"client share {fw.get('FW_MIN_CLIENT_SHARE')} != {gamma}")
     esc = plan.ESCALATION_SETTINGS["FW_ESCALATE_AFTER_N"] if want["escalate"] else "0"
     expect(fw.get("FW_ESCALATE_AFTER_N") == esc, f"escalate N {fw.get('FW_ESCALATE_AFTER_N')} != {esc}")
+    for k in ("FW_ESCALATE_WINDOW_S", "FW_PROTECT_AFTER"):   # also the context window
+        v = want["fw_overrides"].get(k, plan.ESCALATION_SETTINGS[k])
+        expect(fw.get(k) == v, f"{k} {fw.get(k)} != {v}")
     if want["escalate"]:
         prot = want["fw_overrides"].get("FW_ESCALATE_PROTECT", plan.ESCALATION_SETTINGS["FW_ESCALATE_PROTECT"])
         expect(fw.get("FW_ESCALATE_PROTECT") == prot, f"protect {fw.get('FW_ESCALATE_PROTECT')} != {prot}")
@@ -102,6 +129,8 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
     expect(fw.get("FW_BLOCK_VERDICT") == ("true" if want["block"] else "false"), "IPS/IDS mode")
     for w in meta.get("warnings", []):
         fails.append(f"agent warning: {w}")
+    if meta.get("exited_early"):
+        fails.append(f"process exited before the stop (crashed stage?): {meta['exited_early']}")
 
     # files
     def has(name: str) -> bool:
@@ -138,9 +167,7 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
                 fails.append(f"{name} CPU logged in {seen}/{len(rows)} rows")
             if not on and seen:
                 fails.append(f"{name} was running in a run with it off")
-        thr = {r["throttled"] for r in rows if r.get("throttled")}
-        if thr - {"0x0"}:
-            warns.append(f"throttled flags {sorted(thr)}")
+        warns += _throttle_problems([r["throttled"] for r in rows if r.get("throttled")])
         if not any(r.get("temp_c") for r in rows):
             warns.append("no temperature readings")
 
@@ -154,11 +181,39 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
         if not cmeta.get("completed", False):
             fails.append("Pi A did not finish this session (completed=false): rerun the block command")
         fps["Pi A"] = cmeta.get("code_fingerprint")
-    pmeta = cdir / "peers" / "pi2" / "meta.json"
-    if not pmeta.exists():
+        # Pi A's end of traffic on the gateway clock (gateway = client + clock_offset).
+        a_end = cmeta.get("stop_wall_ns", meta["stop_wall_ns"]) / 1e9 + cmeta.get("clock_offset_s", 0.0)
+        lag = meta["stop_wall_ns"] / 1e9 - a_end
+        if lag > 60:
+            fails.append(f"gateway stopped {lag:.0f} s after Pi A finished (stop call failed?)")
+        if lag < -5:
+            fails.append(f"gateway stopped {-lag:.0f} s before Pi A finished (agent stopped or restarted?)")
+        planned = [a[0] for a in plan.attacks_for_run(run_id)]
+        got = _attack_names(cdir / "attack_windows.csv")
+        expect(got == planned, f"Pi A attacks {got} != planned {planned}")
+    pdir = cdir / "peers" / "pi2"
+    if not (pdir / "meta.json").exists():
         fails.append("Pi B results missing under peers/pi2")
     else:
-        fps["Pi B"] = json.loads(pmeta.read_text()).get("code_fingerprint")
+        pm = json.loads((pdir / "meta.json").read_text())
+        fps["Pi B"] = pm.get("code_fingerprint")
+        # Pi B must have joined this gateway session, not an interrupted attempt of it.
+        expect(pm.get("gateway_start_ns") == meta["start_wall_ns"],
+               f"Pi B joined gateway session start {pm.get('gateway_start_ns')}, "
+               f"not this one ({meta['start_wall_ns']})")
+        expect(any(p.get("tag") == "pi2" for p in meta.get("peer_clients", [])),
+               "Pi B not registered with the gateway (peer_clients)")
+        # Pi B present for the whole session: joined at the start, left only after Pi A ended it.
+        off = pm.get("clock_offset_s", 0.0)
+        join = pm.get("start_wall_ns", 0) / 1e9 + off - meta["start_wall_ns"] / 1e9
+        expect(join <= 30, f"Pi B joined {join:.0f} s after the session started")
+        if (cdir / "meta.json").exists():
+            left = pm.get("stop_wall_ns", 0) / 1e9 + off - a_end
+            expect(left >= -2, f"Pi B left {-left:.0f} s before Pi A ended the session")
+        mode = plan.pi_b_traffic_mode(run_id)
+        planned = [a[0] for a in plan.attack_slice(mode["attack_slice"])] if mode["do_attacks"] else []
+        got = _attack_names(pdir / "attack_windows.csv")
+        expect(got == planned, f"Pi B attacks {got} != planned {planned}")
     if len(set(fps.values())) > 1:
         fails.append(f"code differs between machines: {fps}")
 

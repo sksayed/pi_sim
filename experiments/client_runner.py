@@ -133,6 +133,31 @@ def _local_ip_towards(gateway: str) -> str:
         return s.getsockname()[0]
 
 
+def _stop_session(gateway: str, session: str, tries: int = 6) -> bool:
+    """Ask the agent to stop the session; retry through short network drops.
+
+    True once a stop succeeds, or when a stop whose reply was lost in transit is
+    followed by the agent reporting the session gone. A refused stop (the agent
+    has no such session, e.g. it was restarted) is not a stop: False."""
+    for i in range(tries):
+        try:
+            _call(gateway, {"cmd": "stop", "session": session})
+            return True
+        except RuntimeError as exc:
+            print(f"[CLIENT] stop {session} refused ({exc})")
+            return False
+        except (OSError, ValueError) as exc:
+            print(f"[CLIENT] stop {session} failed ({exc}); attempt {i + 1}/{tries}")
+        time.sleep(5)
+        try:
+            st = _call(gateway, {"cmd": "ping"}, timeout=10)
+            if st.get("session") != session:
+                return True
+        except (OSError, ValueError, RuntimeError):
+            pass
+    return False
+
+
 def _launch(args: list[str], log_path: Path, env: dict) -> subprocess.Popen:
     return subprocess.Popen(
         args, cwd=REPO_ROOT, env=env,
@@ -228,6 +253,7 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list, fp
     }
 
     benign_procs = []
+    attack_proc = None
     completed = False
     try:
         if run["benign"]:
@@ -242,10 +268,10 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list, fp
             for i, (name, args, _) in enumerate(attacks, 1):
                 print(f"[CLIENT] attack {i}/{len(attacks)}: {name} for {plan.ATTACK_S}s")
                 t_start = time.time_ns()
-                proc = _launch([PYTHON, "attack_clients/run_attack.py", *args],
-                               out / f"attack_{name}.log", env)
+                attack_proc = _launch([PYTHON, "attack_clients/run_attack.py", *args],
+                                      out / f"attack_{name}.log", env)
                 time.sleep(plan.ATTACK_S)
-                _kill(proc)
+                _kill(attack_proc)
                 with open(out / "attack_windows.csv", "a") as f:
                     f.write(f"{name},{t_start},{time.time_ns()}\n")
                 time.sleep(plan.GAP_S)
@@ -268,14 +294,17 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list, fp
             time.sleep(wait_s)
         completed = True
     finally:
-        for proc in benign_procs:
-            _kill(proc)
+        for proc in benign_procs + ([attack_proc] if attack_proc else []):
+            _kill(proc)       # an attack has no duration of its own; never leave one running
         print(f"[CLIENT] draining {plan.DRAIN_S}s")
         time.sleep(plan.DRAIN_S)
         meta["stop_wall_ns"] = time.time_ns()
-        meta["completed"] = completed
+        stopped = _stop_session(gateway, session)
+        # A session counts as done only once the gateway has closed it, so a
+        # failed stop makes the block command run it again.
+        meta["completed"] = completed and stopped
+        meta["gateway_stopped"] = stopped
         (out / "meta.json").write_text(json.dumps(meta, indent=2))
-        _call(gateway, {"cmd": "stop", "session": session})
         print(f"[CLIENT] ===== {session} saved to {out} =====")
 
 

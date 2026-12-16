@@ -99,9 +99,15 @@ The order is fixed in `plan.PHASE5_ORDER`. Between sessions Pi A waits 120 s so 
 | Cloud receiver not started, PC asleep, or PC address changed | Before every run with Stage 2 the agent calls the receiver's `/health` over TLS with the pinned certificate, as the uplink does. A stale certificate (the PC got a new address and `setup_pc` issued a new one) stops the block here instead of failing every upload. |
 | Cloud log too big for GitHub (`uplink.jsonl` is already 49 MB; the limit is 100 MB) | The receiver starts a new `results/cloud/uplink_<time>.jsonl` past 40 MB. The Phase 4 file stays unchanged. |
 | Hotspot gave a Pi a new address | Context runs check `GW_DEVICE_IP_MAP` against the real addresses of Pi A and Pi B. |
-| Session interrupted (Phase 4 rep 10) | Pi A marks a session `completed` only when it ends normally. Rerun the same command: finished sessions are skipped, the interrupted one is moved to `results/*/_aborted/` and run again. |
+| Session interrupted (Phase 4 rep 10) | Pi A marks a session `completed` only when it ends normally and the gateway has confirmed the stop (retried through short drops). Rerun the same command: finished sessions are skipped, the interrupted one is moved to `results/*/_aborted/` and run again. Pi B tells a rerun from the interrupted attempt by the gateway's session start time, moves its own earlier `peers/pi2` aside, and records the start time it joined; `phase5_check.py` fails a session whose Pi B log belongs to another attempt or whose attack lists differ from the plan. |
+| Wi-Fi drop during a session | Pi B retries status calls for 30–80 s before it leaves a session, instead of stopping its attacks after one failed call. The checker fails a session that Pi B joined more than 30 s late or left before Pi A ended it. |
+| Stage crashed mid-session (a zombie looks alive to the monitor) | The monitor treats a zombie as gone; the agent records any stage that exited before the stop (`exited_early` in meta) and the checker fails the session. |
+| Ctrl-C during an attack | Pi A and Pi B kill the running attack process on exit, so it cannot run on into the rerun. |
+| Session completed but fails the checker | The block command skips completed sessions. On Pi A, move `results/client/<session>` to `results/client/_aborted/<session>-redo-<time>` and rerun the block command; the gateway and Pi B move their copies aside themselves. The analysis counts only sessions that pass the checker. |
 | Agent exited after each run list | Block mode no longer sends `finish`; the agent and Pi B stay up for the next block. |
-| Values left in `.env` | The agent clears context and escalation unless the run asks for them. |
+| Values left in `.env` | The agent clears context and escalation unless the run asks for them, and pins the context window and protection count (`FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`) in every session. |
+| Monitor cost differs by run (dry run A: 4.9% of a core with both stages off, 0.5% with both on, from searching the process table for absent stages) | The monitor reads the PIDs the agent started, searches for an expected process every 10 s and for a stray one every 60 s; the analysis also reports system CPU without the monitor's own CPU. |
+| Sticky throttle flags (bits 16–19 stay set after boot) | Checker and analysis report throttling during the session (bits 0–3) and new events since boot separately. |
 | Disk full | The agent refuses with less than 2 GB free. |
 
 The same checks run again at every session start, so a Pi that drops out mid-block stops the block instead of producing a session without it.
@@ -135,7 +141,7 @@ A failed session: fix the cause and rerun the block command. Never edit result f
 - `experiments/resource_monitor.py` — new. `gateway/cloud_uplink.py` — queue status file; the cloud's context verdict is kept with each upload result.
 - `cloud/https_server.py` — log rotation at 40 MB (`CLOUD_LOG_MAX_MB`).
 - `experiments/phase5_check.py` — new. Checks settings, files, resource log, throttling, completion, code fingerprints, and cloud acceptance and context tags per session.
-- Still to write: `experiments/phase5_analysis.py`, after the dry runs and against their real output.
+- `experiments/phase5_analysis.py` — written on the dry runs; reproduces the reps 90–92 prevention totals (2,754 / 2,734; 67.4% / 67.7% without UDP floods).
 
 ## 6. Prepare before the campaign (user)
 
@@ -151,14 +157,18 @@ A failed session: fix the cause and rerun the block command. Never edit result f
 
 | Quantity | Statistic | When the component is off |
 |---|---|---|
-| CPU, system and per process | mean and P95 of the 1 Hz samples, above I0, reported with the mean CPU clock (CPU % at 600 MHz is less work than at 1800 MHz) | process absent → N/A |
+| CPU, system and per process | mean and P95 of the 1 Hz samples, above I0 of the same rep, reported with the mean CPU clock (CPU % at 600 MHz is less work than at 1800 MHz). System CPU is given without the monitor's own CPU (`monitor_cpu_pct` / 4 per sample), which is measurement cost | process absent → N/A |
 | RAM | mean and peak RSS per process; system used above I0 | process absent → N/A |
 | NFQUEUE backlog | peak of the 1 Hz samples (a sampled peak, not the true maximum) | Stage 1 off (I0, A0, A2) → N/A, not 0 |
 | NFQUEUE drops | counter at the end minus counter at the start | Stage 1 off → N/A |
 | Uplink queue | peak depth; queue-full drops | Stage 2 off (I0, A0, A1) → N/A, not 0 |
-| Temperature | maximum; any throttling flag set (yes/no) | always measured |
+| Temperature | maximum; throttled during the session (bits 0–3) or a new throttle event since boot (yes/no) | always measured |
 
 A blank in `resources.csv` means "not available" and must never be averaged as zero.
+
+**Sessions counted:** only those Pi A completed, with Pi B's log present, that pass `phase5_check.py`. Others are listed as missing or incomplete.
+
+**Enforcement and attribution:** admitted attack packets = client-to-broker packets seen by Stage 1 minus packets dropped for a blocked connection minus packets dropped for an escalated address, in total and without the UDP floods (as in the paper's prevention table). P3/P5/P5N are compared with P2/P4 and with E3/E5 (reps 90–92, per-connection blocking only). Blocked benign and subscriber connections are split into "during traffic" and "at teardown" (after Pi A stops its benign clients, the closing segments are classified too). Benign publishers keep one connection each, so a refused benign reconnect has no logged port; benign harm is measured as failed benign publishes (rc ≠ 0) and cloud delivery.
 
 **Report as measured.** G0/G3, P3/P5/P5N and the context runs use new sessions and live enforcement, so their false-positive rates, subscriber blocks, escalation reductions and context shares are reported as measured, even if they differ a lot from the earlier log-computed values (12.3%, 0.39%, six of nine, 92.9%, 17.9%, 91.4%, 52.7%). Do not adjust settings to reproduce them.
 

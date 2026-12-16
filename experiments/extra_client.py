@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import signal
 import socket
 import subprocess
@@ -59,6 +60,24 @@ def _status_req() -> dict:
     return dict(_STATUS)
 
 
+def _status_retry(gateway: str, tries: int = 10, wait_s: float = 3.0) -> dict:
+    """Agent status, retried so a short Wi-Fi drop does not end Pi B's part (~30 s)."""
+    for i in range(tries):
+        try:
+            return _call(gateway, _status_req(), timeout=5)
+        except (OSError, ValueError, RuntimeError) as exc:
+            if i == tries - 1:
+                raise
+            print(f"[EXTRA] status failed ({exc}); retrying")
+            time.sleep(wait_s)
+    raise RuntimeError("unreachable")
+
+
+def _key(st: dict) -> tuple:
+    """A session is its name plus its start time, so a rerun is a new session."""
+    return st.get("session"), st.get("start_ns")
+
+
 def _launch(args: list[str], env: dict) -> subprocess.Popen:
     return subprocess.Popen(args, cwd=REPO_ROOT, env=env, preexec_fn=os.setsid)
 
@@ -81,7 +100,7 @@ def _wait_for_session(
     want: str | None,
     timeout_s: float,
     *,
-    after_session: str | None = None,
+    after: tuple | None = None,
 ) -> dict:
     """Block until the agent reports an active session. Returns status dict."""
     deadline = time.time() + timeout_s
@@ -93,11 +112,11 @@ def _wait_for_session(
             time.sleep(2)
             continue
         session = st.get("session")
-        if session and (want is None or session == want) and session != after_session:
+        if session and (want is None or session == want) and _key(st) != after:
             return st
         hint = f" ({want})" if want else ""
-        if after_session:
-            hint += f" after {after_session}"
+        if after:
+            hint += f" after {after[0]}"
         print(f"[EXTRA] Waiting for Pi A to start a session{hint} ...")
         time.sleep(2)
     raise SystemExit("Timed out waiting for an active session on the gateway agent")
@@ -128,6 +147,7 @@ def _run_one_session(
     gateway: str,
     tag: str,
     session: str,
+    start_ns: int | None,
     run_id: str | None,
     mode: dict,
 ) -> None:
@@ -140,7 +160,14 @@ def _run_one_session(
         "host": socket.gethostname(),
     }, timeout=10)
 
-    out = ensure_results_dir(RESULTS_DIR / session / "peers" / tag)
+    out = RESULTS_DIR / session / "peers" / tag
+    if out.exists():
+        # An interrupted attempt of this session: keep it, as Pi A and the gateway do.
+        aside = RESULTS_DIR / "_aborted" / f"{session}-{time.strftime('%Y%m%d-%H%M%S')}" / "peers" / tag
+        aside.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(out), str(aside))
+        print(f"[EXTRA] moved earlier {out} to {aside}")
+    out = ensure_results_dir(out)
     for name, header in (
         ("benign_conns.csv", "ts_unix_ns,client,device_id,local_ip,local_port"),
         ("benign_sends.csv", "ts_unix_ns,client,device_id,seq,qos,rc,msg_id"),
@@ -181,10 +208,11 @@ def _run_one_session(
         "auto": mode.get("role") != "cli",
         "plan_id": plan.PLAN_ID,
         "code_fingerprint": _STATUS["fp"],
+        "gateway_start_ns": start_ns,   # the gateway session this Pi joined
         "start_wall_ns": time.time_ns(),
     }
 
-    procs: list[subprocess.Popen] = []
+    procs: list[subprocess.Popen] = []   # benign clients and the running attack, killed at the end
     if do_benign:
         for _name, cmd in plan.BENIGN_CLIENTS:
             procs.append(_launch([PYTHON, "benign_clients/run_benign.py", *cmd], env))
@@ -205,17 +233,17 @@ def _run_one_session(
             meta["attacks"] = [a[0] for a in attacks]
             for i, (name, cmd, _) in enumerate(attacks, 1):
                 try:
-                    st = _call(gateway, _status_req(), timeout=5)
-                except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
-                    # TimeoutError is OSError on 3.x; name it explicitly for clarity.
+                    st = _status_retry(gateway)
+                except (OSError, ValueError, RuntimeError) as exc:
                     print(f"[EXTRA] Lost agent during attacks ({exc}); stopping.")
                     break
-                if st.get("session") != session:
+                if _key(st) != (session, start_ns):
                     print("[EXTRA] Session ended during attacks; stopping.")
                     break
                 print(f"[EXTRA] attack {i}/{len(attacks)}: {name} for {plan.ATTACK_S}s")
                 t_start = time.time_ns()
                 proc = _launch([PYTHON, "attack_clients/run_attack.py", *cmd], env)
+                procs.append(proc)
                 time.sleep(plan.ATTACK_S)
                 _kill(proc)
                 with open(out / "attack_windows.csv", "a") as fh:
@@ -228,11 +256,11 @@ def _run_one_session(
 
         while True:
             try:
-                st = _call(gateway, _status_req(), timeout=5)
-            except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
+                st = _status_retry(gateway)
+            except (OSError, ValueError, RuntimeError) as exc:
                 print(f"[EXTRA] Lost agent ({exc}); stopping session.")
                 break
-            if st.get("session") != session:
+            if _key(st) != (session, start_ns):
                 print(f"[EXTRA] Session {session} ended on the agent.")
                 break
             time.sleep(2)
@@ -280,24 +308,22 @@ def main() -> int:
     print(f"[EXTRA] Gateway agent at {gateway}"
           + ("  (--auto: will follow E1–E5 roles)" if args.auto else ""))
 
-    last_session: str | None = None
+    last: tuple | None = None
     try:
         while True:
-            st = _wait_for_session(
-                gateway, args.session, args.wait_s, after_session=last_session,
-            )
+            st = _wait_for_session(gateway, args.session, args.wait_s, after=last)
             session = st["session"]
             run_id = st.get("run")
             try:
                 mode = _resolve_mode(args, run_id)
-                _run_one_session(gateway, args.tag, session, run_id, mode)
+                _run_one_session(gateway, args.tag, session, st.get("start_ns"), run_id, mode)
             except Exception as exc:
                 # Never let one failed/torn-down session kill --auto for the matrix.
                 print(f"[EXTRA] Session {session} ended with error ({exc!r}); "
                       f"{'continuing --auto' if args.auto else 'stopping'}.")
                 if not args.auto:
                     return 1
-            last_session = session
+            last = _key(st)
             if not args.auto:
                 break
             print("[EXTRA] --auto: ready for the next Pi A session (Ctrl+C to stop).")
