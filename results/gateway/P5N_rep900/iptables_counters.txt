@@ -1,0 +1,30 @@
+Chain INPUT (policy ACCEPT 66104 packets, 40892508 bytes)
+    pkts      bytes target     prot opt in     out     source               destination         
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:42153 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:35417 dpt:1883 /* pi_sim_ips_block */
+       1       40 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:45583 dpt:1883 /* pi_sim_ips_block */
+       1       40 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:37475 dpt:1883 /* pi_sim_ips_block */
+       2       80 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:56823 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:37677 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:44595 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:55349 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:40867 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:44887 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:32929 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:50367 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:50571 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:37055 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:42441 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:36823 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:46767 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:45623 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:50791 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:34231 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:60579 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:33221 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:56717 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:36121 dpt:1883 /* pi_sim_ips_block */
+      11     8992 DROP       tcp  --  *      *       10.220.165.15        0.0.0.0/0            tcp spt:35653 dpt:1883 /* pi_sim_ips_block */
+      11    16500 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:33175 dpt:1883 /* pi_sim_ips_block */
+   57872  2083392 NFQUEUE    udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:1883 NFQUEUE num 0 bypass
+    7039  5013364 NFQUEUE    tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:1883 NFQUEUE num 0 bypass
