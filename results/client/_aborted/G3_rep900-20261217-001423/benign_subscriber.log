@@ -1,0 +1,6 @@
+[BENIGN-SUB] Connecting to 10.220.165.39:1883 ...
+[BENIGN-SUB] Connected. Subscribed to: ['nodes/+/data']  QoS=1
+[BENIGN-SUB] Received 50 messages  (last topic: nodes/pi1-steady/data  size: 6605B)
+[BENIGN-SUB] Received 100 messages  (last topic: nodes/pi1-steady/data  size: 6601B)
+[BENIGN-SUB] Received 150 messages  (last topic: nodes/pi1-burst/data  size: 6588B)
+[BENIGN-SUB] Received 200 messages  (last topic: nodes/pi1-mixed/data  size: 6572B)
