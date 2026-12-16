@@ -1,0 +1,226 @@
+liboqs-python faulthandler is disabled
+/home/sayed-gateway/Desktop/pi_project/pi_sim/.venv/lib/python3.13/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.15.0 differs from liboqs-python version 0.14.0
+  from oqs.oqs import (
+[GATEWAY] Crypto mode : real PQC (pyoqs)
+[GATEWAY] Replay protection : enabled (per-device seq tracking)
+[GATEWAY] Cloud HTTPS ON → https://10.220.165.55:8443/v1/envelope (TLS verify on)
+[GATEWAY] Connecting to broker at 127.0.0.1:1883 …
+[GATEWAY] Connected to broker at 127.0.0.1:1883
+[GATEWAY] Subscribed to: nodes/+/data
+[GATEWAY] Subscribed to: benchmark/rtt/request (MQTT RTT echo, no crypto)
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15173  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.39ms  on_device_gw=1.56ms
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875982  crypto_type=aes_gcm  transit=8.01ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875983  crypto_type=aes_gcm  transit=42.40ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875984  crypto_type=aes_gcm  transit=17.56ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875985  crypto_type=aes_gcm  transit=12.27ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875986  crypto_type=aes_gcm  transit=2.40ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875987  crypto_type=aes_gcm  transit=3.67ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875988  crypto_type=aes_gcm  transit=1.94ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875989  crypto_type=aes_gcm  transit=5.73ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875990  crypto_type=aes_gcm  transit=3.44ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875991  crypto_type=aes_gcm  transit=3.98ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875992  crypto_type=aes_gcm  transit=2.01ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875993  crypto_type=aes_gcm  transit=1.57ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875994  crypto_type=aes_gcm  transit=7.11ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875995  crypto_type=aes_gcm  transit=5.43ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875996  crypto_type=aes_gcm  transit=3.24ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875997  crypto_type=aes_gcm  transit=3.14ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875998  crypto_type=aes_gcm  transit=1.91ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=875999  crypto_type=aes_gcm  transit=5.37ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876000  crypto_type=aes_gcm  transit=47.45ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876001  crypto_type=aes_gcm  transit=30.59ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876002  crypto_type=aes_gcm  transit=6.15ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876003  crypto_type=aes_gcm  transit=4.03ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876004  crypto_type=aes_gcm  transit=1.78ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876005  crypto_type=aes_gcm  transit=32.88ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876006  crypto_type=aes_gcm  transit=8.71ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876007  crypto_type=aes_gcm  transit=1.77ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876008  crypto_type=aes_gcm  transit=0.99ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876009  crypto_type=aes_gcm  transit=26.76ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876010  crypto_type=aes_gcm  transit=8.29ms  — model failed to block this flow
+[FIREWALL MISS] ⚠  attack_label=mqtt-flood  device=flood-attacker  seq=876011  crypto_type=aes_gcm  transit=8.81ms  — model failed to block this flow
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14060  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.19ms  on_device_gw=1.31ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15110  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.20ms  on_device_gw=1.32ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15111  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.18ms  on_device_gw=1.30ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15112  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.04ms  on_device_gw=1.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14061  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=0.98ms  on_device_gw=1.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15174  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=0.75ms  on_device_gw=0.87ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15113  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.86ms  on_device_gw=1.98ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15114  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=0.76ms  on_device_gw=0.89ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15115  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.11ms  on_device_gw=1.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15116  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=0.83ms  on_device_gw=0.96ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14062  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=0.83ms  on_device_gw=0.94ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15175  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.97ms  on_device_gw=2.21ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14063  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.98ms  on_device_gw=2.21ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15176  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.63ms  on_device_gw=2.86ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15177  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.00ms  on_device_gw=2.23ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14064  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.83ms  on_device_gw=2.05ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15117  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.59ms  on_device_gw=2.81ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15118  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.56ms  on_device_gw=3.76ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15119  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.99ms  on_device_gw=2.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15120  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=5.00ms  on_device_gw=5.23ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15121  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.59ms  on_device_gw=2.81ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14065  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.13ms  on_device_gw=2.36ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15122  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=5.13ms  on_device_gw=5.36ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15178  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.48ms  on_device_gw=3.66ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14066  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.05ms  on_device_gw=3.27ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15179  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.00ms  on_device_gw=2.24ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14067  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.75ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15180  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.52ms  on_device_gw=2.89ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14068  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.79ms  on_device_gw=3.01ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15181  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.99ms  on_device_gw=2.23ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14069  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.86ms  on_device_gw=3.16ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15182  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.98ms  on_device_gw=5.19ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14070  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.47ms  on_device_gw=2.70ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15183  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.39ms  on_device_gw=2.62ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15123  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.72ms  on_device_gw=1.92ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15124  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.62ms  on_device_gw=3.82ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15125  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.81ms  on_device_gw=4.04ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15126  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.04ms  on_device_gw=2.31ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15127  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.96ms  on_device_gw=3.19ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15128  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.20ms  on_device_gw=2.49ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15129  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.96ms  on_device_gw=4.19ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15130  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.14ms  on_device_gw=2.38ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15184  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.98ms  on_device_gw=3.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14071  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.59ms  on_device_gw=2.79ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14072  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.88ms  on_device_gw=2.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15185  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.03ms  on_device_gw=3.27ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14073  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.64ms  on_device_gw=1.83ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15186  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.49ms  on_device_gw=2.70ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14074  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.53ms  on_device_gw=2.76ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15187  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.15ms  on_device_gw=4.47ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15131  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.97ms  on_device_gw=2.20ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15132  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.02ms  on_device_gw=2.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15133  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.79ms  on_device_gw=3.12ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15134  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.79ms  on_device_gw=3.02ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14075  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=12.15ms  on_device_gw=12.38ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15135  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.71ms  on_device_gw=1.91ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15188  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.28ms  on_device_gw=3.46ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14076  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.99ms  on_device_gw=3.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15189  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.75ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14077  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.30ms  on_device_gw=2.52ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15190  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.31ms  on_device_gw=2.54ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15191  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.88ms  on_device_gw=2.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14078  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.44ms  on_device_gw=3.70ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15192  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.13ms  on_device_gw=2.39ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15193  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.35ms  on_device_gw=3.55ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14079  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.13ms  on_device_gw=2.34ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14080  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.03ms  on_device_gw=2.26ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15194  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.40ms  on_device_gw=4.64ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15136  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.98ms  on_device_gw=3.21ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14081  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=6.14ms  on_device_gw=6.34ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15137  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.08ms  on_device_gw=3.30ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15138  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.40ms  on_device_gw=2.60ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15139  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.07ms  on_device_gw=4.30ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15195  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.06ms  on_device_gw=3.31ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14082  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.94ms  on_device_gw=4.17ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15196  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.85ms  on_device_gw=3.09ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14083  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.84ms  on_device_gw=4.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15197  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.79ms  on_device_gw=2.03ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14084  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.79ms  on_device_gw=3.06ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15198  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.66ms  on_device_gw=1.88ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14085  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.43ms  on_device_gw=4.67ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15140  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.61ms  on_device_gw=3.88ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15141  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.06ms  on_device_gw=3.29ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15142  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.13ms  on_device_gw=2.38ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15199  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.23ms  on_device_gw=1.41ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15143  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.16ms  on_device_gw=4.50ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15144  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.45ms  on_device_gw=3.68ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15145  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.21ms  on_device_gw=4.44ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15146  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.11ms  on_device_gw=3.35ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15147  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.79ms  on_device_gw=4.02ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14086  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.28ms  on_device_gw=2.44ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15200  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.24ms  on_device_gw=2.48ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14087  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.62ms  on_device_gw=1.82ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15201  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.29ms  on_device_gw=3.61ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15202  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.08ms  on_device_gw=3.32ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14088  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.88ms  on_device_gw=2.06ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14089  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.13ms  on_device_gw=2.36ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15203  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.92ms  on_device_gw=2.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14090  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.54ms  on_device_gw=2.75ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15204  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.55ms  on_device_gw=1.80ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14091  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.04ms  on_device_gw=2.29ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15148  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.24ms  on_device_gw=3.47ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15149  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.04ms  on_device_gw=3.26ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15205  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.97ms  on_device_gw=2.15ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15150  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.89ms  on_device_gw=2.10ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15151  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.73ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15152  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.69ms  on_device_gw=2.93ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15153  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.05ms  on_device_gw=4.29ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15206  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.01ms  on_device_gw=2.24ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15207  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.07ms  on_device_gw=2.31ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14092  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.19ms  on_device_gw=2.41ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15208  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.85ms  on_device_gw=2.09ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14093  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.19ms  on_device_gw=3.38ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15209  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.86ms  on_device_gw=2.13ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14094  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.97ms  on_device_gw=3.19ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15154  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=6.48ms  on_device_gw=6.72ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15155  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.13ms  on_device_gw=3.36ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15156  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.89ms  on_device_gw=4.12ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15210  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.86ms  on_device_gw=3.10ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14095  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.68ms  on_device_gw=2.90ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15211  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.29ms  on_device_gw=2.52ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14096  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.62ms  on_device_gw=1.88ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15212  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.38ms  on_device_gw=3.62ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15157  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.17ms  on_device_gw=3.40ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15158  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.04ms  on_device_gw=3.27ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15159  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.67ms  on_device_gw=3.92ms
+[GATEWAY] Non-JSON/malformed message on nodes/malformed-attacker/data — ignored
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15160  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.58ms  on_device_gw=1.86ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15213  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.73ms  on_device_gw=1.94ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15161  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.32ms  on_device_gw=2.51ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15162  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.29ms  on_device_gw=2.52ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15163  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.03ms  on_device_gw=3.26ms
+[GATEWAY] Unknown crypto_type='None' — ignored
+[GATEWAY] Unknown crypto_type='' — ignored
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15214  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.90ms  on_device_gw=2.11ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14097  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=7.27ms  on_device_gw=7.52ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15215  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.23ms  on_device_gw=3.47ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14098  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.64ms  on_device_gw=2.86ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15216  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.02ms  on_device_gw=2.26ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14099  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.66ms  on_device_gw=2.89ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15217  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=5.76ms  on_device_gw=6.03ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15218  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=5.40ms  on_device_gw=5.62ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14100  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.51ms  on_device_gw=3.73ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15164  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.43ms  on_device_gw=2.68ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15165  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.82ms  on_device_gw=2.05ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15166  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.56ms  on_device_gw=2.90ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15219  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.66ms  on_device_gw=2.90ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15167  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.55ms  on_device_gw=1.75ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15168  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=4.07ms  on_device_gw=4.30ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15169  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=5.03ms  on_device_gw=5.27ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15170  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.83ms  on_device_gw=2.06ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15171  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.96ms  on_device_gw=3.15ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15220  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.80ms  on_device_gw=2.03ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15221  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.01ms  on_device_gw=2.28ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14101  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.82ms  on_device_gw=2.00ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14102  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.09ms  on_device_gw=2.32ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15222  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.09ms  on_device_gw=3.30ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14103  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.17ms  on_device_gw=3.49ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15223  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.99ms  on_device_gw=2.20ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15224  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.96ms  on_device_gw=2.20ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14104  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.07ms  on_device_gw=2.31ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14105  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.75ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15225  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.52ms  on_device_gw=2.89ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15172  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.72ms  on_device_gw=2.96ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15173  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.16ms  on_device_gw=2.39ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15174  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.74ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15226  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.04ms  on_device_gw=2.24ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15227  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.51ms  on_device_gw=2.74ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14106  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.29ms  on_device_gw=2.51ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15228  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.33ms  on_device_gw=2.58ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14107  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.02ms  on_device_gw=3.26ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15229  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.63ms  on_device_gw=1.84ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14108  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.83ms  on_device_gw=3.03ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15230  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.19ms  on_device_gw=2.42ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14109  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.74ms  on_device_gw=2.97ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14110  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.00ms  on_device_gw=3.22ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15231  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.95ms  on_device_gw=4.25ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15175  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.19ms  on_device_gw=2.47ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15176  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.10ms  on_device_gw=2.42ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-burst  seq=15177  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.35ms  on_device_gw=2.58ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14111  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=2.45ms  on_device_gw=2.63ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-steady  seq=15232  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=1.94ms  on_device_gw=2.15ms
+[BENIGN-PIPELINE] CLOUD-READY  device=pi1-mixed  seq=14112  kem=ML-KEM-768  sig=ML-DSA-65  reencrypt=3.37ms  on_device_gw=3.58ms
+
+[GATEWAY] Shutting down.

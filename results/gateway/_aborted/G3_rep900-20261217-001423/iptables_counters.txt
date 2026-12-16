@@ -1,0 +1,6 @@
+Chain INPUT (policy ACCEPT 135565 packets, 91718586 bytes)
+    pkts      bytes target     prot opt in     out     source               destination         
+      21    31500 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:55459 dpt:1883 /* pi_sim_ips_block */
+      11     8968 DROP       tcp  --  *      *       10.220.165.20        0.0.0.0/0            tcp spt:37029 dpt:1883 /* pi_sim_ips_block */
+       0        0 NFQUEUE    udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:1883 NFQUEUE num 0 bypass
+    1768  1352555 NFQUEUE    tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:1883 NFQUEUE num 0 bypass
