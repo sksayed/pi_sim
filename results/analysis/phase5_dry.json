@@ -1,0 +1,3914 @@
+{
+ "label": "dry run, not for the paper",
+ "plan_id": "phase5-live-validation-v1",
+ "sessions_checked": false,
+ "reps_requested": [
+  900
+ ],
+ "reps": [
+  900
+ ],
+ "resources": {
+  "I0": {
+   "reps": [
+    900
+   ],
+   "stats": {
+    "samples": {
+     "mean": 315.0,
+     "min": 315.0,
+     "max": 315.0,
+     "n": 1
+    },
+    "cpu_total_pct": {
+     "mean": {
+      "mean": 1.287936507936508,
+      "min": 1.287936507936508,
+      "max": 1.287936507936508,
+      "n": 1
+     },
+     "p95": {
+      "mean": 2.2,
+      "min": 2.2,
+      "max": 2.2,
+      "n": 1
+     }
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": {
+      "mean": 0.0700793650793651,
+      "min": 0.0700793650793651,
+      "max": 0.0700793650793651,
+      "n": 1
+     },
+     "p95": {
+      "mean": 1.225,
+      "min": 1.225,
+      "max": 1.225,
+      "n": 1
+     }
+    },
+    "cpu_mhz_mean": null,
+    "mem_used_mb": {
+     "mean": {
+      "mean": 377.9876190476191,
+      "min": 377.9876190476191,
+      "max": 377.9876190476191,
+      "n": 1
+     },
+     "peak": {
+      "mean": 392.7,
+      "min": 392.7,
+      "max": 392.7,
+      "n": 1
+     }
+    },
+    "temp_c_max": {
+     "mean": 57.9,
+     "min": 57.9,
+     "max": 57.9,
+     "n": 1
+    },
+    "throttled_during": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "throttle_event_new_since_boot": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": {
+       "mean": 0.022292993630573247,
+       "min": 0.022292993630573247,
+       "max": 0.022292993630573247,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 7.3,
+       "min": 7.3,
+       "max": 7.3,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 7.3,
+       "min": 7.3,
+       "max": 7.3,
+       "n": 1
+      }
+     },
+     "firewall": null,
+     "gateway": null,
+     "monitor": {
+      "cpu_pct_mean": {
+       "mean": 4.871428571428571,
+       "min": 4.871428571428571,
+       "max": 4.871428571428571,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 8.5,
+       "min": 8.5,
+       "max": 8.5,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 14.086349206349206,
+       "min": 14.086349206349206,
+       "max": 14.086349206349206,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 14.1,
+       "min": 14.1,
+       "max": 14.1,
+       "n": 1
+      }
+     }
+    },
+    "nfqueue": null,
+    "uplink": null,
+    "stage2_ms_median": null
+   },
+   "per_rep": {
+    "900": {
+     "samples": 315,
+     "cpu_total_pct": {
+      "mean": 1.287936507936508,
+      "p95": 2.2
+     },
+     "cpu_excl_monitor_pct": {
+      "mean": 0.0700793650793651,
+      "p95": 1.225
+     },
+     "cpu_mhz_mean": null,
+     "mem_used_mb": {
+      "mean": 377.9876190476191,
+      "peak": 392.7
+     },
+     "temp_c_max": 57.9,
+     "throttled_during": false,
+     "throttle_event_new_since_boot": false,
+     "procs": {
+      "mosquitto": {
+       "cpu_pct_mean": 0.022292993630573247,
+       "cpu_pct_p95": 0.0,
+       "rss_mb_mean": 7.3,
+       "rss_mb_peak": 7.3
+      },
+      "firewall": null,
+      "gateway": null,
+      "monitor": {
+       "cpu_pct_mean": 4.871428571428571,
+       "cpu_pct_p95": 8.5,
+       "rss_mb_mean": 14.086349206349206,
+       "rss_mb_peak": 14.1
+      }
+     },
+     "nfqueue": null,
+     "uplink": null,
+     "stage2_ms_median": null
+    }
+   }
+  },
+  "A0": {
+   "reps": [
+    900
+   ],
+   "stats": {
+    "samples": {
+     "mean": 637.0,
+     "min": 637.0,
+     "max": 637.0,
+     "n": 1
+    },
+    "cpu_total_pct": {
+     "mean": {
+      "mean": 1.2441130298273155,
+      "min": 1.2441130298273155,
+      "max": 1.2441130298273155,
+      "n": 1
+     },
+     "p95": {
+      "mean": 2.3,
+      "min": 2.3,
+      "max": 2.3,
+      "n": 1
+     }
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": {
+      "mean": 0.11942700156985872,
+      "min": 0.11942700156985872,
+      "max": 0.11942700156985872,
+      "n": 1
+     },
+     "p95": {
+      "mean": 1.4299999999999986,
+      "min": 1.4299999999999986,
+      "max": 1.4299999999999986,
+      "n": 1
+     }
+    },
+    "cpu_mhz_mean": null,
+    "mem_used_mb": {
+     "mean": {
+      "mean": 376.31805337519626,
+      "min": 376.31805337519626,
+      "max": 376.31805337519626,
+      "n": 1
+     },
+     "peak": {
+      "mean": 392.0,
+      "min": 392.0,
+      "max": 392.0,
+      "n": 1
+     }
+    },
+    "temp_c_max": {
+     "mean": 58.9,
+     "min": 58.9,
+     "max": 58.9,
+     "n": 1
+    },
+    "throttled_during": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "throttle_event_new_since_boot": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": {
+       "mean": 0.0880503144654088,
+       "min": 0.0880503144654088,
+       "max": 0.0880503144654088,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 7.398584905660377,
+       "min": 7.398584905660377,
+       "max": 7.398584905660377,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 7.4,
+       "min": 7.4,
+       "max": 7.4,
+       "n": 1
+      }
+     },
+     "firewall": null,
+     "gateway": null,
+     "monitor": {
+      "cpu_pct_mean": {
+       "mean": 4.498744113029827,
+       "min": 4.498744113029827,
+       "max": 4.498744113029827,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 8.6,
+       "min": 8.6,
+       "max": 8.6,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 14.059026687598116,
+       "min": 14.059026687598116,
+       "max": 14.059026687598116,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 14.1,
+       "min": 14.1,
+       "max": 14.1,
+       "n": 1
+      }
+     }
+    },
+    "nfqueue": null,
+    "uplink": null,
+    "stage2_ms_median": null,
+    "above_idle": {
+     "cpu_total_pct_mean": {
+      "mean": -0.043823478109192404,
+      "min": -0.043823478109192404,
+      "max": -0.043823478109192404,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_mean": {
+      "mean": 0.04934763649049362,
+      "min": 0.04934763649049362,
+      "max": 0.04934763649049362,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_p95": {
+      "mean": 0.20499999999999852,
+      "min": 0.20499999999999852,
+      "max": 0.20499999999999852,
+      "n": 1
+     },
+     "mem_used_mb_mean": {
+      "mean": -1.6695656724228343,
+      "min": -1.6695656724228343,
+      "max": -1.6695656724228343,
+      "n": 1
+     }
+    }
+   },
+   "per_rep": {
+    "900": {
+     "samples": 637,
+     "cpu_total_pct": {
+      "mean": 1.2441130298273155,
+      "p95": 2.3
+     },
+     "cpu_excl_monitor_pct": {
+      "mean": 0.11942700156985872,
+      "p95": 1.4299999999999986
+     },
+     "cpu_mhz_mean": null,
+     "mem_used_mb": {
+      "mean": 376.31805337519626,
+      "peak": 392.0
+     },
+     "temp_c_max": 58.9,
+     "throttled_during": false,
+     "throttle_event_new_since_boot": false,
+     "procs": {
+      "mosquitto": {
+       "cpu_pct_mean": 0.0880503144654088,
+       "cpu_pct_p95": 1.0,
+       "rss_mb_mean": 7.398584905660377,
+       "rss_mb_peak": 7.4
+      },
+      "firewall": null,
+      "gateway": null,
+      "monitor": {
+       "cpu_pct_mean": 4.498744113029827,
+       "cpu_pct_p95": 8.6,
+       "rss_mb_mean": 14.059026687598116,
+       "rss_mb_peak": 14.1
+      }
+     },
+     "nfqueue": null,
+     "uplink": null,
+     "stage2_ms_median": null,
+     "above_idle": {
+      "cpu_total_pct_mean": -0.043823478109192404,
+      "cpu_excl_monitor_pct_mean": 0.04934763649049362,
+      "cpu_excl_monitor_pct_p95": 0.20499999999999852,
+      "mem_used_mb_mean": -1.6695656724228343
+     }
+    }
+   }
+  },
+  "A1": {
+   "reps": [
+    900
+   ],
+   "stats": {
+    "samples": {
+     "mean": 637.0,
+     "min": 637.0,
+     "max": 637.0,
+     "n": 1
+    },
+    "cpu_total_pct": {
+     "mean": {
+      "mean": 1.9116169544740973,
+      "min": 1.9116169544740973,
+      "max": 1.9116169544740973,
+      "n": 1
+     },
+     "p95": {
+      "mean": 4.2,
+      "min": 4.2,
+      "max": 4.2,
+      "n": 1
+     }
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": {
+      "mean": 1.18489010989011,
+      "min": 1.18489010989011,
+      "max": 1.18489010989011,
+      "n": 1
+     },
+     "p95": {
+      "mean": 3.3,
+      "min": 3.3,
+      "max": 3.3,
+      "n": 1
+     }
+    },
+    "cpu_mhz_mean": null,
+    "mem_used_mb": {
+     "mean": {
+      "mean": 489.910989010989,
+      "min": 489.910989010989,
+      "max": 489.910989010989,
+      "n": 1
+     },
+     "peak": {
+      "mean": 539.9,
+      "min": 539.9,
+      "max": 539.9,
+      "n": 1
+     }
+    },
+    "temp_c_max": {
+     "mean": 57.9,
+     "min": 57.9,
+     "max": 57.9,
+     "n": 1
+    },
+    "throttled_during": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "throttle_event_new_since_boot": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": {
+       "mean": 0.16037735849056603,
+       "min": 0.16037735849056603,
+       "max": 0.16037735849056603,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 7.399842767295598,
+       "min": 7.399842767295598,
+       "max": 7.399842767295598,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 7.4,
+       "min": 7.4,
+       "max": 7.4,
+       "n": 1
+      }
+     },
+     "firewall": {
+      "cpu_pct_mean": {
+       "mean": 4.00690737833595,
+       "min": 4.00690737833595,
+       "max": 4.00690737833595,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 11.0,
+       "min": 11.0,
+       "max": 11.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 166.3918367346939,
+       "min": 166.3918367346939,
+       "max": 166.3918367346939,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 166.4,
+       "min": 166.4,
+       "max": 166.4,
+       "n": 1
+      }
+     },
+     "gateway": null,
+     "monitor": {
+      "cpu_pct_mean": {
+       "mean": 2.90690737833595,
+       "min": 2.90690737833595,
+       "max": 2.90690737833595,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 5.8,
+       "min": 5.8,
+       "max": 5.8,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 14.091836734693878,
+       "min": 14.091836734693878,
+       "max": 14.091836734693878,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 14.1,
+       "min": 14.1,
+       "max": 14.1,
+       "n": 1
+      }
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": {
+      "mean": 17.0,
+      "min": 17.0,
+      "max": 17.0,
+      "n": 1
+     },
+     "dropped": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "packets": {
+      "mean": 44051.0,
+      "min": 44051.0,
+      "max": 44051.0,
+      "n": 1
+     }
+    },
+    "uplink": null,
+    "stage2_ms_median": null,
+    "above_idle": {
+     "cpu_total_pct_mean": {
+      "mean": 0.6236804465375894,
+      "min": 0.6236804465375894,
+      "max": 0.6236804465375894,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_mean": {
+      "mean": 1.1148107448107447,
+      "min": 1.1148107448107447,
+      "max": 1.1148107448107447,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_p95": {
+      "mean": 2.0749999999999997,
+      "min": 2.0749999999999997,
+      "max": 2.0749999999999997,
+      "n": 1
+     },
+     "mem_used_mb_mean": {
+      "mean": 111.92336996336991,
+      "min": 111.92336996336991,
+      "max": 111.92336996336991,
+      "n": 1
+     }
+    }
+   },
+   "per_rep": {
+    "900": {
+     "samples": 637,
+     "cpu_total_pct": {
+      "mean": 1.9116169544740973,
+      "p95": 4.2
+     },
+     "cpu_excl_monitor_pct": {
+      "mean": 1.18489010989011,
+      "p95": 3.3
+     },
+     "cpu_mhz_mean": null,
+     "mem_used_mb": {
+      "mean": 489.910989010989,
+      "peak": 539.9
+     },
+     "temp_c_max": 57.9,
+     "throttled_during": false,
+     "throttle_event_new_since_boot": false,
+     "procs": {
+      "mosquitto": {
+       "cpu_pct_mean": 0.16037735849056603,
+       "cpu_pct_p95": 1.0,
+       "rss_mb_mean": 7.399842767295598,
+       "rss_mb_peak": 7.4
+      },
+      "firewall": {
+       "cpu_pct_mean": 4.00690737833595,
+       "cpu_pct_p95": 11.0,
+       "rss_mb_mean": 166.3918367346939,
+       "rss_mb_peak": 166.4
+      },
+      "gateway": null,
+      "monitor": {
+       "cpu_pct_mean": 2.90690737833595,
+       "cpu_pct_p95": 5.8,
+       "rss_mb_mean": 14.091836734693878,
+       "rss_mb_peak": 14.1
+      }
+     },
+     "nfqueue": {
+      "backlog_peak_sampled": 17.0,
+      "dropped": 0.0,
+      "packets": 44051.0
+     },
+     "uplink": null,
+     "stage2_ms_median": null,
+     "above_idle": {
+      "cpu_total_pct_mean": 0.6236804465375894,
+      "cpu_excl_monitor_pct_mean": 1.1148107448107447,
+      "cpu_excl_monitor_pct_p95": 2.0749999999999997,
+      "mem_used_mb_mean": 111.92336996336991
+     }
+    }
+   }
+  },
+  "A2": {
+   "reps": [
+    900
+   ],
+   "stats": {
+    "samples": {
+     "mean": 637.0,
+     "min": 637.0,
+     "max": 637.0,
+     "n": 1
+    },
+    "cpu_total_pct": {
+     "mean": {
+      "mean": 2.105337519623234,
+      "min": 2.105337519623234,
+      "max": 2.105337519623234,
+      "n": 1
+     },
+     "p95": {
+      "mean": 4.5,
+      "min": 4.5,
+      "max": 4.5,
+      "n": 1
+     }
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": {
+      "mean": 1.366993720565149,
+      "min": 1.366993720565149,
+      "max": 1.366993720565149,
+      "n": 1
+     },
+     "p95": {
+      "mean": 3.5,
+      "min": 3.5,
+      "max": 3.5,
+      "n": 1
+     }
+    },
+    "cpu_mhz_mean": null,
+    "mem_used_mb": {
+     "mean": {
+      "mean": 398.1229199372056,
+      "min": 398.1229199372056,
+      "max": 398.1229199372056,
+      "n": 1
+     },
+     "peak": {
+      "mean": 407.5,
+      "min": 407.5,
+      "max": 407.5,
+      "n": 1
+     }
+    },
+    "temp_c_max": {
+     "mean": 58.9,
+     "min": 58.9,
+     "max": 58.9,
+     "n": 1
+    },
+    "throttled_during": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "throttle_event_new_since_boot": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": {
+       "mean": 0.1540880503144654,
+       "min": 0.1540880503144654,
+       "max": 0.1540880503144654,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 7.39937106918239,
+       "min": 7.39937106918239,
+       "max": 7.39937106918239,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 7.4,
+       "min": 7.4,
+       "max": 7.4,
+       "n": 1
+      }
+     },
+     "firewall": null,
+     "gateway": {
+      "cpu_pct_mean": {
+       "mean": 4.201412872841445,
+       "min": 4.201412872841445,
+       "max": 4.201412872841445,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 11.1,
+       "min": 11.1,
+       "max": 11.1,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 39.37880690737833,
+       "min": 39.37880690737833,
+       "max": 39.37880690737833,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 39.9,
+       "min": 39.9,
+       "max": 39.9,
+       "n": 1
+      }
+     },
+     "monitor": {
+      "cpu_pct_mean": {
+       "mean": 2.953375196232339,
+       "min": 2.953375196232339,
+       "max": 2.953375196232339,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 5.8,
+       "min": 5.8,
+       "max": 5.8,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 14.097017268445839,
+       "min": 14.097017268445839,
+       "max": 14.097017268445839,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 14.1,
+       "min": 14.1,
+       "max": 14.1,
+       "n": 1
+      }
+     }
+    },
+    "nfqueue": null,
+    "uplink": {
+     "queue_peak_sampled": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "dropped": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "submitted": {
+      "mean": 1875.0,
+      "min": 1875.0,
+      "max": 1875.0,
+      "n": 1
+     }
+    },
+    "stage2_ms_median": {
+     "reencrypt": {
+      "mean": 1.217659,
+      "min": 1.217659,
+      "max": 1.217659,
+      "n": 1
+     },
+     "device_open": {
+      "mean": 0.87826,
+      "min": 0.87826,
+      "max": 0.87826,
+      "n": 1
+     },
+     "recv_to_done": {
+      "mean": 1.337285,
+      "min": 1.337285,
+      "max": 1.337285,
+      "n": 1
+     },
+     "messages": {
+      "mean": 1875.0,
+      "min": 1875.0,
+      "max": 1875.0,
+      "n": 1
+     }
+    },
+    "above_idle": {
+     "cpu_total_pct_mean": {
+      "mean": 0.8174010116867259,
+      "min": 0.8174010116867259,
+      "max": 0.8174010116867259,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_mean": {
+      "mean": 1.2969143554857838,
+      "min": 1.2969143554857838,
+      "max": 1.2969143554857838,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_p95": {
+      "mean": 2.275,
+      "min": 2.275,
+      "max": 2.275,
+      "n": 1
+     },
+     "mem_used_mb_mean": {
+      "mean": 20.135300889586517,
+      "min": 20.135300889586517,
+      "max": 20.135300889586517,
+      "n": 1
+     }
+    }
+   },
+   "per_rep": {
+    "900": {
+     "samples": 637,
+     "cpu_total_pct": {
+      "mean": 2.105337519623234,
+      "p95": 4.5
+     },
+     "cpu_excl_monitor_pct": {
+      "mean": 1.366993720565149,
+      "p95": 3.5
+     },
+     "cpu_mhz_mean": null,
+     "mem_used_mb": {
+      "mean": 398.1229199372056,
+      "peak": 407.5
+     },
+     "temp_c_max": 58.9,
+     "throttled_during": false,
+     "throttle_event_new_since_boot": false,
+     "procs": {
+      "mosquitto": {
+       "cpu_pct_mean": 0.1540880503144654,
+       "cpu_pct_p95": 1.0,
+       "rss_mb_mean": 7.39937106918239,
+       "rss_mb_peak": 7.4
+      },
+      "firewall": null,
+      "gateway": {
+       "cpu_pct_mean": 4.201412872841445,
+       "cpu_pct_p95": 11.1,
+       "rss_mb_mean": 39.37880690737833,
+       "rss_mb_peak": 39.9
+      },
+      "monitor": {
+       "cpu_pct_mean": 2.953375196232339,
+       "cpu_pct_p95": 5.8,
+       "rss_mb_mean": 14.097017268445839,
+       "rss_mb_peak": 14.1
+      }
+     },
+     "nfqueue": null,
+     "uplink": {
+      "queue_peak_sampled": 1.0,
+      "dropped": 0,
+      "failed": 0,
+      "submitted": 1875
+     },
+     "stage2_ms_median": {
+      "reencrypt": 1.217659,
+      "device_open": 0.87826,
+      "recv_to_done": 1.337285,
+      "messages": 1875
+     },
+     "above_idle": {
+      "cpu_total_pct_mean": 0.8174010116867259,
+      "cpu_excl_monitor_pct_mean": 1.2969143554857838,
+      "cpu_excl_monitor_pct_p95": 2.275,
+      "mem_used_mb_mean": 20.135300889586517
+     }
+    }
+   }
+  },
+  "A3": {
+   "reps": [
+    900
+   ],
+   "stats": {
+    "samples": {
+     "mean": 637.0,
+     "min": 637.0,
+     "max": 637.0,
+     "n": 1
+    },
+    "cpu_total_pct": {
+     "mean": {
+      "mean": 3.3230769230769233,
+      "min": 3.3230769230769233,
+      "max": 3.3230769230769233,
+      "n": 1
+     },
+     "p95": {
+      "mean": 8.019999999999992,
+      "min": 8.019999999999992,
+      "max": 8.019999999999992,
+      "n": 1
+     }
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": {
+      "mean": 3.195565149136578,
+      "min": 3.195565149136578,
+      "max": 3.195565149136578,
+      "n": 1
+     },
+     "p95": {
+      "mean": 7.959999999999996,
+      "min": 7.959999999999996,
+      "max": 7.959999999999996,
+      "n": 1
+     }
+    },
+    "cpu_mhz_mean": null,
+    "mem_used_mb": {
+     "mean": {
+      "mean": 510.70784929356364,
+      "min": 510.70784929356364,
+      "max": 510.70784929356364,
+      "n": 1
+     },
+     "peak": {
+      "mean": 543.6,
+      "min": 543.6,
+      "max": 543.6,
+      "n": 1
+     }
+    },
+    "temp_c_max": {
+     "mean": 57.5,
+     "min": 57.5,
+     "max": 57.5,
+     "n": 1
+    },
+    "throttled_during": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "throttle_event_new_since_boot": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": {
+       "mean": 0.2138364779874214,
+       "min": 0.2138364779874214,
+       "max": 0.2138364779874214,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 7.400000000000001,
+       "min": 7.400000000000001,
+       "max": 7.400000000000001,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 7.4,
+       "min": 7.4,
+       "max": 7.4,
+       "n": 1
+      }
+     },
+     "firewall": {
+      "cpu_pct_mean": {
+       "mean": 6.0191522762951335,
+       "min": 6.0191522762951335,
+       "max": 6.0191522762951335,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 15.0,
+       "min": 15.0,
+       "max": 15.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 166.39120879120878,
+       "min": 166.39120879120878,
+       "max": 166.39120879120878,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 166.4,
+       "min": 166.4,
+       "max": 166.4,
+       "n": 1
+      }
+     },
+     "gateway": {
+      "cpu_pct_mean": {
+       "mean": 5.142857142857143,
+       "min": 5.142857142857143,
+       "max": 5.142857142857143,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 13.0,
+       "min": 13.0,
+       "max": 13.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 39.31993720565149,
+       "min": 39.31993720565149,
+       "max": 39.31993720565149,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 39.9,
+       "min": 39.9,
+       "max": 39.9,
+       "n": 1
+      }
+     },
+     "monitor": {
+      "cpu_pct_mean": {
+       "mean": 0.5100470957613814,
+       "min": 0.5100470957613814,
+       "max": 0.5100470957613814,
+       "n": 1
+      },
+      "cpu_pct_p95": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 1
+      },
+      "rss_mb_mean": {
+       "mean": 14.004081632653062,
+       "min": 14.004081632653062,
+       "max": 14.004081632653062,
+       "n": 1
+      },
+      "rss_mb_peak": {
+       "mean": 14.1,
+       "min": 14.1,
+       "max": 14.1,
+       "n": 1
+      }
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": {
+      "mean": 14.0,
+      "min": 14.0,
+      "max": 14.0,
+      "n": 1
+     },
+     "dropped": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "packets": {
+      "mean": 50041.0,
+      "min": 50041.0,
+      "max": 50041.0,
+      "n": 1
+     }
+    },
+    "uplink": {
+     "queue_peak_sampled": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "dropped": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "submitted": {
+      "mean": 1841.0,
+      "min": 1841.0,
+      "max": 1841.0,
+      "n": 1
+     }
+    },
+    "stage2_ms_median": {
+     "reencrypt": {
+      "mean": 2.1168519999999997,
+      "min": 2.1168519999999997,
+      "max": 2.1168519999999997,
+      "n": 1
+     },
+     "device_open": {
+      "mean": 1.708127,
+      "min": 1.708127,
+      "max": 1.708127,
+      "n": 1
+     },
+     "recv_to_done": {
+      "mean": 2.329915,
+      "min": 2.329915,
+      "max": 2.329915,
+      "n": 1
+     },
+     "messages": {
+      "mean": 1842.0,
+      "min": 1842.0,
+      "max": 1842.0,
+      "n": 1
+     }
+    },
+    "above_idle": {
+     "cpu_total_pct_mean": {
+      "mean": 2.0351404151404155,
+      "min": 2.0351404151404155,
+      "max": 2.0351404151404155,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_mean": {
+      "mean": 3.125485784057213,
+      "min": 3.125485784057213,
+      "max": 3.125485784057213,
+      "n": 1
+     },
+     "cpu_excl_monitor_pct_p95": {
+      "mean": 6.734999999999996,
+      "min": 6.734999999999996,
+      "max": 6.734999999999996,
+      "n": 1
+     },
+     "mem_used_mb_mean": {
+      "mean": 132.72023024594455,
+      "min": 132.72023024594455,
+      "max": 132.72023024594455,
+      "n": 1
+     }
+    }
+   },
+   "per_rep": {
+    "900": {
+     "samples": 637,
+     "cpu_total_pct": {
+      "mean": 3.3230769230769233,
+      "p95": 8.019999999999992
+     },
+     "cpu_excl_monitor_pct": {
+      "mean": 3.195565149136578,
+      "p95": 7.959999999999996
+     },
+     "cpu_mhz_mean": null,
+     "mem_used_mb": {
+      "mean": 510.70784929356364,
+      "peak": 543.6
+     },
+     "temp_c_max": 57.5,
+     "throttled_during": false,
+     "throttle_event_new_since_boot": false,
+     "procs": {
+      "mosquitto": {
+       "cpu_pct_mean": 0.2138364779874214,
+       "cpu_pct_p95": 1.0,
+       "rss_mb_mean": 7.400000000000001,
+       "rss_mb_peak": 7.4
+      },
+      "firewall": {
+       "cpu_pct_mean": 6.0191522762951335,
+       "cpu_pct_p95": 15.0,
+       "rss_mb_mean": 166.39120879120878,
+       "rss_mb_peak": 166.4
+      },
+      "gateway": {
+       "cpu_pct_mean": 5.142857142857143,
+       "cpu_pct_p95": 13.0,
+       "rss_mb_mean": 39.31993720565149,
+       "rss_mb_peak": 39.9
+      },
+      "monitor": {
+       "cpu_pct_mean": 0.5100470957613814,
+       "cpu_pct_p95": 1.0,
+       "rss_mb_mean": 14.004081632653062,
+       "rss_mb_peak": 14.1
+      }
+     },
+     "nfqueue": {
+      "backlog_peak_sampled": 14.0,
+      "dropped": 0.0,
+      "packets": 50041.0
+     },
+     "uplink": {
+      "queue_peak_sampled": 1.0,
+      "dropped": 0,
+      "failed": 0,
+      "submitted": 1841
+     },
+     "stage2_ms_median": {
+      "reencrypt": 2.1168519999999997,
+      "device_open": 1.708127,
+      "recv_to_done": 2.329915,
+      "messages": 1842
+     },
+     "above_idle": {
+      "cpu_total_pct_mean": 2.0351404151404155,
+      "cpu_excl_monitor_pct_mean": 3.125485784057213,
+      "cpu_excl_monitor_pct_p95": 6.734999999999996,
+      "mem_used_mb_mean": 132.72023024594455
+     }
+    }
+   }
+  }
+ },
+ "attribution": {
+  "G0": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "gamma": 0.0,
+     "allow_list_empty": true,
+     "benign_verdicts": 1060,
+     "benign_flag_rate": 0.008490566037735849,
+     "benign_raw_model_attack_rate": 0.008490566037735849,
+     "attack_conns": {
+      "conns": 424,
+      "blocked": 350,
+      "blocked_at_teardown": 0
+     },
+     "benign_conns": {
+      "conns": 5,
+      "blocked": 1,
+      "blocked_at_teardown": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0
+     },
+     "delivery": {
+      "benign_publish_attempts": 1227,
+      "benign_sent": 1227,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 1191,
+      "cloud_accepted": 1191,
+      "stage2_delivery": 0.9706601466992665,
+      "cloud_delivery": 0.9706601466992665,
+      "cloud_delivery_of_attempts": 0.9706601466992665
+     }
+    }
+   },
+   "stats": {
+    "gamma": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "allow_list_empty": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "benign_verdicts": {
+     "mean": 1060.0,
+     "min": 1060.0,
+     "max": 1060.0,
+     "n": 1
+    },
+    "benign_flag_rate": {
+     "mean": 0.008490566037735849,
+     "min": 0.008490566037735849,
+     "max": 0.008490566037735849,
+     "n": 1
+    },
+    "benign_raw_model_attack_rate": {
+     "mean": 0.008490566037735849,
+     "min": 0.008490566037735849,
+     "max": 0.008490566037735849,
+     "n": 1
+    },
+    "attack_conns": {
+     "conns": {
+      "mean": 424.0,
+      "min": 424.0,
+      "max": 424.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 350.0,
+      "min": 350.0,
+      "max": 350.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 5.0,
+      "min": 5.0,
+      "max": 5.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 1227.0,
+      "min": 1227.0,
+      "max": 1227.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 1227.0,
+      "min": 1227.0,
+      "max": 1227.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 1191.0,
+      "min": 1191.0,
+      "max": 1191.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 1191.0,
+      "min": 1191.0,
+      "max": 1191.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 0.9706601466992665,
+      "min": 0.9706601466992665,
+      "max": 0.9706601466992665,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 0.9706601466992665,
+      "min": 0.9706601466992665,
+      "max": 0.9706601466992665,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 0.9706601466992665,
+      "min": 0.9706601466992665,
+      "max": 0.9706601466992665,
+      "n": 1
+     }
+    }
+   }
+  },
+  "G3": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "gamma": 0.3,
+     "allow_list_empty": true,
+     "benign_verdicts": 1144,
+     "benign_flag_rate": 0.006993006993006993,
+     "benign_raw_model_attack_rate": 0.01048951048951049,
+     "attack_conns": {
+      "conns": 420,
+      "blocked": 329,
+      "blocked_at_teardown": 0
+     },
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 0,
+      "blocked_at_teardown": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0
+     },
+     "delivery": {
+      "benign_publish_attempts": 1293,
+      "benign_sent": 1293,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 1293,
+      "cloud_accepted": 1293,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "gamma": {
+     "mean": 0.3,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "allow_list_empty": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "benign_verdicts": {
+     "mean": 1144.0,
+     "min": 1144.0,
+     "max": 1144.0,
+     "n": 1
+    },
+    "benign_flag_rate": {
+     "mean": 0.006993006993006993,
+     "min": 0.006993006993006993,
+     "max": 0.006993006993006993,
+     "n": 1
+    },
+    "benign_raw_model_attack_rate": {
+     "mean": 0.01048951048951049,
+     "min": 0.01048951048951049,
+     "max": 0.01048951048951049,
+     "n": 1
+    },
+    "attack_conns": {
+     "conns": {
+      "mean": 420.0,
+      "min": 420.0,
+      "max": 420.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 329.0,
+      "min": 329.0,
+      "max": 329.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 1293.0,
+      "min": 1293.0,
+      "max": 1293.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 1293.0,
+      "min": 1293.0,
+      "max": 1293.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 1293.0,
+      "min": 1293.0,
+      "max": 1293.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 1293.0,
+      "min": 1293.0,
+      "max": 1293.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  }
+ },
+ "enforcement": {
+  "P2": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "attack_conns": 420,
+     "attack_conns_blocked": 0,
+     "attack_pkts_admitted": 65576,
+     "attack_pkts_admitted_excl_udp_floods": 7713,
+     "attack_pkts_admitted_by_family": {
+      "flood": 2148,
+      "malformed": 2990,
+      "slowloris": 25,
+      "connect_flood": 414,
+      "connect_flood_ddos": 2008,
+      "port_scan": 4,
+      "vul_scan": 6,
+      "udp_flood": 28318,
+      "udp_flood_ddos": 29545,
+      "syn_flood": 118
+     },
+     "attack_conns_refused_by_escalation": 0,
+     "attack_pkts_dropped_by_escalation": 0,
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "escalations": [],
+     "escalated_addresses": 0,
+     "escalation_refused_by_kind": {
+      "attack": {
+       "conns": 0,
+       "packets": 0
+      },
+      "benign": {
+       "conns": 0,
+       "packets": 0
+      },
+      "infrastructure": {
+       "conns": 0,
+       "packets": 0
+      },
+      "unlabelled or other": {
+       "conns": 0,
+       "packets": 0
+      }
+     },
+     "delivery": {
+      "benign_publish_attempts": 1259,
+      "benign_sent": 1259,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 1259,
+      "cloud_accepted": 1259,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "attack_conns": {
+     "mean": 420.0,
+     "min": 420.0,
+     "max": 420.0,
+     "n": 1
+    },
+    "attack_conns_blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "attack_pkts_admitted": {
+     "mean": 65576.0,
+     "min": 65576.0,
+     "max": 65576.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_excl_udp_floods": {
+     "mean": 7713.0,
+     "min": 7713.0,
+     "max": 7713.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_by_family": {
+     "flood": {
+      "mean": 2148.0,
+      "min": 2148.0,
+      "max": 2148.0,
+      "n": 1
+     },
+     "malformed": {
+      "mean": 2990.0,
+      "min": 2990.0,
+      "max": 2990.0,
+      "n": 1
+     },
+     "slowloris": {
+      "mean": 25.0,
+      "min": 25.0,
+      "max": 25.0,
+      "n": 1
+     },
+     "connect_flood": {
+      "mean": 414.0,
+      "min": 414.0,
+      "max": 414.0,
+      "n": 1
+     },
+     "connect_flood_ddos": {
+      "mean": 2008.0,
+      "min": 2008.0,
+      "max": 2008.0,
+      "n": 1
+     },
+     "port_scan": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "vul_scan": {
+      "mean": 6.0,
+      "min": 6.0,
+      "max": 6.0,
+      "n": 1
+     },
+     "udp_flood": {
+      "mean": 28318.0,
+      "min": 28318.0,
+      "max": 28318.0,
+      "n": 1
+     },
+     "udp_flood_ddos": {
+      "mean": 29545.0,
+      "min": 29545.0,
+      "max": 29545.0,
+      "n": 1
+     },
+     "syn_flood": {
+      "mean": 118.0,
+      "min": 118.0,
+      "max": 118.0,
+      "n": 1
+     }
+    },
+    "attack_conns_refused_by_escalation": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "attack_pkts_dropped_by_escalation": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "escalated_addresses": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "benign": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "infrastructure": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "unlabelled or other": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 1259.0,
+      "min": 1259.0,
+      "max": 1259.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 1259.0,
+      "min": 1259.0,
+      "max": 1259.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 1259.0,
+      "min": 1259.0,
+      "max": 1259.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 1259.0,
+      "min": 1259.0,
+      "max": 1259.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P3": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "attack_conns": 159,
+     "attack_conns_blocked": 16,
+     "attack_pkts_admitted": 198,
+     "attack_pkts_admitted_excl_udp_floods": 198,
+     "attack_pkts_admitted_by_family": {
+      "flood": 31,
+      "malformed": 45,
+      "slowloris": 25,
+      "connect_flood": 97,
+      "connect_flood_ddos": 0,
+      "port_scan": 0,
+      "vul_scan": 0,
+      "udp_flood": 0,
+      "udp_flood_ddos": 0,
+      "syn_flood": 0
+     },
+     "attack_conns_refused_by_escalation": 138,
+     "attack_pkts_dropped_by_escalation": 58265,
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "escalations": [
+      {
+       "ip": "10.220.165.20",
+       "role": "attack-only address",
+       "after_s": 255.8
+      }
+     ],
+     "escalated_addresses": 1,
+     "escalation_refused_by_kind": {
+      "attack": {
+       "conns": 138,
+       "packets": 58265
+      },
+      "benign": {
+       "conns": 0,
+       "packets": 0
+      },
+      "infrastructure": {
+       "conns": 0,
+       "packets": 0
+      },
+      "unlabelled or other": {
+       "conns": 0,
+       "packets": 0
+      }
+     },
+     "delivery": {
+      "benign_publish_attempts": 1250,
+      "benign_sent": 1250,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 1250,
+      "cloud_accepted": 1250,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "attack_conns": {
+     "mean": 159.0,
+     "min": 159.0,
+     "max": 159.0,
+     "n": 1
+    },
+    "attack_conns_blocked": {
+     "mean": 16.0,
+     "min": 16.0,
+     "max": 16.0,
+     "n": 1
+    },
+    "attack_pkts_admitted": {
+     "mean": 198.0,
+     "min": 198.0,
+     "max": 198.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_excl_udp_floods": {
+     "mean": 198.0,
+     "min": 198.0,
+     "max": 198.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_by_family": {
+     "flood": {
+      "mean": 31.0,
+      "min": 31.0,
+      "max": 31.0,
+      "n": 1
+     },
+     "malformed": {
+      "mean": 45.0,
+      "min": 45.0,
+      "max": 45.0,
+      "n": 1
+     },
+     "slowloris": {
+      "mean": 25.0,
+      "min": 25.0,
+      "max": 25.0,
+      "n": 1
+     },
+     "connect_flood": {
+      "mean": 97.0,
+      "min": 97.0,
+      "max": 97.0,
+      "n": 1
+     },
+     "connect_flood_ddos": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "port_scan": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "vul_scan": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "udp_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "udp_flood_ddos": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "syn_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "attack_conns_refused_by_escalation": {
+     "mean": 138.0,
+     "min": 138.0,
+     "max": 138.0,
+     "n": 1
+    },
+    "attack_pkts_dropped_by_escalation": {
+     "mean": 58265.0,
+     "min": 58265.0,
+     "max": 58265.0,
+     "n": 1
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "escalated_addresses": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": {
+       "mean": 138.0,
+       "min": 138.0,
+       "max": 138.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 58265.0,
+       "min": 58265.0,
+       "max": 58265.0,
+       "n": 1
+      }
+     },
+     "benign": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "infrastructure": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "unlabelled or other": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 1250.0,
+      "min": 1250.0,
+      "max": 1250.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 1250.0,
+      "min": 1250.0,
+      "max": 1250.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 1250.0,
+      "min": 1250.0,
+      "max": 1250.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 1250.0,
+      "min": 1250.0,
+      "max": 1250.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P4": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "attack_conns": 422,
+     "attack_conns_blocked": 0,
+     "attack_pkts_admitted": 65533,
+     "attack_pkts_admitted_excl_udp_floods": 7686,
+     "attack_pkts_admitted_by_family": {
+      "flood": 2182,
+      "malformed": 2987,
+      "slowloris": 25,
+      "connect_flood": 407,
+      "connect_flood_ddos": 1955,
+      "port_scan": 4,
+      "vul_scan": 6,
+      "udp_flood": 28332,
+      "udp_flood_ddos": 29515,
+      "syn_flood": 120
+     },
+     "attack_conns_refused_by_escalation": 0,
+     "attack_pkts_dropped_by_escalation": 0,
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "escalations": [],
+     "escalated_addresses": 0,
+     "escalation_refused_by_kind": {
+      "attack": {
+       "conns": 0,
+       "packets": 0
+      },
+      "benign": {
+       "conns": 0,
+       "packets": 0
+      },
+      "infrastructure": {
+       "conns": 0,
+       "packets": 0
+      },
+      "unlabelled or other": {
+       "conns": 0,
+       "packets": 0
+      }
+     },
+     "delivery": {
+      "benign_publish_attempts": 699,
+      "benign_sent": 699,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 699,
+      "cloud_accepted": 699,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "attack_conns": {
+     "mean": 422.0,
+     "min": 422.0,
+     "max": 422.0,
+     "n": 1
+    },
+    "attack_conns_blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "attack_pkts_admitted": {
+     "mean": 65533.0,
+     "min": 65533.0,
+     "max": 65533.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_excl_udp_floods": {
+     "mean": 7686.0,
+     "min": 7686.0,
+     "max": 7686.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_by_family": {
+     "flood": {
+      "mean": 2182.0,
+      "min": 2182.0,
+      "max": 2182.0,
+      "n": 1
+     },
+     "malformed": {
+      "mean": 2987.0,
+      "min": 2987.0,
+      "max": 2987.0,
+      "n": 1
+     },
+     "slowloris": {
+      "mean": 25.0,
+      "min": 25.0,
+      "max": 25.0,
+      "n": 1
+     },
+     "connect_flood": {
+      "mean": 407.0,
+      "min": 407.0,
+      "max": 407.0,
+      "n": 1
+     },
+     "connect_flood_ddos": {
+      "mean": 1955.0,
+      "min": 1955.0,
+      "max": 1955.0,
+      "n": 1
+     },
+     "port_scan": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "vul_scan": {
+      "mean": 6.0,
+      "min": 6.0,
+      "max": 6.0,
+      "n": 1
+     },
+     "udp_flood": {
+      "mean": 28332.0,
+      "min": 28332.0,
+      "max": 28332.0,
+      "n": 1
+     },
+     "udp_flood_ddos": {
+      "mean": 29515.0,
+      "min": 29515.0,
+      "max": 29515.0,
+      "n": 1
+     },
+     "syn_flood": {
+      "mean": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "n": 1
+     }
+    },
+    "attack_conns_refused_by_escalation": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "attack_pkts_dropped_by_escalation": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "escalated_addresses": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "benign": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "infrastructure": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "unlabelled or other": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 699.0,
+      "min": 699.0,
+      "max": 699.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 699.0,
+      "min": 699.0,
+      "max": 699.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 699.0,
+      "min": 699.0,
+      "max": 699.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 699.0,
+      "min": 699.0,
+      "max": 699.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P5": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "attack_conns": 384,
+     "attack_conns_blocked": 295,
+     "attack_pkts_admitted": 2227,
+     "attack_pkts_admitted_excl_udp_floods": 2027,
+     "attack_pkts_admitted_by_family": {
+      "flood": 31,
+      "malformed": 21,
+      "slowloris": 25,
+      "connect_flood": 51,
+      "connect_flood_ddos": 1893,
+      "port_scan": 0,
+      "vul_scan": 6,
+      "udp_flood": 0,
+      "udp_flood_ddos": 200,
+      "syn_flood": 0
+     },
+     "attack_conns_refused_by_escalation": 73,
+     "attack_pkts_dropped_by_escalation": 28439,
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 2,
+      "blocked_at_teardown": 2,
+      "refused": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "escalations": [
+      {
+       "ip": "10.220.165.20",
+       "role": "attack-only address",
+       "after_s": 89.0
+      }
+     ],
+     "escalated_addresses": 1,
+     "escalation_refused_by_kind": {
+      "attack": {
+       "conns": 73,
+       "packets": 28439
+      },
+      "benign": {
+       "conns": 0,
+       "packets": 0
+      },
+      "infrastructure": {
+       "conns": 0,
+       "packets": 0
+      },
+      "unlabelled or other": {
+       "conns": 0,
+       "packets": 0
+      }
+     },
+     "delivery": {
+      "benign_publish_attempts": 677,
+      "benign_sent": 677,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 677,
+      "cloud_accepted": 677,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "attack_conns": {
+     "mean": 384.0,
+     "min": 384.0,
+     "max": 384.0,
+     "n": 1
+    },
+    "attack_conns_blocked": {
+     "mean": 295.0,
+     "min": 295.0,
+     "max": 295.0,
+     "n": 1
+    },
+    "attack_pkts_admitted": {
+     "mean": 2227.0,
+     "min": 2227.0,
+     "max": 2227.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_excl_udp_floods": {
+     "mean": 2027.0,
+     "min": 2027.0,
+     "max": 2027.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_by_family": {
+     "flood": {
+      "mean": 31.0,
+      "min": 31.0,
+      "max": 31.0,
+      "n": 1
+     },
+     "malformed": {
+      "mean": 21.0,
+      "min": 21.0,
+      "max": 21.0,
+      "n": 1
+     },
+     "slowloris": {
+      "mean": 25.0,
+      "min": 25.0,
+      "max": 25.0,
+      "n": 1
+     },
+     "connect_flood": {
+      "mean": 51.0,
+      "min": 51.0,
+      "max": 51.0,
+      "n": 1
+     },
+     "connect_flood_ddos": {
+      "mean": 1893.0,
+      "min": 1893.0,
+      "max": 1893.0,
+      "n": 1
+     },
+     "port_scan": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "vul_scan": {
+      "mean": 6.0,
+      "min": 6.0,
+      "max": 6.0,
+      "n": 1
+     },
+     "udp_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "udp_flood_ddos": {
+      "mean": 200.0,
+      "min": 200.0,
+      "max": 200.0,
+      "n": 1
+     },
+     "syn_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "attack_conns_refused_by_escalation": {
+     "mean": 73.0,
+     "min": 73.0,
+     "max": 73.0,
+     "n": 1
+    },
+    "attack_pkts_dropped_by_escalation": {
+     "mean": 28439.0,
+     "min": 28439.0,
+     "max": 28439.0,
+     "n": 1
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 2.0,
+      "min": 2.0,
+      "max": 2.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 2.0,
+      "min": 2.0,
+      "max": 2.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "escalated_addresses": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": {
+       "mean": 73.0,
+       "min": 73.0,
+       "max": 73.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 28439.0,
+       "min": 28439.0,
+       "max": 28439.0,
+       "n": 1
+      }
+     },
+     "benign": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "infrastructure": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "unlabelled or other": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 677.0,
+      "min": 677.0,
+      "max": 677.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 677.0,
+      "min": 677.0,
+      "max": 677.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 677.0,
+      "min": 677.0,
+      "max": 677.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 677.0,
+      "min": 677.0,
+      "max": 677.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P5N": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "attack_conns": 170,
+     "attack_conns_blocked": 26,
+     "attack_pkts_admitted": 256,
+     "attack_pkts_admitted_excl_udp_floods": 256,
+     "attack_pkts_admitted_by_family": {
+      "flood": 31,
+      "malformed": 37,
+      "slowloris": 25,
+      "connect_flood": 105,
+      "connect_flood_ddos": 58,
+      "port_scan": 0,
+      "vul_scan": 0,
+      "udp_flood": 0,
+      "udp_flood_ddos": 0,
+      "syn_flood": 0
+     },
+     "attack_conns_refused_by_escalation": 138,
+     "attack_pkts_dropped_by_escalation": 58264,
+     "benign_conns": {
+      "conns": 4,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "gateway_subscriber_conns": {
+      "conns": 1,
+      "blocked": 0,
+      "blocked_at_teardown": 0,
+      "refused": 0
+     },
+     "escalations": [
+      {
+       "ip": "10.220.165.20",
+       "role": "attack-only address",
+       "after_s": 97.3
+      },
+      {
+       "ip": "10.220.165.15",
+       "role": "shared address (benign + attack)",
+       "after_s": 183.5
+      }
+     ],
+     "escalated_addresses": 2,
+     "escalation_refused_by_kind": {
+      "attack": {
+       "conns": 138,
+       "packets": 58264
+      },
+      "benign": {
+       "conns": 0,
+       "packets": 0
+      },
+      "infrastructure": {
+       "conns": 0,
+       "packets": 0
+      },
+      "unlabelled or other": {
+       "conns": 0,
+       "packets": 0
+      }
+     },
+     "delivery": {
+      "benign_publish_attempts": 686,
+      "benign_sent": 686,
+      "benign_publish_failed": 0,
+      "benign_publish_failed_share": 0.0,
+      "stage2_processed": 686,
+      "cloud_accepted": 686,
+      "stage2_delivery": 1.0,
+      "cloud_delivery": 1.0,
+      "cloud_delivery_of_attempts": 1.0
+     }
+    }
+   },
+   "stats": {
+    "attack_conns": {
+     "mean": 170.0,
+     "min": 170.0,
+     "max": 170.0,
+     "n": 1
+    },
+    "attack_conns_blocked": {
+     "mean": 26.0,
+     "min": 26.0,
+     "max": 26.0,
+     "n": 1
+    },
+    "attack_pkts_admitted": {
+     "mean": 256.0,
+     "min": 256.0,
+     "max": 256.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_excl_udp_floods": {
+     "mean": 256.0,
+     "min": 256.0,
+     "max": 256.0,
+     "n": 1
+    },
+    "attack_pkts_admitted_by_family": {
+     "flood": {
+      "mean": 31.0,
+      "min": 31.0,
+      "max": 31.0,
+      "n": 1
+     },
+     "malformed": {
+      "mean": 37.0,
+      "min": 37.0,
+      "max": 37.0,
+      "n": 1
+     },
+     "slowloris": {
+      "mean": 25.0,
+      "min": 25.0,
+      "max": 25.0,
+      "n": 1
+     },
+     "connect_flood": {
+      "mean": 105.0,
+      "min": 105.0,
+      "max": 105.0,
+      "n": 1
+     },
+     "connect_flood_ddos": {
+      "mean": 58.0,
+      "min": 58.0,
+      "max": 58.0,
+      "n": 1
+     },
+     "port_scan": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "vul_scan": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "udp_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "udp_flood_ddos": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "syn_flood": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "attack_conns_refused_by_escalation": {
+     "mean": 138.0,
+     "min": 138.0,
+     "max": 138.0,
+     "n": 1
+    },
+    "attack_pkts_dropped_by_escalation": {
+     "mean": 58264.0,
+     "min": 58264.0,
+     "max": 58264.0,
+     "n": 1
+    },
+    "benign_conns": {
+     "conns": {
+      "mean": 4.0,
+      "min": 4.0,
+      "max": 4.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "gateway_subscriber_conns": {
+     "conns": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "blocked": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "blocked_at_teardown": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "refused": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    },
+    "escalated_addresses": {
+     "mean": 2.0,
+     "min": 2.0,
+     "max": 2.0,
+     "n": 1
+    },
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": {
+       "mean": 138.0,
+       "min": 138.0,
+       "max": 138.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 58264.0,
+       "min": 58264.0,
+       "max": 58264.0,
+       "n": 1
+      }
+     },
+     "benign": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "infrastructure": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     },
+     "unlabelled or other": {
+      "conns": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      },
+      "packets": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "n": 1
+      }
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": {
+      "mean": 686.0,
+      "min": 686.0,
+      "max": 686.0,
+      "n": 1
+     },
+     "benign_sent": {
+      "mean": 686.0,
+      "min": 686.0,
+      "max": 686.0,
+      "n": 1
+     },
+     "benign_publish_failed": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "benign_publish_failed_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "stage2_processed": {
+      "mean": 686.0,
+      "min": 686.0,
+      "max": 686.0,
+      "n": 1
+     },
+     "cloud_accepted": {
+      "mean": 686.0,
+      "min": 686.0,
+      "max": 686.0,
+      "n": 1
+     },
+     "stage2_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     },
+     "cloud_delivery_of_attempts": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P3_vs_P2": {
+   "ids_admitted_mean": 65576.0,
+   "ips_admitted_mean": 198.0,
+   "reduction": 0.9969806026595096,
+   "ids_admitted_mean_excl_udp_floods": 7713.0,
+   "ips_admitted_mean_excl_udp_floods": 198.0,
+   "reduction_excl_udp_floods": 0.9743290548424738
+  },
+  "P5_vs_P4": {
+   "ids_admitted_mean": 65533.0,
+   "ips_admitted_mean": 2227.0,
+   "reduction": 0.966017121145072,
+   "ids_admitted_mean_excl_udp_floods": 7686.0,
+   "ips_admitted_mean_excl_udp_floods": 2027.0,
+   "reduction_excl_udp_floods": 0.7362737444704658
+  },
+  "P5N_vs_P4": {
+   "ids_admitted_mean": 65533.0,
+   "ips_admitted_mean": 256.0,
+   "reduction": 0.9960935711778799,
+   "ids_admitted_mean_excl_udp_floods": 7686.0,
+   "ips_admitted_mean_excl_udp_floods": 256.0,
+   "reduction_excl_udp_floods": 0.9666926880041634
+  },
+  "P3_vs_E3_reps_90_92": {
+   "reference": "E3 reps 90-92, per-connection blocking only",
+   "attack_pkts_admitted": {
+    "reference": 2753.6666666666665,
+    "phase5": 198.0,
+    "change": -0.9280958721704394
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "reference": 2513.6666666666665,
+    "phase5": 198.0,
+    "change": -0.9212306060204217
+   }
+  },
+  "P5_vs_E5_reps_90_92": {
+   "reference": "E5 reps 90-92, per-connection blocking only",
+   "attack_pkts_admitted": {
+    "reference": 2734.0,
+    "phase5": 2227.0,
+    "change": -0.1854425749817118
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "reference": 2494.0,
+    "phase5": 2027.0,
+    "change": -0.18724939855653566
+   }
+  },
+  "P5N_vs_E5_reps_90_92": {
+   "reference": "E5 reps 90-92, per-connection blocking only",
+   "attack_pkts_admitted": {
+    "reference": 2734.0,
+    "phase5": 256.0,
+    "change": -0.9063643013899049
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "reference": 2494.0,
+    "phase5": 256.0,
+    "change": -0.8973536487570168
+   }
+  },
+  "reference_reps_90_92_per_connection_only": {
+   "E2_vs_E3": {
+    "ids_admitted": 65395.0,
+    "ips_admitted": 2753.6666666666665,
+    "reduction": 0.9578917858144098,
+    "ids_admitted_excl_udp_floods": 7702.0,
+    "ips_admitted_excl_udp_floods": 2513.6666666666665,
+    "reduction_excl_udp_floods": 0.673634553795551
+   },
+   "E4_vs_E5": {
+    "ids_admitted": 64654.666666666664,
+    "ips_admitted": 2734.0,
+    "reduction": 0.9577138025613,
+    "ids_admitted_excl_udp_floods": 7714.666666666666,
+    "ips_admitted_excl_udp_floods": 2494.0,
+    "reduction_excl_udp_floods": 0.6767196681645351
+   }
+  }
+ },
+ "context": {
+  "P1": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "benign-only address": {
+      "n": 1797,
+      "clear_share": 0.7835281023928771,
+      "watch_share": 0.216471897607123,
+      "hostile_share": 0.0,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.0
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "benign-only address": {
+     "n": {
+      "mean": 1797.0,
+      "min": 1797.0,
+      "max": 1797.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.7835281023928771,
+      "min": 0.7835281023928771,
+      "max": 0.7835281023928771,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.216471897607123,
+      "min": 0.216471897607123,
+      "max": 0.216471897607123,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P2": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "benign-only address": {
+      "n": 1259,
+      "clear_share": 0.744241461477363,
+      "watch_share": 0.255758538522637,
+      "hostile_share": 0.0,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.0
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "benign-only address": {
+     "n": {
+      "mean": 1259.0,
+      "min": 1259.0,
+      "max": 1259.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.744241461477363,
+      "min": 0.744241461477363,
+      "max": 0.744241461477363,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.255758538522637,
+      "min": 0.255758538522637,
+      "max": 0.255758538522637,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P3": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "benign-only address": {
+      "n": 1250,
+      "clear_share": 0.6328,
+      "watch_share": 0.3672,
+      "hostile_share": 0.0,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.0
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "benign-only address": {
+     "n": {
+      "mean": 1250.0,
+      "min": 1250.0,
+      "max": 1250.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.6328,
+      "min": 0.6328,
+      "max": 0.6328,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.3672,
+      "min": 0.3672,
+      "max": 0.3672,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P4": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "shared address (also attacks)": {
+      "n": 699,
+      "clear_share": 0.06151645207439199,
+      "watch_share": 0.9384835479256081,
+      "hostile_share": 0.0,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.0
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "shared address (also attacks)": {
+     "n": {
+      "mean": 699.0,
+      "min": 699.0,
+      "max": 699.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.06151645207439199,
+      "min": 0.06151645207439199,
+      "max": 0.06151645207439199,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.9384835479256081,
+      "min": 0.9384835479256081,
+      "max": 0.9384835479256081,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P5": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "shared address (also attacks)": {
+      "n": 677,
+      "clear_share": 0.1358936484490399,
+      "watch_share": 0.32200886262924666,
+      "hostile_share": 0.5420974889217134,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.5420974889217134
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "shared address (also attacks)": {
+     "n": {
+      "mean": 677.0,
+      "min": 677.0,
+      "max": 677.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.1358936484490399,
+      "min": 0.1358936484490399,
+      "max": 0.1358936484490399,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.32200886262924666,
+      "min": 0.32200886262924666,
+      "max": 0.32200886262924666,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.5420974889217134,
+      "min": 0.5420974889217134,
+      "max": 0.5420974889217134,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.5420974889217134,
+      "min": 0.5420974889217134,
+      "max": 0.5420974889217134,
+      "n": 1
+     }
+    }
+   }
+  },
+  "P5N": {
+   "reps": [
+    900
+   ],
+   "per_rep": {
+    "900": {
+     "messages_without_tag": 0,
+     "messages_unmapped_device": 0,
+     "shared address (also attacks)": {
+      "n": 686,
+      "clear_share": 0.5481049562682215,
+      "watch_share": 0.19825072886297376,
+      "hostile_share": 0.2536443148688047,
+      "unknown_share": 0.0,
+      "quarantined_share": 0.2536443148688047
+     }
+    }
+   },
+   "stats": {
+    "messages_without_tag": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "messages_unmapped_device": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "shared address (also attacks)": {
+     "n": {
+      "mean": 686.0,
+      "min": 686.0,
+      "max": 686.0,
+      "n": 1
+     },
+     "clear_share": {
+      "mean": 0.5481049562682215,
+      "min": 0.5481049562682215,
+      "max": 0.5481049562682215,
+      "n": 1
+     },
+     "watch_share": {
+      "mean": 0.19825072886297376,
+      "min": 0.19825072886297376,
+      "max": 0.19825072886297376,
+      "n": 1
+     },
+     "hostile_share": {
+      "mean": 0.2536443148688047,
+      "min": 0.2536443148688047,
+      "max": 0.2536443148688047,
+      "n": 1
+     },
+     "unknown_share": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 1
+     },
+     "quarantined_share": {
+      "mean": 0.2536443148688047,
+      "min": 0.2536443148688047,
+      "max": 0.2536443148688047,
+      "n": 1
+     }
+    }
+   }
+  }
+ }
+}
