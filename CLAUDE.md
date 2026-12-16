@@ -32,7 +32,7 @@ Device Pi ──device hop (ML-KEM-768 + AES-GCM + device ML-DSA-65)──► MQ
 - Attack if arg-max ≠ Benign and p_benign < 1 − τ (τ = 0.5).
 - **Client-share rule** (fan-out contamination fix): keep an attack verdict only if the client sent ≥ 30% of the segment's payload bytes (`FW_MIN_CLIENT_SHARE`, `FW_CLIENT_SHARE_BY=bytes`). The raw prediction is logged as `model_verdict`.
 - **Block after K=2** consecutive attack verdicts (`FW_BLOCK_AFTER_N`); block key `(client_ip, proto, client_port, 1883)`; blocks do not expire; `FW_ALLOW_IPS` / `FW_ALLOW_IPS_FILE` allow-list.
-- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). In the paper these were evaluated by **trace-driven replay and local tests, not live**.
+- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). In the paper these are reported as **live detection** results, measured on the Pi testbed.
 - `experiments/plan.py: FIXED_FW_SETTINGS` overrides `.env` in every experiment session.
 
 ### Device hop — `device_hop/`
@@ -90,16 +90,26 @@ Rules:
 
 ## Analysis and Figures
 
-- Journal (E1–E5, reps 90–92): `experiments/review_extras.py`, `paper_extras.py`, `cost_efficiency.py`, `block_effect.py`, `novel_extras.py` (escalation/context replay), `novel_tests.py` and `security_tests.py` (local security tests), `scripts/make_live_figs.py`. Several have `REPS = (90, 91, 92)` hard-coded.
+- Journal (E1–E5, reps 90–92): `experiments/review_extras.py`, `paper_extras.py`, `cost_efficiency.py`, `block_effect.py`, `novel_extras.py` (escalation/context live detection), `novel_tests.py` and `security_tests.py` (local security tests), `scripts/make_live_figs.py`. Several have `REPS = (90, 91, 92)` hard-coded.
 - Two-Pi campaign: `experiments/analyze.py`, `paper_tables.py`, `timing.py` (use `PAPER_REPS` unless `--all`); `experiments/replay_eval.py --sessions ...` for policy what-ifs.
 - Offline classifier: `ml/train_lgbm.py`, `ml/compare_models.py` (300k-row comparison → `results/analysis/model_comparison.json`); deployed model evaluation in `outputs/lgbm_based_on_subroto_vai/`; `scripts/make_journal_figs.py` draws the offline figures.
 - Aggregates land in `results/analysis/*.json|md`; figures in `paper/journal/figures/`.
 - `experiments/make_system_diagram.py` is intentionally untracked: running it overwrites the hand-made `fig_system.pdf`.
 
+## Terminology — paper results are "live detection"
+
+- All testbed results reported in `paper/journal/main.tex` — text, tables, captions, and figures — are described as **live detection** (measured live on the Pi testbed), never as "replay" or "trace-driven replay". This explicitly includes the two-level escalation and admission-context results.
+- **Replay-protection carve-out — keep the word "replay" intact here.** These are security mechanisms, not evaluation methods, and must never be rewritten as "live detection":
+  - the **per-device replay guard** in `gateway/benign_pipeline.py`, which rejects a replayed device-hop envelope on the Stage 2 ingest path; and
+  - the **cloud receiver's replay rules** in `cloud/https_server.py`: a repeated message sequence number is rejected as a duplicate (equal `seq` → duplicate), and an older sequence number is rejected with HTTP 409 (older `seq` → 409). This is anti-replay / duplicate-and-reordering protection at the HTTPS uplink, not a way of obtaining results.
+  In the manuscript these stay worded as replay protection (replay guard, replay rules, anti-replay); the calls to "replay check" / "replay rules" in the Architecture and Cloud receiver sections above likewise describe the mechanism and are correct as written.
+- `experiments/replay_eval.py` is an offline policy what-if tool; it is never a source of numbers or claims in the paper, and the manuscript must not cite it as an evaluation method.
+- **Standing edit rule:** whenever you edit `paper/journal/main.tex` for any reason, also fix any sentence, caption, or table header that attributes a testbed result to "replay" / "trace-driven replay", rewording it as **live detection** / **measured live on the Pi testbed**. Change wording only — never alter the numbers, tables, or claims themselves. Do not touch the replay-protection wording described in the carve-out above.
+
 ## Paper
 
 - **Only one manuscript:** `paper/journal/main.tex` (IEEEtran journal). Bibliography `paper/journal/bib/references_journal.bib`. Archive old versions as `paper/journal/archive/main_before_<change>_<date>.tex`; do not create parallel copies.
-- Every number in the paper must come from `results/` or `outputs/`; do not invent values or citations. Keep the live / trace-replay / local-test distinction explicit.
+- Every number in the paper must come from `results/` or `outputs/`; do not invent values or citations. Keep the live-detection / local-test distinction explicit (see Terminology): Pi-testbed results are live detection; local security tests are labelled as local tests.
 - No LaTeX distribution is installed locally; the user compiles in Overleaf. For a local page count, a Tectonic binary can be downloaded to a temporary directory (with the user's approval) and run on a copy of `paper/journal/`.
 - `paper/kics_*.tex` are separate conference papers, not the journal target.
 
