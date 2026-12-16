@@ -16,6 +16,10 @@ Per session it:
   stop   save iptables counters, stop gateway.py and the firewall, remove
          IPS DROP rules, gzip the firewall JSONL
 
+Phase 5 runs (plan.PHASE5_RUNS) may switch Stage 1 or Stage 2 off, turn on the
+admission context and escalation, override firewall settings, and log
+resources once a second (experiments/resource_monitor.py → resources.csv).
+
 Control channel: TCP port plan.CONTROL_PORT (not inspected by the firewall).
 """
 
@@ -33,6 +37,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +124,7 @@ def _restart_mosquitto() -> None:
 
 
 def _stop_procs(procs: dict[str, subprocess.Popen]) -> None:
-    for name in ("gateway", "firewall"):
+    for name in ("monitor", "gateway", "firewall"):
         proc = procs.get(name)
         if proc is None or proc.poll() is not None:
             continue
@@ -131,34 +136,151 @@ def _stop_procs(procs: dict[str, subprocess.Popen]) -> None:
             proc.wait()
 
 
+_SECRET_HINTS = ("KEY", "_SK", "_PK", "SECRET", "TRUST", "CERT", "PATH", "PASS", "TOKEN")
+
+
+def _gw_settings(env: dict) -> dict:
+    """GW_* settings worth recording in meta.json (no key or file paths)."""
+    return {k: env[k] for k in sorted(env)
+            if k.startswith("GW_") and not any(h in k for h in _SECRET_HINTS)}
+
+
+def _device_ip(env: dict, prefix: str) -> str:
+    for kv in env.get("GW_DEVICE_IP_MAP", "").split(","):
+        pre, _, ip = kv.partition("=")
+        if pre.strip() == prefix:
+            return ip.strip()
+    return ""
+
+
+def _load_env() -> dict:
+    return {**os.environ, **{k: v for k, v in dotenv_values(REPO_ROOT / ".env").items() if v is not None}}
+
+
+def _cloud_reachable(env: dict) -> str:
+    """'' if the HTTPS receiver accepts a TCP connection, else the reason."""
+    url = urllib.parse.urlparse(env.get("CLOUD_URL", ""))
+    if not url.hostname:
+        return "CLOUD_URL is not set in .env"
+    port = url.port or 443
+    try:
+        socket.create_connection((url.hostname, port), timeout=3).close()
+        return ""
+    except OSError as exc:
+        return f"cloud receiver {url.hostname}:{port} not reachable ({exc}): start python -m cloud.https_server on the PC"
+
+
 class Agent:
+    PEER_FRESH_S = 15.0
+
     def __init__(self) -> None:
         self.procs: dict[str, subprocess.Popen] = {}
         self.session: str | None = None
         self.session_dir: Path | None = None
         self.meta: dict = {}
+        # Pis running extra_client report tag, plan and code fingerprint with every status call.
+        self.peers_seen: dict[str, dict] = {}
+        self.fingerprint = plan.code_fingerprint()
+
+    def note_peer(self, req: dict, ip: str) -> None:
+        tag = str(req.get("tag") or "").strip()
+        if tag:
+            self.peers_seen[tag] = {"ip": ip, "plan_id": req.get("plan_id"), "fp": req.get("fp"),
+                                    "t": time.time()}
+
+    def problems(self, runs: list[str], pi_a_ip: str, pi_a_fp: str | None) -> list[str]:
+        """Everything that would spoil a Phase 5 session, found before it starts."""
+        unknown = [r for r in runs if r not in plan.RUNS]
+        if unknown:
+            return [f"gateway does not know runs {unknown}: run scripts/safe_pull.sh on the gateway "
+                    "and restart the agent"]
+        probs: list[str] = []
+        fp = self.fingerprint
+        if fp != plan.code_fingerprint():
+            probs.append("code changed on the gateway since the agent started: restart the agent")
+        if pi_a_fp != fp:
+            probs.append(f"code differs: gateway {fp}, Pi A {pi_a_fp or 'old client'} — "
+                         "run scripts/safe_pull.sh on both and restart")
+        cfgs = [plan.RUNS[r] for r in runs]
+        needs_b = any(plan.has_pi_b(r) and plan.pi_b_traffic_mode(r)["role"] not in ("off", "idle")
+                      for r in runs)
+        b = self.peers_seen.get("pi2")
+        b_fresh = b is not None and time.time() - b["t"] <= self.PEER_FRESH_S
+        if needs_b:
+            if not b_fresh:
+                probs.append("Pi B is not polling the agent: on Pi B run "
+                             "sudo .venv/bin/python experiments/extra_client.py --tag pi2 --auto")
+            elif b.get("fp") != fp:
+                probs.append(f"code differs: gateway {fp}, Pi B {b.get('fp') or 'old extra_client'} — "
+                             "run scripts/safe_pull.sh on Pi B and restart extra_client")
+        env = _load_env()
+        if any(c.get("context") for c in cfgs):
+            pi1, pi2 = _device_ip(env, "pi1"), _device_ip(env, "pi2")
+            if not pi1 or not pi2:
+                probs.append("context runs need GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP> in .env")
+            else:
+                if pi1 != pi_a_ip:
+                    probs.append(f"GW_DEVICE_IP_MAP has pi1={pi1}, but Pi A is {pi_a_ip}")
+                if b_fresh and pi2 != b["ip"]:
+                    probs.append(f"GW_DEVICE_IP_MAP has pi2={pi2}, but Pi B is {b['ip']}")
+        if any(c.get("stage2", True) for c in cfgs):
+            if env.get("GW_CLOUD_FORWARD", "0").strip().lower() not in ("1", "true", "yes", "on"):
+                probs.append("GW_CLOUD_FORWARD is not 1 in the gateway .env")
+            else:
+                why = _cloud_reachable(env)
+                if why:
+                    probs.append(why)
+        free_gb = shutil.disk_usage(REPO_ROOT).free / 1e9
+        if free_gb < 2:
+            probs.append(f"only {free_gb:.1f} GB free on the gateway")
+        return probs
+
+    def preflight(self, req: dict, peer_ip: str) -> dict:
+        runs = list(req.get("runs") or [])
+        probs = self.problems(runs, peer_ip, req.get("fp"))
+        if self.session:
+            probs.append(f"session {self.session} is still active on the agent")
+        return {"ok": True, "problems": probs, "gateway_fp": self.fingerprint, "plan_id": plan.PLAN_ID,
+                "peers": {k: {**v, "age_s": round(time.time() - v["t"], 1)}
+                          for k, v in self.peers_seen.items()}}
 
     # ── start ──────────────────────────────────────────────────────────────────
     def start(self, req: dict, peer_ip: str) -> dict:
         if self.session:
             self.stop({"session": self.session})
         session = req["session"]
+        if req["run"] not in plan.RUNS:
+            raise RuntimeError(f"gateway does not know run {req['run']}: pull the latest code and restart")
         run = plan.RUNS[req["run"]]
+        if req["run"] in plan.PHASE5_RUNS:
+            probs = self.problems([req["run"]], peer_ip, req.get("fp"))
+            if probs:
+                raise RuntimeError("; ".join(probs))
         out = RESULTS_DIR / session
         if out.exists():
-            shutil.rmtree(out)
+            # Keep an interrupted attempt instead of deleting it.
+            aside = RESULTS_DIR / "_aborted" / f"{session}-{time.strftime('%Y%m%d-%H%M%S')}"
+            aside.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(out), str(aside))
+            print(f"[AGENT] moved earlier {session} to {aside}")
         ensure_results_dir(out)
 
-        print(f"\n[AGENT] ===== start {session}  block={run['block']}  allow_list={run['allow_list']} =====")
+        stage1 = run.get("stage1", True)
+        stage2 = run.get("stage2", True)
+        print(f"\n[AGENT] ===== start {session}  block={run['block']}  allow_list={run['allow_list']}  "
+              f"stage1={stage1}  stage2={stage2}  context={run.get('context', False)}  "
+              f"escalate={run.get('escalate', False)} =====")
         _sh(["systemctl", "stop", "mqtt_firewall"])
         _sh(["pkill", "-f", "firewall/mqtt_firewall\\.py"])
         _sh(["pkill", "-f", "gateway/gateway\\.py"])
+        _sh(["pkill", "-f", "experiments/resource_monitor\\.py"])
         _clear_ips_blocks(plan.MQTT_PORT, False)
         _restart_mosquitto()
         _clean_nfqueue_rules(plan.MQTT_PORT, 0, False)
-        _ensure_nfqueue_rules(plan.MQTT_PORT, 0, False)
+        if stage1:
+            _ensure_nfqueue_rules(plan.MQTT_PORT, 0, False)
 
-        env = {**os.environ, **{k: v for k, v in dotenv_values(REPO_ROOT / ".env").items() if v is not None}}
+        env = _load_env()
         env.update(plan.FIXED_FW_SETTINGS)
         allow_file = out / "allow_ips_extra.txt"
         _write_allow_ips_file(allow_file, [])
@@ -177,27 +299,52 @@ class Agent:
             "GW_REENCRYPT_CSV_PATH": str(out / "reencrypt_metrics.csv"),
             "PYTHONUNBUFFERED": "1",
         })
+        # Phase 5 switches. Clear them first so a value left in .env cannot leak into a run.
+        env.update({"FW_CONTEXT_FILE": "", "GW_CONTEXT_FILE": "", "FW_ESCALATE_AFTER_N": "0",
+                    "GW_UPLINK_STATUS_FILE": ""})
+        if run.get("context"):
+            ctx = str(out / "context.json")
+            env.update({"FW_CONTEXT_FILE": ctx, "GW_CONTEXT_FILE": ctx})
+        if run.get("escalate"):
+            env.update(plan.ESCALATION_SETTINGS)
+        env.update(run.get("fw_overrides", {}))
+        if run.get("monitor"):
+            env["GW_UPLINK_STATUS_FILE"] = str(out / "uplink_status.json")
         print(f"[AGENT] FW_ALLOW_IPS={allow_csv or '(none)'}  extra_file={allow_file.name}")
 
-        fw_out = open(out / "firewall_console.log", "w")
-        self.procs["firewall"] = subprocess.Popen(
-            [PYTHON, str(REPO_ROOT / "firewall" / "mqtt_firewall.py")],
-            cwd=REPO_ROOT / "firewall", env=env, stdout=fw_out, stderr=subprocess.STDOUT,
-            preexec_fn=os.setsid,
-        )
-        time.sleep(8)
-        if self.procs["firewall"].poll() is not None:
-            raise RuntimeError(f"firewall exited early, see {out / 'firewall_console.log'}")
+        if stage1:
+            fw_out = open(out / "firewall_console.log", "w")
+            self.procs["firewall"] = subprocess.Popen(
+                [PYTHON, str(REPO_ROOT / "firewall" / "mqtt_firewall.py")],
+                cwd=REPO_ROOT / "firewall", env=env, stdout=fw_out, stderr=subprocess.STDOUT,
+                preexec_fn=os.setsid,
+            )
+            time.sleep(8)
+            if self.procs["firewall"].poll() is not None:
+                raise RuntimeError(f"firewall exited early, see {out / 'firewall_console.log'}")
 
-        gw_out = open(out / "gateway_console.log", "w")
-        self.procs["gateway"] = subprocess.Popen(
-            [PYTHON, str(REPO_ROOT / "gateway" / "gateway.py")],
-            cwd=REPO_ROOT, env=env, stdout=gw_out, stderr=subprocess.STDOUT,
-            preexec_fn=os.setsid,
-        )
-        time.sleep(5)
-        if self.procs["gateway"].poll() is not None:
-            raise RuntimeError(f"gateway.py exited early, see {out / 'gateway_console.log'}")
+        if stage2:
+            gw_out = open(out / "gateway_console.log", "w")
+            self.procs["gateway"] = subprocess.Popen(
+                [PYTHON, str(REPO_ROOT / "gateway" / "gateway.py")],
+                cwd=REPO_ROOT, env=env, stdout=gw_out, stderr=subprocess.STDOUT,
+                preexec_fn=os.setsid,
+            )
+            time.sleep(5)
+            if self.procs["gateway"].poll() is not None:
+                raise RuntimeError(f"gateway.py exited early, see {out / 'gateway_console.log'}")
+
+        if run.get("monitor"):
+            mon = [PYTHON, str(REPO_ROOT / "experiments" / "resource_monitor.py"),
+                   "--out", str(out / "resources.csv"),
+                   "--uplink-status", env["GW_UPLINK_STATUS_FILE"]]
+            for name in ("firewall", "gateway"):
+                if name in self.procs:
+                    mon += ["--pid", f"{name}={self.procs[name].pid}"]
+            self.procs["monitor"] = subprocess.Popen(
+                mon, cwd=REPO_ROOT, env=env, stdout=open(out / "monitor_console.log", "w"),
+                stderr=subprocess.STDOUT, preexec_fn=os.setsid,
+            )
 
         self.session, self.session_dir = session, out
         self.meta = {
@@ -206,11 +353,15 @@ class Agent:
             "rep": req.get("rep"),
             "run_config": run,
             "fw_settings": {k: env[k] for k in sorted(env) if k.startswith("FW_") and "PATH" not in k},
+            "gw_settings": _gw_settings(env),
+            "stages": {"stage1": stage1, "stage2": stage2},
             "gateway_host": socket.gethostname(),
             "gateway_lan_ip": req.get("gateway_ip", ""),
             "client_ip": peer_ip,
             "peer_clients": [],
             "git_commit": _git_commit(),
+            "code_fingerprint": self.fingerprint,
+            "plan_id": plan.PLAN_ID,
             "start_wall_ns": time.time_ns(),
         }
         print(f"[AGENT] {session} running (client {peer_ip})")
@@ -244,6 +395,13 @@ class Agent:
         peers = self.meta.setdefault("peer_clients", [])
         peers[:] = [p for p in peers if not (p.get("tag") == tag or p.get("client_ip") == peer_ip)]
         peers.append(entry)
+        # Context runs map device ids to addresses statically; a wrong map mislabels messages.
+        if ((self.meta or {}).get("run_config") or {}).get("context"):
+            want_ip = _device_ip(self.meta.get("gw_settings", {}), tag)
+            if want_ip and want_ip != peer_ip:
+                print(f"[AGENT] WARNING: GW_DEVICE_IP_MAP has {tag}={want_ip}, but the peer is {peer_ip}. "
+                      "Admission context for this Pi will be wrong — stop and fix .env.")
+                self.meta.setdefault("warnings", []).append(f"{tag} ip {peer_ip} != map {want_ip}")
         # E1: Pi B is benign under IPS — add to dynamic allow-list so FPs do not DROP it.
         run = (self.meta or {}).get("run_config") or {}
         if run.get("allow_list") and run.get("pi_b") == "benign" and self.session_dir:
@@ -312,7 +470,10 @@ class Handler(socketserver.StreamRequestHandler):
                 resp = {"ok": True, "gw_time": gw_ns / 1e9, "gw_time_ns": gw_ns,
                         "host": socket.gethostname(), "session": agent.session}
             elif cmd == "status":
+                agent.note_peer(req, self.client_address[0])
                 resp = agent.status()
+            elif cmd == "preflight":
+                resp = agent.preflight(req, self.client_address[0])
             elif cmd == "register_peer":
                 resp = agent.register_peer(req, self.client_address[0])
             elif cmd == "start":

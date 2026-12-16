@@ -50,6 +50,14 @@ PYTHON = str(REPO_ROOT / ".venv" / "bin" / "python")
 IS_ROOT = os.geteuid() == 0
 RESULTS_DIR = REPO_ROOT / "results" / "client"
 
+# Sent with every status call so the agent can refuse a session when this Pi
+# runs different code (Phase 5 preflight).
+_STATUS = {"cmd": "status", "tag": "pi2", "plan_id": plan.PLAN_ID, "fp": ""}
+
+
+def _status_req() -> dict:
+    return dict(_STATUS)
+
 
 def _launch(args: list[str], env: dict) -> subprocess.Popen:
     return subprocess.Popen(args, cwd=REPO_ROOT, env=env, preexec_fn=os.setsid)
@@ -79,7 +87,7 @@ def _wait_for_session(
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
-            st = _call(gateway, {"cmd": "status"}, timeout=5)
+            st = _call(gateway, _status_req(), timeout=5)
         except (OSError, ValueError, RuntimeError) as exc:
             print(f"[EXTRA] status failed: {exc}")
             time.sleep(2)
@@ -171,6 +179,8 @@ def _run_one_session(
         "attack_slice": attack_slice,
         "attacks_only": bool(do_attacks and not do_benign),
         "auto": mode.get("role") != "cli",
+        "plan_id": plan.PLAN_ID,
+        "code_fingerprint": _STATUS["fp"],
         "start_wall_ns": time.time_ns(),
     }
 
@@ -195,7 +205,7 @@ def _run_one_session(
             meta["attacks"] = [a[0] for a in attacks]
             for i, (name, cmd, _) in enumerate(attacks, 1):
                 try:
-                    st = _call(gateway, {"cmd": "status"}, timeout=5)
+                    st = _call(gateway, _status_req(), timeout=5)
                 except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
                     # TimeoutError is OSError on 3.x; name it explicitly for clarity.
                     print(f"[EXTRA] Lost agent during attacks ({exc}); stopping.")
@@ -218,7 +228,7 @@ def _run_one_session(
 
         while True:
             try:
-                st = _call(gateway, {"cmd": "status"}, timeout=5)
+                st = _call(gateway, _status_req(), timeout=5)
             except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
                 print(f"[EXTRA] Lost agent ({exc}); stopping session.")
                 break
@@ -251,9 +261,14 @@ def main() -> int:
                         help="Phase 4: run attacks only (no benign publishers)")
     parser.add_argument("--attack-slice", choices=("all", "a", "b"), default="all",
                         help="Which partition of plan.ATTACKS to run (default all)")
-    parser.add_argument("--wait-s", type=float, default=3600,
-                        help="How long to wait for each new Pi A session")
+    parser.add_argument("--wait-s", type=float, default=None,
+                        help="How long to wait for each new Pi A session "
+                             "(default 1 h; with --auto, 7 days)")
     args = parser.parse_args()
+    if args.wait_s is None:
+        args.wait_s = 7 * 86400 if args.auto else 3600
+    _STATUS.update(tag=args.tag, fp=plan.code_fingerprint())
+    print(f"[EXTRA] PLAN_ID={plan.PLAN_ID}  code={_STATUS['fp']}  tag={args.tag}")
 
     if args.auto and (args.attacks or args.attacks_only):
         print("[EXTRA] NOTE: --auto ignores --attacks / --attacks-only; role comes from plan.")

@@ -21,12 +21,23 @@ Phase 4 (three-Pi + cloud). Use --first-rep 20+ for a clean campaign. Never reus
   E5  Pi A benign+attacks-slice-a; Pi B attacks-slice-b; IPS + allow-list + cloud
 
 E4/E5 partition ATTACKS so the combined schedule matches one full pass (E2/E3 volume).
+
+Phase 5 (live validation, docs/phase5_runbook.md). Reported reps 93–95; dry runs 900+.
+  A0–A3  E1 load; stage ablation: none / IPS only / PQC only / both
+  P1–P5  E1–E5 with the admission context on; escalation on in P3, P5 (P5N: protection off)
+  G0/G3  E3 topology, IPS, no allow-list; client share γ = 0 / 0.3
+  I0     idle baseline: Mosquitto only, no clients, 300 s (first in every A rep)
+  Run a whole block with  client_runner.py --block A|P|G [--dry-run]  (order below).
 """
 
 from __future__ import annotations
 
+import hashlib
+import subprocess
+from pathlib import Path
+
 # Bump when Phase 4 pi_b roles change so Pis can confirm they pulled the right tip.
-PLAN_ID = "phase4-pi-b-wait-v5"
+PLAN_ID = "phase5-live-validation-v1"
 
 CONTROL_PORT = 9100
 BEACON_PORT = 9101
@@ -98,6 +109,91 @@ RUNS = {
            "attack_slice": "a", "pi_b": "attacks_b"},
 }
 
+# ── Phase 5 ───────────────────────────────────────────────────────────────────
+# Escalation and the admission context were off in reps 90–92. These runs turn
+# them on live, add the stage ablation (A*) and the attribution pair (G*).
+# The gateway agent clears both features unless a run asks for them, applies
+# ESCALATION_SETTINGS when "escalate" is set, then the run's fw_overrides.
+ESCALATION_SETTINGS = {
+    "FW_ESCALATE_AFTER_N": "5",
+    "FW_ESCALATE_WINDOW_S": "60",
+    "FW_ESCALATE_PROTECT": "true",
+    "FW_PROTECT_AFTER": "3",
+}
+
+
+def _phase5(base: str, **kw) -> dict:
+    cfg = {**RUNS[base], "base": base, "stage1": True, "stage2": True,
+           "context": False, "escalate": False, "monitor": True, "fw_overrides": {}}
+    cfg.update(kw)
+    return cfg
+
+
+RUNS.update({
+    "A0": _phase5("E1", stage1=False, stage2=False),
+    "A1": _phase5("E1", stage2=False),
+    "A2": _phase5("E1", stage1=False),
+    "A3": _phase5("E1"),
+    "P1": _phase5("E1", context=True),
+    "P2": _phase5("E2", context=True),
+    "P3": _phase5("E3", context=True, escalate=True),
+    "P4": _phase5("E4", context=True),
+    "P5": _phase5("E5", context=True, escalate=True),
+    "P5N": _phase5("E5", context=True, escalate=True,
+                   fw_overrides={"FW_ESCALATE_PROTECT": "false"}),
+    "G0": _phase5("E3", allow_list=False, fw_overrides={"FW_MIN_CLIENT_SHARE": "0"}),
+    "G3": _phase5("E3", allow_list=False),
+})
+
+RUNS["I0"] = {"benign": False, "attacks": False, "block": False, "allow_list": False,
+              "attack_slice": "none", "pi_b": "idle", "base": "idle", "window_s": 300,
+              "stage1": False, "stage2": False, "context": False, "escalate": False,
+              "monitor": True, "fw_overrides": {}}
+
+PHASE5_RUNS = ("I0", "A0", "A1", "A2", "A3", "P1", "P2", "P3", "P4", "P5", "P5N", "G0", "G3")
+PHASE5_REPS = (93, 94, 95)
+PHASE5_DRY_REP = 900          # dry runs use the rep-93 order with this rep number
+PHASE5_COOLDOWN_S = 120       # pause between sessions of a block (gateway cools down)
+# Fixed, pre-randomised order per block and rep. P5N is optional: run it with --runs P5N.
+PHASE5_ORDER = {
+    "A": {93: ["I0", "A2", "A0", "A3", "A1"],
+          94: ["I0", "A1", "A3", "A0", "A2"],
+          95: ["I0", "A0", "A2", "A1", "A3"]},
+    "P": {93: ["P1", "P3", "P5", "P2", "P4"],
+          94: ["P4", "P2", "P1", "P5", "P3"],
+          95: ["P5", "P1", "P4", "P3", "P2"]},
+    "G": {93: ["G3", "G0"],
+          94: ["G0", "G3"],
+          95: ["G3", "G0"]},
+}
+
+# Code that must be identical on the gateway, Pi A and Pi B. Results commits do
+# not change it; a stale or locally edited checkout does.
+_CODE_PATHS = ("experiments/plan.py", "experiments/client_runner.py", "experiments/extra_client.py",
+               "experiments/gateway_agent.py", "experiments/resource_monitor.py",
+               "experiments/results_fs.py", "firewall", "gateway", "shared", "device_hop",
+               "benign_clients", "attack_clients", "cloud")
+_REPO = Path(__file__).resolve().parents[1]
+
+
+def code_files() -> list[Path]:
+    try:
+        out = subprocess.run(["git", "ls-files", "-z", "--", *_CODE_PATHS], cwd=_REPO,
+                             capture_output=True, text=True, timeout=10, check=True).stdout
+        files = [f for f in out.split("\0") if f.endswith(".py")]
+    except (OSError, subprocess.SubprocessError):
+        files = [str(p.relative_to(_REPO)) for c in _CODE_PATHS for p in
+                 ([_REPO / c] if c.endswith(".py") else sorted((_REPO / c).rglob("*.py")))]
+    return [_REPO / f for f in sorted(files) if (_REPO / f).is_file()]
+
+
+def code_fingerprint() -> str:
+    """Short hash of the experiment code as it is on disk (tracked .py files)."""
+    h = hashlib.sha256()
+    for f in code_files():
+        h.update(str(f.relative_to(_REPO)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()[:12]
+
 # Timing (seconds). Gap must exceed FW_FLOW_TIMEOUT_S so attack windows do not overlap.
 BENIGN_ONLY_S = 600
 ATTACK_S = 60
@@ -119,6 +215,14 @@ PAPER_REPS = (6, 7, 8, 9)
 # Phase 4 three-Pi + cloud matrix (separate from PAPER_REPS).
 PHASE4_REPS = (12, 13, 14)
 PHASE4_RUNS = ("E1", "E2", "E3", "E4", "E5")
+# Reps reported in the journal (E1–E5). Never start a session with these numbers.
+JOURNAL_REPS = (90, 91, 92)
+REPORTED_REPS = PAPER_REPS + JOURNAL_REPS
+
+
+def has_pi_b(run_id: str) -> bool:
+    """True for three-Pi runs (Phase 4 and 5), where Pi B joins every session."""
+    return "pi_b" in RUNS[run_id]
 
 
 def is_paper_session(name: str) -> bool:
@@ -209,8 +313,17 @@ def phase4_benign_window_s(run_id: str) -> int:
     E2/E3: Pi B runs attacks-all (~13+ min) while Pi A is benign-only. The
     session must outlive Pi B's attack pass or the agent stop kills Pi B.
     """
-    wait = BENIGN_ONLY_S
+    wait = RUNS[run_id].get("window_s", BENIGN_ONLY_S)
     peer = pi_b_attack_duration_s(run_id)
     if peer:
         wait = max(wait, peer + PEER_JOIN_SLACK_S)
     return wait
+
+
+if __name__ == "__main__":
+    import sys
+    if "--fingerprint" in sys.argv:
+        print(f"PLAN_ID={PLAN_ID}  code={code_fingerprint()}")
+        if "-v" in sys.argv:  # per-file hashes, to diff two machines
+            for f in code_files():
+                print(hashlib.sha256(f.read_bytes()).hexdigest()[:12], f.relative_to(_REPO))

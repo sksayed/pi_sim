@@ -4,6 +4,8 @@ The MQTT callback only queues the envelope. This thread performs the POST, so
 a slow cloud does not stall Mosquitto. Transport failures are retried.
 Application failures (bad signature, replay) are not retried.
 A duplicate=true response counts as one delivery, not a second message.
+With GW_UPLINK_STATUS_FILE set, a second thread writes the queue depth and
+counters to that JSON file once a second (read by experiments/resource_monitor.py).
 """
 
 from __future__ import annotations
@@ -38,16 +40,33 @@ class CloudUplink:
         self._q: queue.Queue = queue.Queue(maxsize=10000)
         self._log_lock = threading.Lock()
         self._thread = threading.Thread(target=self._run, name="cloud-https", daemon=True)
+        self.status_path = os.getenv("GW_UPLINK_STATUS_FILE", "").strip()
+        self.counts = {"submitted": 0, "dropped": 0, "ok": 0, "rejected": 0, "failed": 0}
 
     def start(self) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self._thread.start()
+        if self.status_path:
+            threading.Thread(target=self._status_loop, name="cloud-status", daemon=True).start()
         print(f"[GATEWAY] Cloud HTTPS ON → {self.url} (TLS verify on)")
+
+    def _status_loop(self) -> None:
+        tmp = self.status_path + ".tmp"
+        while True:
+            try:
+                with open(tmp, "w") as fh:
+                    json.dump({"t_ns": time.time_ns(), "qsize": self._q.qsize(), **self.counts}, fh)
+                os.replace(tmp, self.status_path)
+            except OSError:
+                pass
+            time.sleep(1.0)
 
     def submit(self, payload: dict, t_mqtt_recv_ns: int) -> None:
         try:
             self._q.put_nowait((payload, t_mqtt_recv_ns))
+            self.counts["submitted"] += 1
         except queue.Full:
+            self.counts["dropped"] += 1
             self._write({
                 "event": "drop",
                 "reason": "queue_full",
@@ -108,6 +127,7 @@ class CloudUplink:
                     time.sleep(0.05 * attempts)
                     continue
                 if last_status == 200 and last_body.get("ok"):
+                    self.counts["ok"] += 1
                     self._write({
                         "event": "https_result",
                         "t_ns": time.time_ns(),
@@ -126,6 +146,7 @@ class CloudUplink:
                     })
                     break
                 if last_status in (400, 401, 409):
+                    self.counts["rejected"] += 1
                     self._write({
                         "event": "https_result",
                         "t_ns": time.time_ns(),
@@ -146,6 +167,7 @@ class CloudUplink:
                 reason = last_body.get("reason", f"http_{last_status}")
                 time.sleep(0.05 * attempts)
             else:
+                self.counts["failed"] += 1
                 self._write({
                     "event": "https_result",
                     "t_ns": time.time_ns(),

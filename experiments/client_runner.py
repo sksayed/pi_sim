@@ -153,15 +153,32 @@ def _kill(proc: subprocess.Popen) -> None:
         pass
 
 
-def run_session(gateway: str, run_id: str, rep: int, available_attacks: list) -> None:
+def _session_done(session: str) -> bool:
+    """True if Pi A finished this session (meta.json without completed=false)."""
+    p = RESULTS_DIR / session / "meta.json"
+    if not p.exists():
+        return False
+    try:
+        return bool(json.loads(p.read_text()).get("completed", True))
+    except ValueError:
+        return False
+
+
+def run_session(gateway: str, run_id: str, rep: int, available_attacks: list, fp: str = "") -> None:
     run = plan.RUNS[run_id]
     session = plan.session_name(run_id, rep)
     out = RESULTS_DIR / session
-    if (out / "meta.json").exists():
+    if _session_done(session):
         raise RuntimeError(
             f"{session} already has meta.json — refusing to overwrite. "
             "Choose a free --first-rep (Phase 4 uses 12+; never 6–9)."
         )
+    if out.exists():
+        # An interrupted attempt: keep it aside, then run the session again.
+        aside = RESULTS_DIR / "_aborted" / f"{session}-{time.strftime('%Y%m%d-%H%M%S')}"
+        aside.parent.mkdir(parents=True, exist_ok=True)
+        out.rename(aside)
+        print(f"[CLIENT] moved interrupted {session} to {aside}")
     attacks = plan.attacks_for_run(run_id, available_attacks)
     ensure_results_dir(out)
     for name, header in (
@@ -193,7 +210,7 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list) ->
     offset_ns = _clock_offset_ns(gateway)
     env["BENIGN_CLOCK_OFFSET_NS"] = str(offset_ns)
     _call(gateway, {"cmd": "start", "session": session, "run": run_id, "rep": rep,
-                    "gateway_ip": gateway})
+                    "gateway_ip": gateway, "fp": fp})
     meta = {
         "session": session, "run": run_id, "rep": rep, "run_config": run,
         "gateway_ip": gateway, "client_ip": _local_ip_towards(gateway),
@@ -205,10 +222,13 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list) ->
         "pi_b": pi_b,
         "timing": {"benign_only_s": plan.BENIGN_ONLY_S, "attack_s": plan.ATTACK_S,
                    "gap_s": plan.GAP_S, "warmup_s": plan.WARMUP_S, "drain_s": plan.DRAIN_S},
+        "plan_id": plan.PLAN_ID,
+        "code_fingerprint": fp,
         "start_wall_ns": time.time_ns(),
     }
 
     benign_procs = []
+    completed = False
     try:
         if run["benign"]:
             for name, args in plan.BENIGN_CLIENTS:
@@ -237,21 +257,23 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list) ->
                 print(f"[CLIENT] waiting {extra}s so Pi B can finish its attack pass")
                 time.sleep(extra)
         else:
-            wait_s = plan.phase4_benign_window_s(run_id) if run_id in plan.PHASE4_RUNS \
+            wait_s = plan.phase4_benign_window_s(run_id) if plan.has_pi_b(run_id) \
                 else plan.BENIGN_ONLY_S
-            peer_s = plan.pi_b_attack_duration_s(run_id) if run_id in plan.PHASE4_RUNS else 0
+            peer_s = plan.pi_b_attack_duration_s(run_id) if plan.has_pi_b(run_id) else 0
             if peer_s:
                 print(f"[CLIENT] benign window {wait_s}s "
                       f"(covers Pi B attack budget {peer_s}s + slack)")
             else:
-                print(f"[CLIENT] benign only for {wait_s}s")
+                print(f"[CLIENT] {'benign only' if run['benign'] else 'idle'} for {wait_s}s")
             time.sleep(wait_s)
+        completed = True
     finally:
         for proc in benign_procs:
             _kill(proc)
         print(f"[CLIENT] draining {plan.DRAIN_S}s")
         time.sleep(plan.DRAIN_S)
         meta["stop_wall_ns"] = time.time_ns()
+        meta["completed"] = completed
         (out / "meta.json").write_text(json.dumps(meta, indent=2))
         _call(gateway, {"cmd": "stop", "session": session})
         print(f"[CLIENT] ===== {session} saved to {out} =====")
@@ -264,9 +286,9 @@ def _estimate_minutes(runs: list[str], n_attacks: int, reps: int) -> float:
         t = plan.WARMUP_S if cfg["benign"] else 0
         if cfg["attacks"]:
             used = n_attacks * (plan.ATTACK_S + plan.GAP_S)
-            peer = plan.pi_b_attack_duration_s(r) if r in plan.PHASE4_RUNS else 0
+            peer = plan.pi_b_attack_duration_s(r) if plan.has_pi_b(r) else 0
             t += max(used, peer + plan.PEER_JOIN_SLACK_S if peer else used)
-        elif r in plan.PHASE4_RUNS:
+        elif plan.has_pi_b(r):
             t += plan.phase4_benign_window_s(r)
         else:
             t += plan.BENIGN_ONLY_S
@@ -280,20 +302,39 @@ def main() -> int:
     parser.add_argument("--runs", default="R1,R2,R3,R4,R5")
     parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--first-rep", type=int, default=1)
+    parser.add_argument("--block", choices=sorted(plan.PHASE5_ORDER),
+                        help="Phase 5: run a whole block (reps 93-95) in the planned order; "
+                             "finished sessions are skipped, so rerun the same command after a failure")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="with --block: one rep in the rep-93 order, numbered --dry-rep")
+    parser.add_argument("--dry-rep", type=int, default=plan.PHASE5_DRY_REP)
     args = parser.parse_args()
 
-    runs = [r.strip().upper() for r in args.runs.split(",") if r.strip()]
+    if args.block:
+        order = plan.PHASE5_ORDER[args.block]
+        if args.dry_run:
+            if args.dry_rep < plan.PHASE5_DRY_REP:
+                print(f"[CLIENT] Dry runs use reps {plan.PHASE5_DRY_REP}+.")
+                return 1
+            schedule = [(args.dry_rep, r) for r in order[plan.PHASE5_REPS[0]]]
+        else:
+            schedule = [(rep, r) for rep in plan.PHASE5_REPS for r in order[rep]]
+    else:
+        names = [r.strip().upper() for r in args.runs.split(",") if r.strip()]
+        schedule = [(rep, r) for rep in range(args.first_rep, args.first_rep + args.reps) for r in names]
+    runs = list(dict.fromkeys(r for _, r in schedule))
     unknown = [r for r in runs if r not in plan.RUNS]
     if unknown:
         print(f"Unknown runs: {unknown}. Choose from {list(plan.RUNS)}")
         return 1
+    phase5 = any(r in plan.PHASE5_RUNS for r in runs)
 
-    phase4 = [r for r in runs if r in plan.PHASE4_RUNS]
-    if phase4:
-        bad = [rep for rep in range(args.first_rep, args.first_rep + args.reps)
-               if rep in plan.PAPER_REPS]
+    three_pi = [r for r in runs if plan.has_pi_b(r)]
+    if three_pi:
+        bad = sorted({rep for rep, _ in schedule if rep in plan.REPORTED_REPS})
         if bad:
-            print(f"[CLIENT] Refusing Phase 4 with paper reps {bad}. Use --first-rep 12 (or higher).")
+            print(f"[CLIENT] Refusing reported reps {bad} (paper {plan.PAPER_REPS}, "
+                  f"journal {plan.JOURNAL_REPS}). Phase 5: --first-rep 93 (dry runs 900+).")
             return 1
 
     available = [a for a in plan.ATTACKS if IS_ROOT or not a[2]]
@@ -316,13 +357,39 @@ def main() -> int:
         print("         Is gateway_agent.py running, and are both Pis on the same hotspot?")
         return 1
     print(f"[CLIENT] Gateway agent on {resp['host']} reachable.")
-    # Estimate using the longest attack list among selected runs.
-    n_att = max((len(plan.attacks_for_run(r, available)) for r in runs), default=0)
-    print(f"[CLIENT] Plan: runs={runs} reps={args.reps} — about "
-          f"{_estimate_minutes(runs, n_att, args.reps):.0f} min")
-    print(f"[CLIENT] plan.py PLAN_ID={getattr(plan, 'PLAN_ID', '?')}  "
+    fp = plan.code_fingerprint()
+    todo = [(rep, r) for rep, r in schedule
+            if not (args.block and _session_done(plan.session_name(r, rep)))]
+    for rep, r in schedule:
+        if (rep, r) not in todo:
+            print(f"[CLIENT] {plan.session_name(r, rep)} already finished — skipping")
+    minutes = sum(_estimate_minutes([r], len(plan.attacks_for_run(r, available)), 1) for _, r in todo)
+    if phase5:
+        minutes += max(len(todo) - 1, 0) * plan.PHASE5_COOLDOWN_S / 60
+    print(f"[CLIENT] Plan: {len(todo)} sessions {[plan.session_name(r, rep) for rep, r in todo]} "
+          f"— about {minutes:.0f} min")
+    print(f"[CLIENT] plan.py PLAN_ID={getattr(plan, 'PLAN_ID', '?')}  code={fp}  "
           f"file={Path(plan.__file__).resolve()}")
-    for r in phase4:
+    if phase5:
+        try:
+            pre = _call(args.gateway, {"cmd": "preflight", "runs": runs, "fp": fp}, timeout=30)
+        except RuntimeError as exc:
+            if "unknown cmd" in str(exc):
+                print("[CLIENT] The gateway agent is older than this code: run scripts/safe_pull.sh "
+                      "on the gateway and restart the agent.")
+            else:
+                print(f"[CLIENT] Preflight failed on the gateway: {exc}")
+            return 1
+        peers = ", ".join(f"{k} {v['ip']} code={v.get('fp')} seen {v['age_s']}s ago"
+                          for k, v in pre.get("peers", {}).items()) or "none"
+        print(f"[CLIENT] Preflight: gateway code={pre['gateway_fp']}  peers: {peers}")
+        if pre["problems"]:
+            print("[CLIENT] Not starting. Fix these first:")
+            for p in pre["problems"]:
+                print(f"         - {p}")
+            return 1
+        print("[CLIENT] Preflight passed.")
+    for r in three_pi:
         pb = plan.RUNS[r].get("pi_b", "benign")
         extra = plan.pi_b_extra_args(r)
         hint = " ".join(extra) if extra else "(benign only — no --attacks flags)"
@@ -335,14 +402,29 @@ def main() -> int:
 
     ensure_results_dir(RESULTS_DIR)
     try:
-        for rep in range(args.first_rep, args.first_rep + args.reps):
-            for run_id in runs:
-                run_session(args.gateway, run_id, rep, available)
+        for i, (rep, run_id) in enumerate(todo):
+            if i and run_id in plan.PHASE5_RUNS:
+                print(f"[CLIENT] cooling down {plan.PHASE5_COOLDOWN_S}s before the next session")
+                time.sleep(plan.PHASE5_COOLDOWN_S)
+            run_session(args.gateway, run_id, rep, available, fp)
     except KeyboardInterrupt:
-        print("\n[CLIENT] Interrupted.")
+        print("\n[CLIENT] Interrupted. Run the same command again to resume." if args.block
+              else "\n[CLIENT] Interrupted.")
+        return 1
+    except (RuntimeError, OSError) as exc:
+        print(f"\n[CLIENT] Stopped: {exc}")
+        if args.block:
+            print("[CLIENT] Fix the cause, then run the same command again: finished sessions are skipped.")
+        return 1
     finally:
         chown_results_to_invoker(RESULTS_DIR.parent)
 
+    if phase5:
+        # Keep the agent running for the next block; Pi B keeps waiting with --auto.
+        reps = " ".join(str(r) for r in sorted({r for r, _ in schedule}))
+        print(f"[CLIENT] {'Block done' if todo else 'Nothing left to run'}. Next: push results from "
+              f"all machines, then run  python experiments/phase5_check.py --reps {reps}")
+        return 0
     _call(args.gateway, {"cmd": "finish"}, timeout=10)
     print("[CLIENT] All done. Results in results/client/ — now run: git add results && git commit && git push")
     return 0
