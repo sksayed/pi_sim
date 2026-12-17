@@ -1,0 +1,27 @@
+{
+  "session": "P4_rep93",
+  "run": "P4",
+  "role": "extra_client",
+  "tag": "pi2",
+  "gateway_ip": "10.166.45.39",
+  "client_ip": "10.166.45.20",
+  "client_host": "sayed-edge-device-2-pi",
+  "clock_offset_s": 0.045828576,
+  "clock_offset_ns": 45828576,
+  "pi_b_role": "attacks_b",
+  "attacks": [
+    "malformed",
+    "connect_flood",
+    "port_scan",
+    "udp_flood",
+    "syn_flood"
+  ],
+  "attack_slice": "b",
+  "attacks_only": true,
+  "auto": true,
+  "plan_id": "phase5-live-validation-v1",
+  "code_fingerprint": "1b29e0216daa",
+  "gateway_start_ns": 1797493046911516845,
+  "start_wall_ns": 1797493048286376702,
+  "stop_wall_ns": 1797493532202288076
+}
