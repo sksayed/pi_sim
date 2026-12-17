@@ -1,0 +1,1 @@
+[CONNECT-FLOOD] Mode: parallel (MQTT-DDoS-Connect_Flood)  threads: 5  target: 10.166.45.39:1883
