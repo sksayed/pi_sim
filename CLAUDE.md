@@ -32,7 +32,7 @@ Device Pi ──device hop (ML-KEM-768 + AES-GCM + device ML-DSA-65)──► MQ
 - Attack if arg-max ≠ Benign and p_benign < 1 − τ (τ = 0.5).
 - **Client-share rule** (fan-out contamination fix): keep an attack verdict only if the client sent ≥ 30% of the segment's payload bytes (`FW_MIN_CLIENT_SHARE`, `FW_CLIENT_SHARE_BY=bytes`). The raw prediction is logged as `model_verdict`.
 - **Block after K=2** consecutive attack verdicts (`FW_BLOCK_AFTER_N`); block key `(client_ip, proto, client_port, 1883)`; blocks do not expire; `FW_ALLOW_IPS` / `FW_ALLOW_IPS_FILE` allow-list.
-- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). Both were **off** in reps 90–92: the paper's current escalation and context results are **computed from those sessions' logs** (`experiments/novel_extras.py`), not live. Phase 5 turns them on live (see Experiments and Terminology).
+- Two-level escalation and the admission context read per-address state (`shared/admission_context.py`; `FW_ESCALATE_AFTER_N`, `FW_ESCALATE_WINDOW_S`, `FW_PROTECT_AFTER`, `FW_CONTEXT_FILE`). Both were **off** in reps 90–92 and **on** in Phase 5 (reps 93–95); `main.tex` now reports the live Phase 5 escalation and context results (see Experiments and Terminology).
 - `experiments/plan.py: FIXED_FW_SETTINGS` overrides `.env` in every experiment session.
 
 ### Device hop — `device_hop/`
@@ -68,7 +68,7 @@ Testbed: gateway Pi (Mosquitto + Stage 1 + Stage 2), client Pi A, client Pi B, P
 |---|---|---|---|
 | Two-Pi (conference / early journal) | R1–R5 | `PAPER_REPS = (6, 7, 8, 9)` | Historical; `analyze.py` defaults to these |
 | Phase 4, three-Pi + cloud (**current journal**) | E1–E5 | **90, 91, 92** | Reported in `main.tex` |
-| Phase 5, live validation (39 sessions) | I0, A0–A3, P1–P5, P5N, G0, G3 | **93, 94, 95**; dry runs 900+ | Code ready, not yet run. **Runbook: `docs/phase5_runbook.md`** |
+| Phase 5, live validation (39 sessions) | I0, A0–A3, P1–P5, P5N, G0, G3 | **93, 94, 95**; dry runs 900+ | Done (2026-12-17); reported in `main.tex` as the "second campaign". **Runbook: `docs/phase5_runbook.md`** |
 
 E1 benign (IPS); E2 one client attacks (IDS); E3 = E2 in IPS; E4 attacks split across both clients (IDS); E5 = E4 in IPS. Full runbook: `docs/phase4_runbook.md`.
 
@@ -77,7 +77,7 @@ Phase 5 replaces the paper's computed-from-logs results with live ones and adds 
 sudo .venv/bin/python experiments/client_runner.py --block A|P|G [--dry-run]
 python experiments/phase5_check.py --reps 93 94 95      # after each block, on the merged results
 ```
-Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` is still to be written, against the dry-run output, before any reported rep.
+Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` writes `results/analysis/phase5.{json,md}`; `scripts/make_phase5_figs.py` draws `fig_context_live.png`. The paper renames two run groups to avoid clashing with adversaries A1–A4 and goals G1–G6: **A0–A3 → S0–S3** and **G0/G3 → C0/C3**.
 
 ```bash
 # PC
