@@ -1,0 +1,41 @@
+{
+  "session": "P3_rep93",
+  "run": "P3",
+  "rep": 93,
+  "run_config": {
+    "benign": true,
+    "attacks": false,
+    "block": true,
+    "allow_list": true,
+    "attack_slice": "none",
+    "pi_b": "attacks_all",
+    "base": "E3",
+    "stage1": true,
+    "stage2": true,
+    "context": true,
+    "escalate": true,
+    "monitor": true,
+    "fw_overrides": {}
+  },
+  "gateway_ip": "10.166.45.39",
+  "client_ip": "10.166.45.15",
+  "client_host": "sayed-edge-device-pi",
+  "clock_offset_s": 0.010213137,
+  "clock_offset_ns": 10213137,
+  "attacks": [],
+  "attack_slice": "none",
+  "pi_b": "attacks_all",
+  "timing": {
+    "benign_only_s": 600,
+    "attack_s": 60,
+    "gap_s": 20,
+    "warmup_s": 20,
+    "drain_s": 15
+  },
+  "plan_id": "phase5-live-validation-v1",
+  "code_fingerprint": "1b29e0216daa",
+  "start_wall_ns": 1797490384686628401,
+  "stop_wall_ns": 1797491266775909525,
+  "completed": true,
+  "gateway_stopped": true
+}
