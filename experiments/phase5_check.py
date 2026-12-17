@@ -191,6 +191,10 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
         planned = [a[0] for a in plan.attacks_for_run(run_id)]
         got = _attack_names(cdir / "attack_windows.csv")
         expect(got == planned, f"Pi A attacks {got} != planned {planned}")
+        if want.get("reconnect_at_s"):
+            with (cdir / "benign_conns.csv").open() as fh:
+                tries = [r for r in csv.DictReader(fh) if r["client"] == "steady-reconnect"]
+            expect(bool(tries), "no reconnection attempt logged by the steady publisher")
     pdir = cdir / "peers" / "pi2"
     if not (pdir / "meta.json").exists():
         fails.append("Pi B results missing under peers/pi2")
@@ -253,7 +257,7 @@ def main() -> int:
     sessions = []
     for sdir in sorted(GW.glob("*_rep*")):
         run, _, rep = sdir.name.partition("_rep")
-        if run in plan.PHASE5_RUNS and rep.isdigit() and (not args.reps or int(rep) in args.reps):
+        if run in plan.PHASE5_ALL_RUNS and rep.isdigit() and (not args.reps or int(rep) in args.reps):
             sessions.append(sdir)
     print(f"plan {plan.PLAN_ID}; {len(sessions)} Phase 5 sessions")
 

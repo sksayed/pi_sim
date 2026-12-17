@@ -16,7 +16,7 @@ Per session it:
   stop   save iptables counters, stop gateway.py and the firewall, remove
          IPS DROP rules, gzip the firewall JSONL
 
-Phase 5 runs (plan.PHASE5_RUNS) may switch Stage 1 or Stage 2 off, turn on the
+Phase 5 runs (plan.PHASE5_ALL_RUNS) may switch Stage 1 or Stage 2 off, turn on the
 admission context and escalation, override firewall settings, and log
 resources once a second (experiments/resource_monitor.py → resources.csv).
 
@@ -281,7 +281,7 @@ class Agent:
         if req["run"] not in plan.RUNS:
             raise RuntimeError(f"gateway does not know run {req['run']}: pull the latest code and restart")
         run = plan.RUNS[req["run"]]
-        if req["run"] in plan.PHASE5_RUNS:
+        if req["run"] in plan.PHASE5_ALL_RUNS:
             probs = self.problems([req["run"]], peer_ip, req.get("fp"))
             if probs:
                 raise RuntimeError("; ".join(probs))

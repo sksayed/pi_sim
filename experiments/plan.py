@@ -167,6 +167,32 @@ PHASE5_ORDER = {
           95: ["G3", "G0"]},
 }
 
+# ── Phase 5 follow-up, block Q (reps 96–98) ──────────────────────────────────
+# Two controls the reviewers asked for, in the Phase 5 setup:
+#   X3, X5   P3 and P5 without escalation: per-connection IPS in the same campaign.
+#   Q5, Q5N  P5 and P5N in which Pi A's steady publisher disconnects once, at
+#            RECONNECT_AT_S after it starts, and reconnects. Every attempt binds its
+#            own logged client port (from RECONNECT_PORT_BASE up, below the kernel's
+#            ephemeral range), so a refused benign attempt is labelled benign.
+RECONNECT_AT_S = 280
+RECONNECT_PORT_BASE = 20001
+RUNS.update({
+    "X3": _phase5("E3", context=True),
+    "X5": _phase5("E5", context=True),
+    "Q5": _phase5("E5", context=True, escalate=True, reconnect_at_s=RECONNECT_AT_S),
+    "Q5N": _phase5("E5", context=True, escalate=True, reconnect_at_s=RECONNECT_AT_S,
+                   fw_overrides={"FW_ESCALATE_PROTECT": "false"}),
+})
+PHASE5Q_RUNS = ("X3", "X5", "Q5", "Q5N")
+PHASE5Q_REPS = (96, 97, 98)
+PHASE5Q_DRY_REP = 901         # dry runs of block Q use the rep-96 order with this rep number
+PHASE5_ALL_RUNS = PHASE5_RUNS + PHASE5Q_RUNS
+# Pre-randomised (random.Random(20261218).shuffle per rep).
+PHASE5_ORDER["Q"] = {96: ["Q5", "X5", "X3", "Q5N"],
+                     97: ["Q5N", "X5", "X3", "Q5"],
+                     98: ["X3", "X5", "Q5", "Q5N"]}
+PHASE5_BLOCK_REPS = {"A": PHASE5_REPS, "P": PHASE5_REPS, "G": PHASE5_REPS, "Q": PHASE5Q_REPS}
+
 # Code that must be identical on the gateway, Pi A and Pi B. Results commits do
 # not change it; a stale or locally edited checkout does.
 _CODE_PATHS = ("experiments/plan.py", "experiments/client_runner.py", "experiments/extra_client.py",

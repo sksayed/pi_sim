@@ -21,6 +21,11 @@ Environment variables:
   BENIGN_STEADY_TOPIC        Publish topic (default: nodes/<device_id>/data)
   PUBLISH_INTERVAL           Seconds between publishes (default: 2)
   BENIGN_STEADY_COUNT        Stop after N messages (0 = forever, default: 0)
+  BENIGN_STEADY_RECONNECT_AT_S  Disconnect once this many seconds after start and
+                             reconnect (0 = never, default). Each attempt binds the
+                             next client port from BENIGN_STEADY_RECONNECT_PORT and
+                             logs it first; a failed attempt is retried on the next
+                             publish, and publishes in between fail with rc != 0.
   GATEWAY_IP / GATEWAY_PORT
 """
 
@@ -43,10 +48,10 @@ if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
 try:
-    from benign_clients.send_log import log_connect, log_send
+    from benign_clients.send_log import log_connect, log_connect_attempt, log_send
     from benign_clients.trace import trace_fields
 except ImportError:
-    from send_log import log_connect, log_send
+    from send_log import log_connect, log_connect_attempt, log_send
     from trace import trace_fields
 
 from device_hop.publish import protect
@@ -62,6 +67,8 @@ DEVICE_ID    = os.getenv("BENIGN_STEADY_DEVICE_ID", f"benign-steady-{_rand_suffi
 PUB_TOPIC    = os.getenv("BENIGN_STEADY_TOPIC", f"nodes/{DEVICE_ID}/data")
 INTERVAL_S   = float(os.getenv("PUBLISH_INTERVAL", "2"))
 MAX_COUNT    = int(os.getenv("BENIGN_STEADY_COUNT", "0"))
+RECONNECT_AT_S = float(os.getenv("BENIGN_STEADY_RECONNECT_AT_S", "0") or 0)
+RECONNECT_PORT = int(os.getenv("BENIGN_STEADY_RECONNECT_PORT", "20001"))
 
 
 def _sensor_payload(seq: int) -> tuple[bytes, str]:
@@ -115,9 +122,34 @@ def run() -> None:
         time.sleep(0.1)
 
     sent = 0
+    t_start = time.monotonic()
+    reconnect_pending = RECONNECT_AT_S > 0
+    reconnecting = False
+    next_port = RECONNECT_PORT
 
     try:
         while True:
+            if reconnect_pending and time.monotonic() - t_start >= RECONNECT_AT_S:
+                # Planned reconnection: end this session cleanly, then reconnect.
+                reconnect_pending, reconnecting = False, True
+                print(f"[BENIGN-STEADY] Planned disconnect after {RECONNECT_AT_S:.0f}s; reconnecting")
+                c.disconnect()
+                c.loop_stop()
+                connected = False
+            if reconnecting:
+                port, next_port = next_port, next_port + 1
+                log_connect_attempt("steady-reconnect", DEVICE_ID, port)
+                try:
+                    c.connect(GATEWAY_IP, GATEWAY_PORT, keepalive=60, bind_port=port)
+                except OSError as exc:      # refused, timed out, or port in use
+                    print(f"[BENIGN-STEADY] Reconnect from port {port} failed: {exc}", file=sys.stderr)
+                else:
+                    reconnecting = False
+                    c.loop_start()
+                    for _ in range(20):
+                        if connected:
+                            break
+                        time.sleep(0.1)
             seq = allocate(DEVICE_ID)
             payload, msg_id = _sensor_payload(seq)
             res = c.publish(PUB_TOPIC, payload=payload, qos=0)

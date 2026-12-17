@@ -5,6 +5,7 @@ Enabled only when BENIGN_LOG_DIR is set (experiments/client_runner.py sets it).
 Rows are appended to CSV files whose headers the runner writes beforehand:
 
   benign_conns.csv  ts_unix_ns,client,device_id,local_ip,local_port
+                    (also reconnection attempts, client "<name>-reconnect", no local_ip)
   benign_sends.csv  ts_unix_ns,client,device_id,seq,qos,rc,msg_id
 """
 
@@ -31,6 +32,15 @@ def log_connect(client_name: str, device_id: str, mqtt_client) -> None:
     except Exception:
         local_ip, local_port = "", 0
     _append("benign_conns.csv", [time.time_ns(), client_name, device_id, local_ip, local_port])
+
+
+def log_connect_attempt(client_name: str, device_id: str, local_port: int) -> None:
+    """Log the client port of a connection attempt before it is made.
+
+    A refused attempt never reaches on_connect, so this row is the only record
+    that the port belonged to a benign client (local_ip is left empty).
+    """
+    _append("benign_conns.csv", [time.time_ns(), client_name, device_id, "", local_port])
 
 
 def log_send(client_name: str, device_id: str, seq: int, qos: int, rc: int,

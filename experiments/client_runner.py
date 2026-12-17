@@ -218,6 +218,9 @@ def run_session(gateway: str, run_id: str, rep: int, available_attacks: list, fp
            "BENIGN_STEADY_DEVICE_ID": "pi1-steady",
            "BENIGN_MIXED_DEVICE_ID": "pi1-mixed",
            "BENIGN_BURST_DEVICE_ID": "pi1-burst"}
+    if run.get("reconnect_at_s"):
+        env["BENIGN_STEADY_RECONNECT_AT_S"] = str(run["reconnect_at_s"])
+        env["BENIGN_STEADY_RECONNECT_PORT"] = str(plan.RECONNECT_PORT_BASE)
 
     pi_b = run.get("pi_b", "benign")
     print(f"\n[CLIENT] ===== {session}  benign={run['benign']}  attacks={run['attacks']}  "
@@ -332,22 +335,23 @@ def main() -> int:
     parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--first-rep", type=int, default=1)
     parser.add_argument("--block", choices=sorted(plan.PHASE5_ORDER),
-                        help="Phase 5: run a whole block (reps 93-95) in the planned order; "
+                        help="Phase 5: run a whole block (A/P/G: reps 93-95, Q: 96-98) in the planned order; "
                              "finished sessions are skipped, so rerun the same command after a failure")
     parser.add_argument("--dry-run", action="store_true",
-                        help="with --block: one rep in the rep-93 order, numbered --dry-rep")
+                        help="with --block: one rep in the order of the block's first rep, numbered --dry-rep")
     parser.add_argument("--dry-rep", type=int, default=plan.PHASE5_DRY_REP)
     args = parser.parse_args()
 
     if args.block:
         order = plan.PHASE5_ORDER[args.block]
+        block_reps = plan.PHASE5_BLOCK_REPS[args.block]
         if args.dry_run:
             if args.dry_rep < plan.PHASE5_DRY_REP:
                 print(f"[CLIENT] Dry runs use reps {plan.PHASE5_DRY_REP}+.")
                 return 1
-            schedule = [(args.dry_rep, r) for r in order[plan.PHASE5_REPS[0]]]
+            schedule = [(args.dry_rep, r) for r in order[block_reps[0]]]
         else:
-            schedule = [(rep, r) for rep in plan.PHASE5_REPS for r in order[rep]]
+            schedule = [(rep, r) for rep in block_reps for r in order[rep]]
     else:
         names = [r.strip().upper() for r in args.runs.split(",") if r.strip()]
         schedule = [(rep, r) for rep in range(args.first_rep, args.first_rep + args.reps) for r in names]
@@ -356,7 +360,7 @@ def main() -> int:
     if unknown:
         print(f"Unknown runs: {unknown}. Choose from {list(plan.RUNS)}")
         return 1
-    phase5 = any(r in plan.PHASE5_RUNS for r in runs)
+    phase5 = any(r in plan.PHASE5_ALL_RUNS for r in runs)
 
     three_pi = [r for r in runs if plan.has_pi_b(r)]
     if three_pi:
@@ -432,7 +436,7 @@ def main() -> int:
     ensure_results_dir(RESULTS_DIR)
     try:
         for i, (rep, run_id) in enumerate(todo):
-            if i and run_id in plan.PHASE5_RUNS:
+            if i and run_id in plan.PHASE5_ALL_RUNS:
                 print(f"[CLIENT] cooling down {plan.PHASE5_COOLDOWN_S}s before the next session")
                 time.sleep(plan.PHASE5_COOLDOWN_S)
             run_session(args.gateway, run_id, rep, available, fp)
