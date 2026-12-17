@@ -1,0 +1,73 @@
+{
+  "session": "I0_rep93",
+  "run": "I0",
+  "rep": 93,
+  "run_config": {
+    "benign": false,
+    "attacks": false,
+    "block": false,
+    "allow_list": false,
+    "attack_slice": "none",
+    "pi_b": "idle",
+    "base": "idle",
+    "window_s": 300,
+    "stage1": false,
+    "stage2": false,
+    "context": false,
+    "escalate": false,
+    "monitor": true,
+    "fw_overrides": {}
+  },
+  "fw_settings": {
+    "FW_ALLOW_IPS": "",
+    "FW_ALLOW_IPS_FILE": "/home/sayed-gateway/Desktop/pi_project/pi_sim/results/gateway/I0_rep93/allow_ips_extra.txt",
+    "FW_ATTACK_THRESHOLD": "0.5",
+    "FW_BENIGN_LABEL": "Benign",
+    "FW_BLOCK_AFTER_N": "2",
+    "FW_BLOCK_TTL_S": "0",
+    "FW_BLOCK_VERDICT": "false",
+    "FW_CLASSIFY_EVERY_N_PKTS": "20",
+    "FW_CLASS_NAMES": "ARP_Spoofing,Benign,MQTT-DDoS-Connect_Flood,MQTT-DDoS-Publish_Flood,MQTT-DoS-Connect_Flood,MQTT-DoS-Publish_Flood,MQTT-Malformed_Data,Recon-OS_Scan,Recon-Ping_Sweep,Recon-Port_Scan,Recon-VulScan,TCP_IP-DDoS-ICMP1,TCP_IP-DDoS-ICMP2,TCP_IP-DDoS-SYN,TCP_IP-DDoS-TCP,TCP_IP-DDoS-UDP1,TCP_IP-DDoS-UDP2,TCP_IP-DoS-ICMP,TCP_IP-DoS-SYN,TCP_IP-DoS-TCP,TCP_IP-DoS-UDP",
+    "FW_CLIENT_SHARE_BY": "bytes",
+    "FW_CONTEXT_FILE": "",
+    "FW_ESCALATE_AFTER_N": "0",
+    "FW_ESCALATE_WINDOW_S": "60",
+    "FW_FLOW_TIMEOUT_S": "10",
+    "FW_JSONL_FILE": "/home/sayed-gateway/Desktop/pi_project/pi_sim/results/gateway/I0_rep93/firewall.jsonl",
+    "FW_JSON_EVENT_LOGS": "true",
+    "FW_LOG_FILE": "/home/sayed-gateway/Desktop/pi_project/pi_sim/results/gateway/I0_rep93/firewall.log",
+    "FW_MIN_CLIENT_SHARE": "0.3",
+    "FW_MIN_PKTS_CLASSIFY": "3",
+    "FW_PROTECT_AFTER": "3",
+    "FW_QUEUE_NUM": "0",
+    "FW_VERBOSE_PACKET_LOGS": "false"
+  },
+  "gw_settings": {
+    "GW_CLOUD_FORWARD": "1",
+    "GW_CLOUD_LOG": "/home/sayed-gateway/Desktop/pi_project/pi_sim/results/gateway/I0_rep93/cloud_uplink.jsonl",
+    "GW_CLOUD_RETRIES": "3",
+    "GW_CONTEXT_FILE": "",
+    "GW_DEVICE_IP_MAP": "pi1=10.220.165.15,pi2=10.220.165.20",
+    "GW_UPLINK_STATUS_FILE": "/home/sayed-gateway/Desktop/pi_project/pi_sim/results/gateway/I0_rep93/uplink_status.json"
+  },
+  "stages": {
+    "stage1": false,
+    "stage2": false
+  },
+  "gateway_host": "sayed-gateway-device-pi",
+  "gateway_lan_ip": "10.220.165.39",
+  "client_ip": "10.220.165.15",
+  "peer_clients": [
+    {
+      "tag": "pi2",
+      "client_ip": "10.220.165.20",
+      "host": "sayed-edge-device-2-pi"
+    }
+  ],
+  "git_commit": "9e05c8216381b3802edb75d23b70c82a1b476820",
+  "code_fingerprint": "1b29e0216daa",
+  "plan_id": "phase5-live-validation-v1",
+  "start_wall_ns": 1797446945786505000,
+  "exited_early": {},
+  "stop_wall_ns": 1797447260996423848
+}
