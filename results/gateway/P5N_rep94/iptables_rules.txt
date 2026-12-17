@@ -1,0 +1,29 @@
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 49165 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 44927 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 42727 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 42445 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 56365 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 39551 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 53769 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 60615 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 38607 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 47973 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 53787 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 45755 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 54713 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 56315 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 33187 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 55043 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 43107 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 34739 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 47293 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 47675 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.15/32 -p tcp -m tcp --sport 59321 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 48387 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -p udp -m udp --dport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A INPUT -p tcp -m tcp --dport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A OUTPUT -p udp -m udp --sport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A OUTPUT -p tcp -m tcp --sport 1883 -j NFQUEUE --queue-num 0 --queue-bypass

@@ -1,0 +1,24 @@
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 47743 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 39243 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 44337 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 35523 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 52301 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 45519 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 44115 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 52269 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 47425 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 37099 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 41819 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 39619 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 37757 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 49609 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 43873 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 33471 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -s 10.166.45.20/32 -p tcp -m tcp --sport 50827 --dport 1883 -m comment --comment pi_sim_ips_block -j DROP
+-A INPUT -p udp -m udp --dport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A INPUT -p tcp -m tcp --dport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A OUTPUT -p udp -m udp --sport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
+-A OUTPUT -p tcp -m tcp --sport 1883 -j NFQUEUE --queue-num 0 --queue-bypass
