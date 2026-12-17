@@ -77,7 +77,7 @@ Phase 5 replaces the paper's computed-from-logs results with live ones and adds 
 sudo .venv/bin/python experiments/client_runner.py --block A|P|G [--dry-run]
 python experiments/phase5_check.py --reps 93 94 95      # after each block, on the merged results
 ```
-Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` writes `results/analysis/phase5.{json,md}`; `scripts/make_phase5_figs.py` draws `fig_context_live.png`. The paper renames two run groups to avoid clashing with adversaries A1–A4 and goals G1–G6: **A0–A3 → S0–S3** and **G0/G3 → C0/C3**.
+Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` writes `results/analysis/phase5.{json,md}`; `experiments/phase5_timing.py` writes the pooled, clock-binned timings (`results/analysis/phase5_timing.json`); `scripts/make_phase5_figs.py` draws `fig_context_live.png`. The paper renames two run groups to avoid clashing with adversaries A1–A4 and goals G1–G6: **A0–A3 → S0–S3** and **G0/G3 → C0/C3**.
 
 ```bash
 # PC
