@@ -1,0 +1,21 @@
+{
+  "session": "I0_rep93",
+  "run": "I0",
+  "role": "extra_client",
+  "tag": "pi2",
+  "gateway_ip": "10.220.165.39",
+  "client_ip": "10.220.165.20",
+  "client_host": "sayed-edge-device-2-pi",
+  "clock_offset_s": 0.001681875,
+  "clock_offset_ns": 1681875,
+  "pi_b_role": "idle",
+  "attacks": [],
+  "attack_slice": "all",
+  "attacks_only": false,
+  "auto": true,
+  "plan_id": "phase5-live-validation-v1",
+  "code_fingerprint": "1b29e0216daa",
+  "gateway_start_ns": 1797446945786505000,
+  "start_wall_ns": 1797446945952948722,
+  "stop_wall_ns": 1797447261301788219
+}
