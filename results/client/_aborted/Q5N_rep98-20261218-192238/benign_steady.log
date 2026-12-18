@@ -1,0 +1,94 @@
+[BENIGN-STEADY] Connecting to 10.252.75.39:1883 ...
+[BENIGN-STEADY] Connected to 10.252.75.39:1883  topic=nodes/pi1-steady/data  interval=2.0s
+liboqs-python faulthandler is disabled
+/home/sayed-edge-device-pi/Desktop/pi_project/pi_sim/.venv/lib/python3.13/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.15.0 differs from liboqs-python version 0.14.0
+  from oqs.oqs import (
+[BENIGN-STEADY] Published #1  seq=32549  size=6609B
+[BENIGN-STEADY] Published #2  seq=32550  size=6607B
+[BENIGN-STEADY] Published #3  seq=32551  size=6607B
+[BENIGN-STEADY] Published #4  seq=32552  size=6607B
+[BENIGN-STEADY] Published #5  seq=32553  size=6607B
+[BENIGN-STEADY] Published #6  seq=32554  size=6607B
+[BENIGN-STEADY] Published #7  seq=32555  size=6607B
+[BENIGN-STEADY] Published #8  seq=32556  size=6607B
+[BENIGN-STEADY] Published #9  seq=32557  size=6607B
+[BENIGN-STEADY] Published #10  seq=32558  size=6607B
+[BENIGN-STEADY] Published #11  seq=32559  size=6607B
+[BENIGN-STEADY] Published #12  seq=32560  size=6607B
+[BENIGN-STEADY] Published #13  seq=32561  size=6607B
+[BENIGN-STEADY] Published #14  seq=32562  size=6607B
+[BENIGN-STEADY] Published #15  seq=32563  size=6607B
+[BENIGN-STEADY] Published #16  seq=32564  size=6607B
+[BENIGN-STEADY] Published #17  seq=32565  size=6607B
+[BENIGN-STEADY] Published #18  seq=32566  size=6607B
+[BENIGN-STEADY] Published #19  seq=32567  size=6607B
+[BENIGN-STEADY] Published #20  seq=32568  size=6607B
+[BENIGN-STEADY] Published #21  seq=32569  size=6607B
+[BENIGN-STEADY] Published #22  seq=32570  size=6607B
+[BENIGN-STEADY] Published #23  seq=32571  size=6607B
+[BENIGN-STEADY] Published #24  seq=32572  size=6607B
+[BENIGN-STEADY] Published #25  seq=32573  size=6607B
+[BENIGN-STEADY] Published #26  seq=32574  size=6607B
+[BENIGN-STEADY] Published #27  seq=32575  size=6607B
+[BENIGN-STEADY] Published #28  seq=32576  size=6607B
+[BENIGN-STEADY] Published #29  seq=32577  size=6607B
+[BENIGN-STEADY] Published #30  seq=32578  size=6607B
+[BENIGN-STEADY] Published #31  seq=32579  size=6607B
+[BENIGN-STEADY] Published #32  seq=32580  size=6607B
+[BENIGN-STEADY] Published #33  seq=32581  size=6607B
+[BENIGN-STEADY] Published #34  seq=32582  size=6607B
+[BENIGN-STEADY] Published #35  seq=32583  size=6607B
+[BENIGN-STEADY] Published #36  seq=32584  size=6607B
+[BENIGN-STEADY] Published #37  seq=32585  size=6607B
+[BENIGN-STEADY] Published #38  seq=32586  size=6607B
+[BENIGN-STEADY] Published #39  seq=32587  size=6607B
+[BENIGN-STEADY] Published #40  seq=32588  size=6607B
+[BENIGN-STEADY] Published #41  seq=32589  size=6607B
+[BENIGN-STEADY] Published #42  seq=32590  size=6607B
+[BENIGN-STEADY] Published #43  seq=32591  size=6607B
+[BENIGN-STEADY] Published #44  seq=32592  size=6607B
+[BENIGN-STEADY] Published #45  seq=32593  size=6607B
+[BENIGN-STEADY] Published #46  seq=32594  size=6607B
+[BENIGN-STEADY] Published #47  seq=32595  size=6607B
+[BENIGN-STEADY] Published #48  seq=32596  size=6607B
+[BENIGN-STEADY] Published #49  seq=32597  size=6607B
+[BENIGN-STEADY] Published #50  seq=32598  size=6607B
+[BENIGN-STEADY] Published #51  seq=32599  size=6607B
+[BENIGN-STEADY] Published #52  seq=32600  size=6606B
+[BENIGN-STEADY] Published #53  seq=32601  size=6607B
+[BENIGN-STEADY] Published #54  seq=32602  size=6607B
+[BENIGN-STEADY] Published #55  seq=32603  size=6607B
+[BENIGN-STEADY] Published #56  seq=32604  size=6607B
+[BENIGN-STEADY] Published #57  seq=32605  size=6607B
+[BENIGN-STEADY] Published #58  seq=32606  size=6607B
+[BENIGN-STEADY] Published #59  seq=32607  size=6607B
+[BENIGN-STEADY] Published #60  seq=32608  size=6607B
+[BENIGN-STEADY] Disconnected unexpectedly (rc=16)
+[BENIGN-STEADY] Disconnected unexpectedly (rc=16)
+[BENIGN-STEADY] Planned disconnect after 280s; reconnecting
+[BENIGN-STEADY] Reconnect from port 20001 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20002 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20003 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20004 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20005 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20006 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20007 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20008 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20009 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20010 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20011 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20012 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20013 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20014 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20015 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20016 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20017 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20018 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20019 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20020 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20021 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20022 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20023 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20024 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20025 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20026 failed: timed out
