@@ -69,6 +69,7 @@ Testbed: gateway Pi (Mosquitto + Stage 1 + Stage 2), client Pi A, client Pi B, P
 | Two-Pi (conference / early journal) | R1–R5 | `PAPER_REPS = (6, 7, 8, 9)` | Historical; `analyze.py` defaults to these |
 | Phase 4, three-Pi + cloud (**current journal**) | E1–E5 | **90, 91, 92** | Reported in `main.tex` |
 | Phase 5, live validation (39 sessions) | I0, A0–A3, P1–P5, P5N, G0, G3 | **93, 94, 95**; dry runs 900+ | Done (2026-12-17); reported in `main.tex` as the "second campaign". **Runbook: `docs/phase5_runbook.md`** |
+| Phase 5 block Q (12 sessions) | X3, X5 (P3/P5 without escalation), Q5, Q5N (P5/P5N + one benign reconnection) | **96, 97, 98**; dry run 901 | Done (2026-12-18); reported in `main.tex` as the "follow-up block". `--block Q`; `experiments/phase5q_analysis.py` → `results/analysis/phase5q.json`. Desktop apps left open on the gateway raised its CPU to 15–20% in this block (3–4% in P2–P5N, reps 93–95): cross-block comparisons are descriptive. Check with `phase5_check.py --reps 96 97 98` |
 
 E1 benign (IPS); E2 one client attacks (IDS); E3 = E2 in IPS; E4 attacks split across both clients (IDS); E5 = E4 in IPS. Full runbook: `docs/phase4_runbook.md`.
 
@@ -77,7 +78,7 @@ Phase 5 replaces the paper's computed-from-logs results with live ones and adds 
 sudo .venv/bin/python experiments/client_runner.py --block A|P|G [--dry-run]
 python experiments/phase5_check.py --reps 93 94 95      # after each block, on the merged results
 ```
-Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` writes `results/analysis/phase5.{json,md}`; `experiments/phase5_timing.py` writes the pooled, clock-binned timings (`results/analysis/phase5_timing.json`); `scripts/make_phase5_figs.py` draws `fig_context_live.png`. The paper renames two run groups to avoid clashing with adversaries A1–A4 and goals G1–G6: **A0–A3 → S0–S3** and **G0/G3 → C0/C3**.
+Gateway `.env` needs `GW_CLOUD_FORWARD=1` and `GW_DEVICE_IP_MAP=pi1=<Pi A IP>,pi2=<Pi B IP>`. Pull with `scripts/safe_pull.sh` on every machine. `experiments/phase5_analysis.py` writes `results/analysis/phase5.{json,md}`; `experiments/phase5_timing.py` writes the pooled, clock-binned timings (`results/analysis/phase5_timing.json`); `experiments/phase5_attack_resources.py` writes resource use in the P/G runs (`results/analysis/phase5_attack_resources.json`); `scripts/make_phase5_figs.py` draws `fig_context_live.png`. The paper renames two run groups to avoid clashing with adversaries A1–A4 and goals G1–G6: **A0–A3 → S0–S3** and **G0/G3 → C0/C3**.
 
 ```bash
 # PC
@@ -91,13 +92,14 @@ sudo .venv/bin/python experiments/client_runner.py --runs E1,E2,E3,E4,E5 --reps 
 ```
 
 Rules:
-- Starting a session moves an existing `results/gateway/<session>` (and Pi A's `results/client/<session>`) to `_aborted/`. Never reuse reported rep numbers (6–9, 90–92, and 93–95 once Phase 5 is run); use fresh ones.
+- Starting a session moves an existing `results/gateway/<session>` (and Pi A's `results/client/<session>`) to `_aborted/`. Never reuse reported rep numbers (6–9, 90–92, 93–95, 96–98); use fresh ones.
 - Do not tune on reported runs; do not mix development trials into paper tables.
 - `syn_flood` needs sudo on the client. Do not run `client_runner.py` on both Pis.
 - Results: `results/gateway/<S>/`, `results/client/<S>/` (Pi B under `peers/pi2/`), `results/cloud/uplink.jsonl`. Push gateway results first, then clients; remotes `origin` (GitHub) and `gitlab`.
 
 ## Analysis and Figures
 
+- Effective-block accounting matches `iptables` drops to the rule's own protocol (`analyze._iptables_drops_by_proto`); `block_effect.py` also writes inbound-only effective blocks and the FIN/RST count.
 - Journal (E1–E5, reps 90–92): `experiments/review_extras.py`, `paper_extras.py`, `cost_efficiency.py`, `block_effect.py`, `novel_extras.py` (escalation/context, computed from the 90–92 logs), `novel_tests.py` and `security_tests.py` (local security tests), `scripts/make_live_figs.py`. Several have `REPS = (90, 91, 92)` hard-coded.
 - Two-Pi campaign: `experiments/analyze.py`, `paper_tables.py`, `timing.py` (use `PAPER_REPS` unless `--all`); `experiments/replay_eval.py --sessions ...` for policy what-ifs.
 - Offline classifier: `ml/train_lgbm.py`, `ml/compare_models.py` (300k-row comparison → `results/analysis/model_comparison.json`); deployed model evaluation in `outputs/lgbm_based_on_subroto_vai/`; `scripts/make_journal_figs.py` draws the offline figures.
@@ -106,7 +108,7 @@ Rules:
 
 ## Terminology — live vs. computed from logs
 
-- **Live** means measured while the system ran with that setting on the Pi testbed: Phase 4 reps 90–92 for Stage 1/Stage 2 with the deployed settings, and Phase 5 reps 93–95 for what those runs switch on. Only these results may be called live / "measured live on the Pi testbed".
+- **Live** means measured while the system ran with that setting on the Pi testbed: Phase 4 reps 90–92 for Stage 1/Stage 2 with the deployed settings, and Phase 5 reps 93–95 and block Q reps 96–98 for what those runs switch on. Only these results may be called live / "measured live on the Pi testbed".
 - **Computed from logs** means policy outcomes calculated afterwards from logs captured live (the manuscript has called this "trace replay"): attribution off (γ = 0) and the τ/K sweep, two-level escalation, and the admission context in reps 90–92. **Never describe these as live, however they are worded.** Avoiding the word "replay" is fine if the wording stays accurate, e.g. "computed from logs captured live on the Pi testbed".
 - Phase 5 (`docs/phase5_runbook.md`) re-measures escalation, the admission context and attribution off live. When its results exist, replace the computed-from-logs results in `main.tex` with the live ones and describe those as live. Results Phase 5 does not re-measure (τ/K sweep, escalation curve over N) are removed, or stay labelled as computed from logs.
 - Local security tests stay labelled as local tests.
