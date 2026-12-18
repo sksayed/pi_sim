@@ -1,0 +1,47 @@
+{
+  "session": "X5_rep96",
+  "run": "X5",
+  "rep": 96,
+  "run_config": {
+    "benign": true,
+    "attacks": true,
+    "block": true,
+    "allow_list": true,
+    "attack_slice": "a",
+    "pi_b": "attacks_b",
+    "base": "E5",
+    "stage1": true,
+    "stage2": true,
+    "context": true,
+    "escalate": false,
+    "monitor": true,
+    "fw_overrides": {}
+  },
+  "gateway_ip": "10.252.75.39",
+  "client_ip": "10.252.75.15",
+  "client_host": "sayed-edge-device-pi",
+  "clock_offset_s": 0.027929479,
+  "clock_offset_ns": 27929479,
+  "attacks": [
+    "flood",
+    "slowloris",
+    "connect_flood_ddos",
+    "vul_scan",
+    "udp_flood_ddos"
+  ],
+  "attack_slice": "a",
+  "pi_b": "attacks_b",
+  "timing": {
+    "benign_only_s": 600,
+    "attack_s": 60,
+    "gap_s": 20,
+    "warmup_s": 20,
+    "drain_s": 15
+  },
+  "plan_id": "phase5-live-validation-v1",
+  "code_fingerprint": "dbad3b49518d",
+  "start_wall_ns": 1797530143955872891,
+  "stop_wall_ns": 1797530626155370863,
+  "completed": true,
+  "gateway_stopped": true
+}

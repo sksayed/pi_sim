@@ -1,0 +1,6 @@
+[MQTT-FLOOD] Attack type  : mqtt-flood
+[MQTT-FLOOD] Target topic : nodes/flood-attacker/data
+[MQTT-FLOOD] Rate         : 40.0 msg/s
+[MQTT-FLOOD] Burst count  : unlimited
+[MQTT-FLOOD] Connecting to 10.252.75.39:1883 ...
+[MQTT-FLOOD] Could not connect: [Errno 113] No route to host

@@ -1,0 +1,7 @@
+[VUL-SCAN] Mode: vul_scan (Recon-VulScan)  target: 10.252.75.39
+[VUL-SCAN] Probing 28 well-known ports
+[VUL-SCAN] port    80  OPEN  banner=b'HTTP/1.1 200 OK\r\nLocation: http://auth.k'
+[VUL-SCAN] port   443  OPEN  (no banner)
+[VUL-SCAN] Cycle 1 complete. Total probes: 28
+[VUL-SCAN] port    80  OPEN  banner=b'HTTP/1.1 200 OK\r\nLocation: http://auth.k'
+[VUL-SCAN] port   443  OPEN  (no banner)

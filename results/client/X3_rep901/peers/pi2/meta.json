@@ -1,0 +1,32 @@
+{
+  "session": "X3_rep901",
+  "run": "X3",
+  "role": "extra_client",
+  "tag": "pi2",
+  "gateway_ip": "10.252.75.39",
+  "client_ip": "10.252.75.20",
+  "client_host": "sayed-edge-device-2-pi",
+  "clock_offset_s": 0.014426482,
+  "clock_offset_ns": 14426482,
+  "pi_b_role": "attacks_all",
+  "attacks": [
+    "flood",
+    "malformed",
+    "slowloris",
+    "connect_flood",
+    "connect_flood_ddos",
+    "port_scan",
+    "vul_scan",
+    "udp_flood",
+    "udp_flood_ddos",
+    "syn_flood"
+  ],
+  "attack_slice": "all",
+  "attacks_only": true,
+  "auto": true,
+  "plan_id": "phase5-live-validation-v1",
+  "code_fingerprint": "dbad3b49518d",
+  "gateway_start_ns": 1797524379796056414,
+  "start_wall_ns": 1797524380789358487,
+  "stop_wall_ns": 1797525273643788720
+}

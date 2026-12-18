@@ -1,0 +1,172 @@
+[BENIGN-STEADY] Connecting to 10.252.75.39:1883 ...
+[BENIGN-STEADY] Connected to 10.252.75.39:1883  topic=nodes/pi1-steady/data  interval=2.0s
+liboqs-python faulthandler is disabled
+/home/sayed-edge-device-pi/Desktop/pi_project/pi_sim/.venv/lib/python3.13/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.15.0 differs from liboqs-python version 0.14.0
+  from oqs.oqs import (
+[BENIGN-STEADY] Published #1  seq=29357  size=6607B
+[BENIGN-STEADY] Published #2  seq=29358  size=6605B
+[BENIGN-STEADY] Published #3  seq=29359  size=6605B
+[BENIGN-STEADY] Published #4  seq=29360  size=6605B
+[BENIGN-STEADY] Published #5  seq=29361  size=6605B
+[BENIGN-STEADY] Published #6  seq=29362  size=6605B
+[BENIGN-STEADY] Published #7  seq=29363  size=6601B
+[BENIGN-STEADY] Published #8  seq=29364  size=6605B
+[BENIGN-STEADY] Published #9  seq=29365  size=6605B
+[BENIGN-STEADY] Published #10  seq=29366  size=6601B
+[BENIGN-STEADY] Published #11  seq=29367  size=6605B
+[BENIGN-STEADY] Published #12  seq=29368  size=6605B
+[BENIGN-STEADY] Published #13  seq=29369  size=6601B
+[BENIGN-STEADY] Published #14  seq=29370  size=6605B
+[BENIGN-STEADY] Published #15  seq=29371  size=6605B
+[BENIGN-STEADY] Published #16  seq=29372  size=6605B
+[BENIGN-STEADY] Published #17  seq=29373  size=6605B
+[BENIGN-STEADY] Published #18  seq=29374  size=6605B
+[BENIGN-STEADY] Published #19  seq=29375  size=6605B
+[BENIGN-STEADY] Published #20  seq=29376  size=6605B
+[BENIGN-STEADY] Published #21  seq=29377  size=6605B
+[BENIGN-STEADY] Published #22  seq=29378  size=6605B
+[BENIGN-STEADY] Published #23  seq=29379  size=6605B
+[BENIGN-STEADY] Published #24  seq=29380  size=6605B
+[BENIGN-STEADY] Published #25  seq=29381  size=6605B
+[BENIGN-STEADY] Published #26  seq=29382  size=6601B
+[BENIGN-STEADY] Published #27  seq=29383  size=6605B
+[BENIGN-STEADY] Published #28  seq=29384  size=6605B
+[BENIGN-STEADY] Published #29  seq=29385  size=6605B
+[BENIGN-STEADY] Published #30  seq=29386  size=6605B
+[BENIGN-STEADY] Published #31  seq=29387  size=6605B
+[BENIGN-STEADY] Published #32  seq=29388  size=6601B
+[BENIGN-STEADY] Published #33  seq=29389  size=6605B
+[BENIGN-STEADY] Published #34  seq=29390  size=6605B
+[BENIGN-STEADY] Published #35  seq=29391  size=6605B
+[BENIGN-STEADY] Published #36  seq=29392  size=6605B
+[BENIGN-STEADY] Published #37  seq=29393  size=6605B
+[BENIGN-STEADY] Published #38  seq=29394  size=6605B
+[BENIGN-STEADY] Published #39  seq=29395  size=6605B
+[BENIGN-STEADY] Published #40  seq=29396  size=6601B
+[BENIGN-STEADY] Published #41  seq=29397  size=6605B
+[BENIGN-STEADY] Published #42  seq=29398  size=6605B
+[BENIGN-STEADY] Published #43  seq=29399  size=6605B
+[BENIGN-STEADY] Published #44  seq=29400  size=6605B
+[BENIGN-STEADY] Published #45  seq=29401  size=6605B
+[BENIGN-STEADY] Published #46  seq=29402  size=6605B
+[BENIGN-STEADY] Published #47  seq=29403  size=6605B
+[BENIGN-STEADY] Published #48  seq=29404  size=6605B
+[BENIGN-STEADY] Published #49  seq=29405  size=6605B
+[BENIGN-STEADY] Published #50  seq=29406  size=6601B
+[BENIGN-STEADY] Published #51  seq=29407  size=6601B
+[BENIGN-STEADY] Published #52  seq=29408  size=6605B
+[BENIGN-STEADY] Published #53  seq=29409  size=6605B
+[BENIGN-STEADY] Published #54  seq=29410  size=6601B
+[BENIGN-STEADY] Published #55  seq=29411  size=6605B
+[BENIGN-STEADY] Published #56  seq=29412  size=6601B
+[BENIGN-STEADY] Published #57  seq=29413  size=6605B
+[BENIGN-STEADY] Published #58  seq=29414  size=6605B
+[BENIGN-STEADY] Published #59  seq=29415  size=6605B
+[BENIGN-STEADY] Published #60  seq=29416  size=6605B
+[BENIGN-STEADY] Published #61  seq=29417  size=6601B
+[BENIGN-STEADY] Published #62  seq=29418  size=6605B
+[BENIGN-STEADY] Published #63  seq=29419  size=6601B
+[BENIGN-STEADY] Published #64  seq=29420  size=6605B
+[BENIGN-STEADY] Published #65  seq=29421  size=6605B
+[BENIGN-STEADY] Published #66  seq=29422  size=6605B
+[BENIGN-STEADY] Published #67  seq=29423  size=6605B
+[BENIGN-STEADY] Published #68  seq=29424  size=6605B
+[BENIGN-STEADY] Published #69  seq=29425  size=6605B
+[BENIGN-STEADY] Published #70  seq=29426  size=6605B
+[BENIGN-STEADY] Published #71  seq=29427  size=6605B
+[BENIGN-STEADY] Published #72  seq=29428  size=6605B
+[BENIGN-STEADY] Published #73  seq=29429  size=6605B
+[BENIGN-STEADY] Published #74  seq=29430  size=6605B
+[BENIGN-STEADY] Published #75  seq=29431  size=6605B
+[BENIGN-STEADY] Published #76  seq=29432  size=6601B
+[BENIGN-STEADY] Published #77  seq=29433  size=6605B
+[BENIGN-STEADY] Published #78  seq=29434  size=6605B
+[BENIGN-STEADY] Published #79  seq=29435  size=6605B
+[BENIGN-STEADY] Published #80  seq=29436  size=6601B
+[BENIGN-STEADY] Published #81  seq=29437  size=6605B
+[BENIGN-STEADY] Published #82  seq=29438  size=6601B
+[BENIGN-STEADY] Published #83  seq=29439  size=6605B
+[BENIGN-STEADY] Published #84  seq=29440  size=6605B
+[BENIGN-STEADY] Published #85  seq=29441  size=6605B
+[BENIGN-STEADY] Published #86  seq=29442  size=6601B
+[BENIGN-STEADY] Published #87  seq=29443  size=6601B
+[BENIGN-STEADY] Published #88  seq=29444  size=6605B
+[BENIGN-STEADY] Published #89  seq=29445  size=6605B
+[BENIGN-STEADY] Published #90  seq=29446  size=6601B
+[BENIGN-STEADY] Published #91  seq=29447  size=6605B
+[BENIGN-STEADY] Published #92  seq=29448  size=6605B
+[BENIGN-STEADY] Published #93  seq=29449  size=6605B
+[BENIGN-STEADY] Published #94  seq=29450  size=6605B
+[BENIGN-STEADY] Published #95  seq=29451  size=6601B
+[BENIGN-STEADY] Published #96  seq=29452  size=6601B
+[BENIGN-STEADY] Published #97  seq=29453  size=6601B
+[BENIGN-STEADY] Published #98  seq=29454  size=6605B
+[BENIGN-STEADY] Published #99  seq=29455  size=6605B
+[BENIGN-STEADY] Published #100  seq=29456  size=6605B
+[BENIGN-STEADY] Published #101  seq=29457  size=6605B
+[BENIGN-STEADY] Published #102  seq=29458  size=6605B
+[BENIGN-STEADY] Published #103  seq=29459  size=6605B
+[BENIGN-STEADY] Published #104  seq=29460  size=6605B
+[BENIGN-STEADY] Published #105  seq=29461  size=6605B
+[BENIGN-STEADY] Published #106  seq=29462  size=6605B
+[BENIGN-STEADY] Published #107  seq=29463  size=6605B
+[BENIGN-STEADY] Published #108  seq=29464  size=6605B
+[BENIGN-STEADY] Published #109  seq=29465  size=6605B
+[BENIGN-STEADY] Published #110  seq=29466  size=6605B
+[BENIGN-STEADY] Published #111  seq=29467  size=6605B
+[BENIGN-STEADY] Published #112  seq=29468  size=6605B
+[BENIGN-STEADY] Published #113  seq=29469  size=6605B
+[BENIGN-STEADY] Published #114  seq=29470  size=6601B
+[BENIGN-STEADY] Published #115  seq=29471  size=6605B
+[BENIGN-STEADY] Published #116  seq=29472  size=6605B
+[BENIGN-STEADY] Published #117  seq=29473  size=6605B
+[BENIGN-STEADY] Published #118  seq=29474  size=6601B
+[BENIGN-STEADY] Published #119  seq=29475  size=6605B
+[BENIGN-STEADY] Published #120  seq=29476  size=6605B
+[BENIGN-STEADY] Published #121  seq=29477  size=6605B
+[BENIGN-STEADY] Published #122  seq=29478  size=6605B
+[BENIGN-STEADY] Published #123  seq=29479  size=6605B
+[BENIGN-STEADY] Published #124  seq=29480  size=6605B
+[BENIGN-STEADY] Published #125  seq=29481  size=6605B
+[BENIGN-STEADY] Published #126  seq=29482  size=6605B
+[BENIGN-STEADY] Published #127  seq=29483  size=6605B
+[BENIGN-STEADY] Published #128  seq=29484  size=6605B
+[BENIGN-STEADY] Published #129  seq=29485  size=6605B
+[BENIGN-STEADY] Published #130  seq=29486  size=6605B
+[BENIGN-STEADY] Published #131  seq=29487  size=6601B
+[BENIGN-STEADY] Published #132  seq=29488  size=6605B
+[BENIGN-STEADY] Published #133  seq=29489  size=6604B
+[BENIGN-STEADY] Published #134  seq=29490  size=6601B
+[BENIGN-STEADY] Published #135  seq=29491  size=6601B
+[BENIGN-STEADY] Published #136  seq=29492  size=6605B
+[BENIGN-STEADY] Published #137  seq=29493  size=6605B
+[BENIGN-STEADY] Published #138  seq=29494  size=6605B
+[BENIGN-STEADY] Published #139  seq=29495  size=6605B
+[BENIGN-STEADY] Published #140  seq=29496  size=6605B
+[BENIGN-STEADY] Planned disconnect after 280s; reconnecting
+[BENIGN-STEADY] Reconnect from port 20001 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20002 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20003 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20004 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20005 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20006 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20007 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20008 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20009 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20010 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20011 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20012 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20013 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20014 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20015 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20016 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20017 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20018 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20019 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20020 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20021 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20022 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20023 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20024 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20025 failed: timed out
+[BENIGN-STEADY] Reconnect from port 20026 failed: timed out
