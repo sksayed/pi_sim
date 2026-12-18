@@ -1,0 +1,27 @@
+Chain INPUT (policy ACCEPT 1419601 packets, 820499477 bytes)
+    pkts      bytes target     prot opt in     out     source               destination         
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:48003 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:41203 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:36787 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:51381 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:53869 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:52787 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:37005 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:34043 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:42491 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:52749 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:39253 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:33993 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:43991 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:55025 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:58575 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:60737 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:45325 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:51203 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:48743 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:42059 dpt:1883 /* pi_sim_ips_block */
+       0        0 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:57775 dpt:1883 /* pi_sim_ips_block */
+      11     8980 DROP       tcp  --  *      *       10.19.207.15         0.0.0.0/0            tcp spt:56741 dpt:1883 /* pi_sim_ips_block */
+       9    13500 DROP       tcp  --  *      *       10.19.207.20         0.0.0.0/0            tcp spt:41377 dpt:1883 /* pi_sim_ips_block */
+   57831  2081916 NFQUEUE    udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:1883 NFQUEUE num 0 bypass
+    6465  4139756 NFQUEUE    tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:1883 NFQUEUE num 0 bypass
