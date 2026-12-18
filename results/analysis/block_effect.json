@@ -5,6 +5,8 @@
         "conns": 176,
         "blocked": 165,
         "effective": 5,
+        "effective_inbound": 4,
+        "ineffective_after_fin_rst": 160,
         "ttb_median_s": 10.454997539520264,
         "ttb_p95_s": 10.979407787322998
       },
@@ -12,6 +14,8 @@
         "conns": 852,
         "blocked": 810,
         "effective": 310,
+        "effective_inbound": 170,
+        "ineffective_after_fin_rst": 500,
         "ttb_median_s": 0.09544205665588379,
         "ttb_p95_s": 10.824193239212036
       },
@@ -19,6 +23,8 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.7332518100738525,
         "ttb_p95_s": 0.7332518100738525
       },
@@ -26,6 +32,8 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 3.079542398452759,
         "ttb_p95_s": 3.079542398452759
       },
@@ -33,6 +41,8 @@
         "conns": 3,
         "blocked": 1,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 1,
         "ttb_median_s": 10.093945980072021,
         "ttb_p95_s": 10.093945980072021
       },
@@ -40,6 +50,8 @@
         "conns": 15,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       },
@@ -47,6 +59,8 @@
         "conns": 178,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       },
@@ -54,13 +68,17 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.09651637077331543,
         "ttb_p95_s": 0.09651637077331543
       },
       "udp_flood_ddos": {
         "conns": 15,
         "blocked": 15,
-        "effective": 12,
+        "effective": 15,
+        "effective_inbound": 15,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.4183320999145508,
         "ttb_p95_s": 0.43762636184692383
       },
@@ -68,6 +86,8 @@
         "conns": 6,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       }
@@ -75,7 +95,9 @@
     "total": {
       "conns": 1254,
       "blocked": 1000,
-      "effective": 336
+      "effective": 339,
+      "effective_inbound": 198,
+      "ineffective_after_fin_rst": 661
     },
     "benign_conns": 12,
     "benign_verdicts": 3292,
@@ -88,6 +110,8 @@
         "conns": 177,
         "blocked": 171,
         "effective": 4,
+        "effective_inbound": 4,
+        "ineffective_after_fin_rst": 167,
         "ttb_median_s": 10.473191499710083,
         "ttb_p95_s": 10.988346099853516
       },
@@ -95,6 +119,8 @@
         "conns": 859,
         "blocked": 793,
         "effective": 273,
+        "effective_inbound": 155,
+        "ineffective_after_fin_rst": 520,
         "ttb_median_s": 0.095977783203125,
         "ttb_p95_s": 10.881214141845703
       },
@@ -102,6 +128,8 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.7243633270263672,
         "ttb_p95_s": 0.7243633270263672
       },
@@ -109,6 +137,8 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 3.135420799255371,
         "ttb_p95_s": 3.135420799255371
       },
@@ -116,6 +146,8 @@
         "conns": 3,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       },
@@ -123,6 +155,8 @@
         "conns": 15,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       },
@@ -130,6 +164,8 @@
         "conns": 180,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       },
@@ -137,13 +173,17 @@
         "conns": 3,
         "blocked": 3,
         "effective": 3,
+        "effective_inbound": 3,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.09392714500427246,
         "ttb_p95_s": 0.09392714500427246
       },
       "udp_flood_ddos": {
         "conns": 15,
         "blocked": 15,
-        "effective": 14,
+        "effective": 15,
+        "effective_inbound": 15,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": 0.41614818572998047,
         "ttb_p95_s": 0.43321681022644043
       },
@@ -151,6 +191,8 @@
         "conns": 6,
         "blocked": 0,
         "effective": 0,
+        "effective_inbound": 0,
+        "ineffective_after_fin_rst": 0,
         "ttb_median_s": null,
         "ttb_p95_s": null
       }
@@ -158,7 +200,9 @@
     "total": {
       "conns": 1264,
       "blocked": 988,
-      "effective": 300
+      "effective": 301,
+      "effective_inbound": 183,
+      "ineffective_after_fin_rst": 687
     },
     "benign_conns": 12,
     "benign_verdicts": 1797,

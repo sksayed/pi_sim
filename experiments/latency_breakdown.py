@@ -38,8 +38,7 @@ def main() -> None:
                 for c, n in src.items():
                     drops[c] += n
             for c, n in s.ipt_drop.items():
-                if c[2] == 6:
-                    drops[c] += n
+                drops[c] += n
             by_conn = defaultdict(list)
             for v in s.verdicts:
                 by_conn[v["conn"]].append(v)

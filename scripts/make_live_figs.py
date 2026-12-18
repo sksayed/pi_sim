@@ -66,7 +66,7 @@ def fig_ttb() -> None:
             for fam, v in block_effect.session(f"{run}_rep{rep}")["families"].items():
                 pooled.setdefault(fam, []).extend(v["ttb"])
     names = {"udp_flood": "UDP flood", "udp_flood_ddos": "UDP flood (5 threads)", "flood": "Publish flood",
-             "malformed": "Malformed MQTT", "connect_flood_ddos": "Connect flood (5 threads)",
+             "malformed": "Malformed payload", "connect_flood_ddos": "Connect flood (5 threads)",
              "connect_flood": "Connect flood (serial)"}
     order = [k for k in names if pooled.get(k)]
     order.sort(key=lambda k: np.median(pooled[k]))

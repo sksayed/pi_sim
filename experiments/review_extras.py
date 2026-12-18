@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analyze import RESULTS, REPO_ROOT, Labeller, _events, _iptables_drops, _read_csv, client_log_dirs
+from analyze import RESULTS, REPO_ROOT, Labeller, _events, _iptables_drops_by_proto, _read_csv, client_log_dirs
 
 REPS = (90, 91, 92)
 RUNS = ("E1", "E2", "E3", "E4", "E5")
@@ -121,9 +121,8 @@ class Session:
             elif k == "packet_dropped_to_client":
                 self.cb_drop_b2c[(ev["client_ip"], ev["client_port"], ev["proto"])] += 1
         self.ipt_drop = defaultdict(int)
-        for ip, port, n in _iptables_drops(self.gw):
-            for proto in (6, 17):
-                self.ipt_drop[(ip, port, proto)] += n
+        for ip, port, proto, n in _iptables_drops_by_proto(self.gw):
+            self.ipt_drop[(ip, port, proto)] += n
         # one label per connection, from the first packet the gateway saw
         self.conn_label = {}
         for v in self.verdicts:

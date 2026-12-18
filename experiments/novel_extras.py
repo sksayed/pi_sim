@@ -149,8 +149,7 @@ def prevention(rx: dict) -> dict:
             for c, n in s.cb_drop_b2c.items():
                 drops[c] += n
             for c, n in s.ipt_drop.items():
-                if c[2] == 6:
-                    drops[c] += n
+                drops[c] += n
             for c, src in s.conn_label.items():
                 k = s.kind(src)
                 if k == "benign":

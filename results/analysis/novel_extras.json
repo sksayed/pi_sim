@@ -293,13 +293,13 @@
   "E3": {
    "attack_conns": 1254,
    "block_recall": 0.7974481658692185,
-   "effective_block_rate": 0.2679425837320574,
-   "effective_share_of_blocks": 0.336,
+   "effective_block_rate": 0.2703349282296651,
+   "effective_share_of_blocks": 0.339,
    "prevented_packet_share": 0.9578917858144098,
    "reply_reduction": 0.6926198177006763,
    "residual_attack_pkts_per_run": 2753.6666666666665,
-   "time_to_effective_block_median_s": 0.07713210582733154,
-   "time_to_effective_block_p95_s": 0.4187670350074768,
+   "time_to_effective_block_median_s": 0.07756328582763672,
+   "time_to_effective_block_p95_s": 0.4186047792434692,
    "pkts_admitted_before_effective_block_median": 6.0,
    "benign_conns": 12,
    "benign_conns_blocked": 0,
@@ -308,13 +308,13 @@
   "E5": {
    "attack_conns": 1264,
    "block_recall": 0.7816455696202531,
-   "effective_block_rate": 0.23734177215189872,
-   "effective_share_of_blocks": 0.30364372469635625,
+   "effective_block_rate": 0.23813291139240506,
+   "effective_share_of_blocks": 0.30465587044534415,
    "prevented_packet_share": 0.9577138025613,
    "reply_reduction": 0.693663005814295,
    "residual_attack_pkts_per_run": 2734.0,
-   "time_to_effective_block_median_s": 0.07648253440856934,
-   "time_to_effective_block_p95_s": 0.4106389999389649,
+   "time_to_effective_block_median_s": 0.0766136646270752,
+   "time_to_effective_block_p95_s": 0.41037964820861816,
    "pkts_admitted_before_effective_block_median": 6.0,
    "benign_conns": 12,
    "benign_conns_blocked": 0,
@@ -360,13 +360,17 @@
       "conns": 852,
       "pkts": 5628
      },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
      "connect_flood": {
       "conns": 145,
       "pkts": 994
      },
-     "syn_flood": {
-      "conns": 178,
-      "pkts": 356
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      },
      "udp_flood_ddos": {
       "conns": 15,
@@ -379,10 +383,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -423,13 +423,17 @@
       "conns": 852,
       "pkts": 5628
      },
+     "syn_flood": {
+      "conns": 178,
+      "pkts": 356
+     },
      "connect_flood": {
       "conns": 145,
       "pkts": 994
      },
-     "syn_flood": {
-      "conns": 178,
-      "pkts": 356
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      },
      "udp_flood_ddos": {
       "conns": 15,
@@ -442,10 +446,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -494,6 +494,10 @@
       "conns": 137,
       "pkts": 940
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -505,10 +509,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -557,6 +557,10 @@
       "conns": 137,
       "pkts": 940
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -568,10 +572,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -620,6 +620,10 @@
       "conns": 124,
       "pkts": 852
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -631,10 +635,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -683,6 +683,10 @@
       "conns": 124,
       "pkts": 852
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -694,10 +698,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -746,6 +746,10 @@
       "conns": 89,
       "pkts": 616
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -757,10 +761,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -809,6 +809,10 @@
       "conns": 89,
       "pkts": 616
      },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
+     },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
@@ -820,10 +824,6 @@
      "port_scan": {
       "conns": 3,
       "pkts": 12
-     },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
      }
     }
    },
@@ -860,13 +860,13 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "syn_flood": {
-      "conns": 180,
-      "pkts": 360
-     },
      "connect_flood": {
       "conns": 155,
       "pkts": 1067
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
      },
      "udp_flood": {
       "conns": 3,
@@ -917,33 +917,33 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "connect_flood_ddos": {
-      "conns": 834,
-      "pkts": 5473
+     "connect_flood": {
+      "conns": 155,
+      "pkts": 1067
      },
      "syn_flood": {
       "conns": 180,
       "pkts": 360
      },
-     "vul_scan": {
-      "conns": 6,
-      "pkts": 18
-     },
-     "connect_flood": {
-      "conns": 155,
-      "pkts": 1067
+     "connect_flood_ddos": {
+      "conns": 834,
+      "pkts": 5473
      },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
      },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
      },
      "port_scan": {
       "conns": 3,
       "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      }
     }
    },
@@ -980,13 +980,13 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "syn_flood": {
-      "conns": 180,
-      "pkts": 360
-     },
      "connect_flood": {
       "conns": 142,
       "pkts": 979
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
      },
      "udp_flood": {
       "conns": 3,
@@ -1037,33 +1037,33 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "connect_flood_ddos": {
-      "conns": 824,
-      "pkts": 5411
+     "connect_flood": {
+      "conns": 142,
+      "pkts": 979
      },
      "syn_flood": {
       "conns": 180,
       "pkts": 360
      },
-     "vul_scan": {
-      "conns": 6,
-      "pkts": 18
-     },
-     "connect_flood": {
-      "conns": 142,
-      "pkts": 979
+     "connect_flood_ddos": {
+      "conns": 824,
+      "pkts": 5411
      },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
      },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
      },
      "port_scan": {
       "conns": 3,
       "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      }
     }
    },
@@ -1100,13 +1100,13 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "syn_flood": {
-      "conns": 180,
-      "pkts": 360
-     },
      "connect_flood": {
       "conns": 118,
       "pkts": 814
+     },
+     "syn_flood": {
+      "conns": 180,
+      "pkts": 360
      },
      "udp_flood": {
       "conns": 3,
@@ -1157,33 +1157,33 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "connect_flood_ddos": {
-      "conns": 809,
-      "pkts": 5313
+     "connect_flood": {
+      "conns": 118,
+      "pkts": 814
      },
      "syn_flood": {
       "conns": 180,
       "pkts": 360
      },
-     "vul_scan": {
-      "conns": 6,
-      "pkts": 18
-     },
-     "connect_flood": {
-      "conns": 118,
-      "pkts": 814
+     "connect_flood_ddos": {
+      "conns": 809,
+      "pkts": 5313
      },
      "udp_flood_ddos": {
       "conns": 15,
       "pkts": 600
      },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
      },
      "port_scan": {
       "conns": 3,
       "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      }
     }
    },
@@ -1277,17 +1277,13 @@
     "benign_conns_dropped": 0,
     "infra_conns_dropped": 0,
     "by_family_total": {
-     "connect_flood_ddos": {
-      "conns": 749,
-      "pkts": 4924
-     },
      "syn_flood": {
       "conns": 180,
       "pkts": 360
      },
-     "vul_scan": {
-      "conns": 6,
-      "pkts": 18
+     "connect_flood_ddos": {
+      "conns": 749,
+      "pkts": 4924
      },
      "connect_flood": {
       "conns": 86,
@@ -1297,13 +1293,17 @@
       "conns": 15,
       "pkts": 600
      },
-     "udp_flood": {
-      "conns": 3,
-      "pkts": 120
+     "vul_scan": {
+      "conns": 6,
+      "pkts": 18
      },
      "port_scan": {
       "conns": 3,
       "pkts": 12
+     },
+     "udp_flood": {
+      "conns": 3,
+      "pkts": 120
      }
     }
    }

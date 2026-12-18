@@ -1,43 +1,43 @@
 {
   "E3": {
-    "effective_blocks": 336,
+    "effective_blocks": 339,
     "first_packet_to_first_attack_verdict_ms": {
-      "median": 37.35506534576416,
-      "p95": 181.04052543640137
+      "median": 37.6286506652832,
+      "p95": 186.1325740814208
     },
     "first_attack_verdict_to_block_ms": {
-      "median": 40.28487205505371,
-      "p95": 215.82812070846558
+      "median": 40.317535400390625,
+      "p95": 215.78338146209717
     },
     "first_packet_to_block_ms": {
-      "median": 77.13210582733154,
-      "p95": 418.7670350074768
+      "median": 77.56328582763672,
+      "p95": 418.60477924346924
     },
     "inspection_per_verdict_ms": {
-      "median": 2.973157,
-      "p95": 5.264302699999997,
-      "n": 687
+      "median": 2.972104,
+      "p95": 5.254447399999999,
+      "n": 693
     },
     "verdicts_up_to_block_median": 2.0
   },
   "E5": {
-    "effective_blocks": 300,
+    "effective_blocks": 301,
     "first_packet_to_first_attack_verdict_ms": {
-      "median": 37.17911243438721,
-      "p95": 195.0271010398865
+      "median": 37.17970848083496,
+      "p95": 195.42551040649414
     },
     "first_attack_verdict_to_block_ms": {
-      "median": 39.84177112579346,
-      "p95": 204.48410511016849
+      "median": 39.978742599487305,
+      "p95": 204.3917179107666
     },
     "first_packet_to_block_ms": {
-      "median": 76.48253440856934,
-      "p95": 410.6389999389649
+      "median": 76.6136646270752,
+      "p95": 410.37964820861816
     },
     "inspection_per_verdict_ms": {
-      "median": 2.91475,
-      "p95": 6.1810719,
-      "n": 619
+      "median": 2.915769,
+      "p95": 6.180957,
+      "n": 621
     },
     "verdicts_up_to_block_median": 2.0
   }

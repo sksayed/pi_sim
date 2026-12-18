@@ -1,0 +1,3858 @@
+{
+ "P1": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 636.0,
+    "min": 636.0,
+    "max": 636.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 3.4180817610062895,
+     "min": 3.32311320754717,
+     "max": 3.488522012578616,
+     "n": 3
+    },
+    "p95": {
+     "mean": 7.858333333333333,
+     "min": 7.35,
+     "max": 8.125,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 3.272169811320755,
+     "min": 3.182036163522013,
+     "max": 3.3399764150943394,
+     "n": 3
+    },
+    "p95": {
+     "mean": 7.704166666666667,
+     "min": 7.25,
+     "max": 8.05,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 1107.9140461215932,
+    "min": 1066.3522012578617,
+    "max": 1158.9622641509434,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 498.2850628930817,
+     "min": 496.04952830188677,
+     "max": 500.31477987421385,
+     "n": 3
+    },
+    "peak": {
+     "mean": 524.9,
+     "min": 523.3,
+     "max": 525.9,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 60.4,
+    "min": 59.9,
+    "max": 60.9,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.2199475065616798,
+      "min": 0.2141732283464567,
+      "max": 0.2251968503937008,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 6.188364779874213,
+      "min": 6.011163522012579,
+      "max": 6.319496855345911,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 14.666666666666666,
+      "min": 14.0,
+      "max": 15.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 166.2123689727463,
+      "min": 166.1938679245283,
+      "max": 166.24355345911948,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 166.23333333333332,
+      "min": 166.2,
+      "max": 166.3,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 5.3020964360587,
+      "min": 5.229716981132075,
+      "max": 5.3727987421383645,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 13.0,
+      "min": 13.0,
+      "max": 13.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.419968553459114,
+      "min": 39.40110062893081,
+      "max": 39.43254716981132,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.96666666666667,
+      "min": 39.9,
+      "max": 40.0,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.5836477987421383,
+      "min": 0.5643081761006289,
+      "max": 0.5941823899371069,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.099056603773585,
+      "min": 14.097327044025157,
+      "max": 14.100000000000001,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 14.0,
+     "min": 14.0,
+     "max": 14.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 49993.333333333336,
+     "min": 49413.0,
+     "max": 50878.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 2.6666666666666665,
+     "min": 1.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 1849.3333333333333,
+     "min": 1822.0,
+     "max": 1886.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.1151968333333335,
+     "min": 1.971764,
+     "max": 2.2009524999999996,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.717078,
+     "min": 1.58864,
+     "max": 1.824005,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.6173885,
+     "min": 2.410869,
+     "max": 2.730868,
+     "n": 3
+    },
+    "messages": {
+     "mean": 1850.3333333333333,
+     "min": 1824.0,
+     "max": 1887.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 3.1908800024035577,
+     "min": 3.1308418960060895,
+     "max": 3.2937980711452948,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 7.098333333333334,
+     "min": 6.75,
+     "max": 7.295000000000002,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 113.17741958097984,
+     "min": 112.12022893882943,
+     "max": 114.16126266874977,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 636,
+    "cpu_total_pct": {
+     "mean": 3.4426100628930816,
+     "p95": 8.125
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.2944968553459124,
+     "p95": 8.05
+    },
+    "cpu_mhz_mean": 1098.427672955975,
+    "mem_used_mb": {
+     "mean": 496.04952830188677,
+     "peak": 525.5
+    },
+    "temp_c_max": 60.9,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.2204724409448819,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.234433962264151,
+      "cpu_pct_p95": 15.0,
+      "rss_mb_mean": 166.1938679245283,
+      "rss_mb_peak": 166.2
+     },
+     "gateway": {
+      "cpu_pct_mean": 5.30377358490566,
+      "cpu_pct_p95": 13.0,
+      "rss_mb_mean": 39.426257861635214,
+      "rss_mb_peak": 40.0
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5924528301886792,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.099842767295597,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 14.0,
+     "dropped": 0.0,
+     "packets": 49689.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 3.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1840
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.172874,
+     "device_open": 1.7385890000000002,
+     "recv_to_done": 2.7104285,
+     "messages": 1840
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.148000040059288,
+     "cpu_excl_monitor_pct_p95": 7.250000000000001,
+     "mem_used_mb_mean": 112.12022893882943
+    }
+   },
+   "94": {
+    "samples": 636,
+    "cpu_total_pct": {
+     "mean": 3.488522012578616,
+     "p95": 8.1
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.3399764150943394,
+     "p95": 7.8125
+    },
+    "cpu_mhz_mean": 1066.3522012578617,
+    "mem_used_mb": {
+     "mean": 498.4908805031447,
+     "peak": 525.9
+    },
+    "temp_c_max": 60.4,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.2251968503937008,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.319496855345911,
+      "cpu_pct_p95": 15.0,
+      "rss_mb_mean": 166.24355345911948,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 5.3727987421383645,
+      "cpu_pct_p95": 13.0,
+      "rss_mb_mean": 39.40110062893081,
+      "rss_mb_peak": 39.9
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5941823899371069,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.097327044025157,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 14.0,
+     "dropped": 0.0,
+     "packets": 49413.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1822
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.2009524999999996,
+     "device_open": 1.824005,
+     "recv_to_done": 2.730868,
+     "messages": 1824
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.2937980711452948,
+     "cpu_excl_monitor_pct_p95": 7.295000000000002,
+     "mem_used_mb_mean": 114.16126266874977
+    }
+   },
+   "95": {
+    "samples": 636,
+    "cpu_total_pct": {
+     "mean": 3.32311320754717,
+     "p95": 7.35
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.182036163522013,
+     "p95": 7.25
+    },
+    "cpu_mhz_mean": 1158.9622641509434,
+    "mem_used_mb": {
+     "mean": 500.31477987421385,
+     "peak": 523.3
+    },
+    "temp_c_max": 59.9,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.2141732283464567,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.011163522012579,
+      "cpu_pct_p95": 14.0,
+      "rss_mb_mean": 166.1996855345912,
+      "rss_mb_peak": 166.2
+     },
+     "gateway": {
+      "cpu_pct_mean": 5.229716981132075,
+      "cpu_pct_p95": 13.0,
+      "rss_mb_mean": 39.43254716981132,
+      "rss_mb_peak": 40.0
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5643081761006289,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.100000000000001,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 14.0,
+     "dropped": 0.0,
+     "packets": 50878.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 4.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1886
+    },
+    "stage2_ms_median": {
+     "reencrypt": 1.971764,
+     "device_open": 1.58864,
+     "recv_to_done": 2.410869,
+     "messages": 1887
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.1308418960060895,
+     "cpu_excl_monitor_pct_p95": 6.75,
+     "mem_used_mb_mean": 113.25076713536032
+    }
+   }
+  }
+ },
+ "P2": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 881.0,
+    "min": 881.0,
+    "max": 881.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 3.2297767688233066,
+     "min": 3.2003405221339385,
+     "max": 3.2615209988649263,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.433333333333332,
+     "min": 8.2,
+     "max": 8.7,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 3.07116912599319,
+     "min": 3.04344494892168,
+     "max": 3.1009364358683316,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.3,
+     "min": 8.05,
+     "max": 8.55,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 962.2777147181233,
+    "min": 957.4347332576617,
+    "max": 967.9909194097617,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 505.47627695800225,
+     "min": 501.0752553916004,
+     "max": 514.061180476731,
+     "n": 3
+    },
+    "peak": {
+     "mean": 532.2666666666668,
+     "min": 526.2,
+     "max": 542.0,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 62.333333333333336,
+    "min": 60.9,
+    "max": 64.8,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.20795454545454548,
+      "min": 0.20454545454545456,
+      "max": 0.2125,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.493484848484848,
+      "min": 7.493181818181818,
+      "max": 7.493977272727273,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.833333333333333,
+      "min": 7.8,
+      "max": 7.9,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 7.64457056375331,
+      "min": 7.597048808172532,
+      "max": 7.709307604994324,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 24.666666666666668,
+      "min": 24.0,
+      "max": 25.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 166.2774877033674,
+      "min": 166.266742338252,
+      "max": 166.29534619750285,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 166.3,
+      "min": 166.3,
+      "max": 166.3,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 3.1301172909572457,
+      "min": 3.0511918274687853,
+      "max": 3.229171396140749,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 9.666666666666666,
+      "min": 9.0,
+      "max": 10.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.913923571698824,
+      "min": 39.628036322360956,
+      "max": 40.474006810442674,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 40.333333333333336,
+      "min": 40.1,
+      "max": 40.8,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.6344305713204691,
+      "min": 0.6275822928490351,
+      "max": 0.6423382519863791,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.09996216420734,
+      "min": 14.099886492622021,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 189.33333333333334,
+     "min": 61.0,
+     "max": 319.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 108839.66666666667,
+     "min": 108195.0,
+     "max": 109325.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 4.666666666666667,
+     "min": 1.0,
+     "max": 11.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.262729833333333,
+     "min": 2.2271905,
+     "max": 2.299464,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.9343188333333334,
+     "min": 1.8832365,
+     "max": 1.974728,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.979454333333333,
+     "min": 2.953344,
+     "max": 3.029378,
+     "n": 3
+    },
+    "messages": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 2.9898793170759923,
+     "min": 2.8969481336350555,
+     "max": 3.049742168352408,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 7.694166666666668,
+     "min": 7.550000000000001,
+     "max": 7.782500000000002,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 120.36863364590033,
+     "min": 116.96277717128044,
+     "max": 126.99716773787748,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 3.2003405221339385,
+     "p95": 8.7
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.04344494892168,
+     "p95": 8.55
+    },
+    "cpu_mhz_mean": 961.4074914869467,
+    "mem_used_mb": {
+     "mean": 501.0752553916004,
+     "peak": 528.6
+    },
+    "temp_c_max": 61.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.20454545454545456,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.493295454545455,
+      "rss_mb_peak": 7.8
+     },
+     "firewall": {
+      "cpu_pct_mean": 7.627355278093076,
+      "cpu_pct_p95": 25.0,
+      "rss_mb_mean": 166.27037457434736,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.0511918274687853,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 40.474006810442674,
+      "rss_mb_peak": 40.8
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6275822928490351,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.099886492622021,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 61.0,
+     "dropped": 0.0,
+     "packets": 108999.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1236
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.2271905,
+     "device_open": 1.8832365,
+     "recv_to_done": 2.953344,
+     "messages": 1236
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.8969481336350555,
+     "cpu_excl_monitor_pct_p95": 7.750000000000001,
+     "mem_used_mb_mean": 117.14595602854308
+    }
+   },
+   "94": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 3.2274687854710558,
+     "p95": 8.4
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.0691259931895574,
+     "p95": 8.3
+    },
+    "cpu_mhz_mean": 957.4347332576617,
+    "mem_used_mb": {
+     "mean": 501.29239500567536,
+     "peak": 526.2
+    },
+    "temp_c_max": 60.9,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.20681818181818182,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.493977272727273,
+      "rss_mb_peak": 7.9
+     },
+     "firewall": {
+      "cpu_pct_mean": 7.709307604994324,
+      "cpu_pct_p95": 25.0,
+      "rss_mb_mean": 166.266742338252,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.109988649262202,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.628036322360956,
+      "rss_mb_peak": 40.1
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6333711691259932,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 188.0,
+     "dropped": 0.0,
+     "packets": 109325.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 2.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1249
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.261535,
+     "device_open": 1.944992,
+     "recv_to_done": 2.955641,
+     "messages": 1249
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.0229476492405127,
+     "cpu_excl_monitor_pct_p95": 7.782500000000002,
+     "mem_used_mb_mean": 116.96277717128044
+    }
+   },
+   "95": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 3.2615209988649263,
+     "p95": 8.2
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.1009364358683316,
+     "p95": 8.05
+    },
+    "cpu_mhz_mean": 967.9909194097617,
+    "mem_used_mb": {
+     "mean": 514.061180476731,
+     "peak": 542.0
+    },
+    "temp_c_max": 64.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.2125,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.493181818181818,
+      "rss_mb_peak": 7.8
+     },
+     "firewall": {
+      "cpu_pct_mean": 7.597048808172532,
+      "cpu_pct_p95": 24.0,
+      "rss_mb_mean": 166.29534619750285,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.229171396140749,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.63972758229285,
+      "rss_mb_peak": 40.1
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6423382519863791,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 319.0,
+     "dropped": 0.0,
+     "packets": 108195.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 11.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1269
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.299464,
+     "device_open": 1.974728,
+     "recv_to_done": 3.029378,
+     "messages": 1269
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.049742168352408,
+     "cpu_excl_monitor_pct_p95": 7.550000000000001,
+     "mem_used_mb_mean": 126.99716773787748
+    }
+   }
+  }
+ },
+ "P3": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 881.0,
+    "min": 881.0,
+    "max": 881.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 2.823004161937192,
+     "min": 2.809761634506243,
+     "max": 2.839614074914869,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.233333333333333,
+     "min": 8.1,
+     "max": 8.5,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 2.652960650775634,
+     "min": 2.639528944381385,
+     "max": 2.66966515323496,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.066666666666668,
+     "min": 7.9,
+     "max": 8.3,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 828.5281876655316,
+    "min": 821.7934165720771,
+    "max": 833.8251986379115,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 499.72364737041244,
+     "min": 498.85357548240637,
+     "max": 500.2728717366629,
+     "n": 3
+    },
+    "peak": {
+     "mean": 530.6333333333333,
+     "min": 527.2,
+     "max": 532.5,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 61.0,
+    "min": 60.4,
+    "max": 61.3,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.12840909090909092,
+      "min": 0.12727272727272726,
+      "max": 0.12954545454545455,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.3999621212121225,
+      "min": 7.399886363636364,
+      "max": 7.4,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 6.138857359061672,
+      "min": 6.072985244040863,
+      "max": 6.198978433598184,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 25.666666666666668,
+      "min": 25.0,
+      "max": 27.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 167.34063564131668,
+      "min": 167.3154370034052,
+      "max": 167.37400681044267,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 169.83333333333334,
+      "min": 169.8,
+      "max": 169.9,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 3.0877790389708664,
+      "min": 3.0567536889897844,
+      "max": 3.1112372304199774,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 10.0,
+      "min": 10.0,
+      "max": 10.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.23269012485812,
+      "min": 39.22735527809308,
+      "max": 39.235868331441544,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.7,
+      "min": 39.7,
+      "max": 39.7,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.6801740446462353,
+      "min": 0.6797956867196367,
+      "max": 0.6809307604994325,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.3333333333333333,
+      "min": 1.0,
+      "max": 2.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.0998108210367,
+      "min": 14.09954597048808,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 49.666666666666664,
+     "min": 45.0,
+     "max": 55.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 84046.33333333333,
+     "min": 83561.0,
+     "max": 84674.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 1.6666666666666667,
+     "min": 0.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.3921351666666664,
+     "min": 2.360536,
+     "max": 2.427193,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.9807871666666668,
+     "min": 1.965654,
+     "max": 1.999662,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 3.144863666666667,
+     "min": 3.087432,
+     "max": 3.190939,
+     "n": 3
+    },
+    "messages": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 2.5716708418584364,
+     "min": 2.4930321290947606,
+     "max": 2.6234868092859154,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 7.460833333333334,
+     "min": 7.1000000000000005,
+     "max": 7.782500000000002,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 114.61600405831051,
+     "min": 112.98048215331448,
+     "max": 115.943253902268,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 2.809761634506243,
+     "p95": 8.1
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.639528944381385,
+     "p95": 7.9
+    },
+    "cpu_mhz_mean": 821.7934165720771,
+    "mem_used_mb": {
+     "mean": 498.85357548240637,
+     "peak": 532.2
+    },
+    "temp_c_max": 61.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12840909090909092,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.399886363636364,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.14460839954597,
+      "cpu_pct_p95": 25.0,
+      "rss_mb_mean": 167.37400681044267,
+      "rss_mb_peak": 169.9
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.0567536889897844,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.22735527809308,
+      "rss_mb_peak": 39.7
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6809307604994325,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09954597048808,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 49.0,
+     "dropped": 0.0,
+     "packets": 83561.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 0.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1233
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.427193,
+     "device_open": 1.999662,
+     "recv_to_done": 3.190939,
+     "messages": 1233
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.4930321290947606,
+     "cpu_excl_monitor_pct_p95": 7.1000000000000005,
+     "mem_used_mb_mean": 114.92427611934903
+    }
+   },
+   "94": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 2.839614074914869,
+     "p95": 8.5
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.66966515323496,
+     "p95": 8.3
+    },
+    "cpu_mhz_mean": 829.9659477866061,
+    "mem_used_mb": {
+     "mean": 500.2728717366629,
+     "peak": 532.5
+    },
+    "temp_c_max": 60.4,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12954545454545455,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.198978433598184,
+      "cpu_pct_p95": 27.0,
+      "rss_mb_mean": 167.3154370034052,
+      "rss_mb_peak": 169.8
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.1112372304199774,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.235868331441544,
+      "rss_mb_peak": 39.7
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6797956867196367,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.099886492622021,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 55.0,
+     "dropped": 0.0,
+     "packets": 84674.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 4.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1279
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.360536,
+     "device_open": 1.965654,
+     "recv_to_done": 3.087432,
+     "messages": 1279
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.6234868092859154,
+     "cpu_excl_monitor_pct_p95": 7.782500000000002,
+     "mem_used_mb_mean": 115.943253902268
+    }
+   },
+   "95": {
+    "samples": 881,
+    "cpu_total_pct": {
+     "mean": 2.8196367763904653,
+     "p95": 8.1
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.6496878547105562,
+     "p95": 8.0
+    },
+    "cpu_mhz_mean": 833.8251986379115,
+    "mem_used_mb": {
+     "mean": 500.044494892168,
+     "peak": 527.2
+    },
+    "temp_c_max": 61.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12727272727272726,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.072985244040863,
+      "cpu_pct_p95": 25.0,
+      "rss_mb_mean": 167.33246311010214,
+      "rss_mb_peak": 169.8
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.095346197502838,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.23484676503973,
+      "rss_mb_peak": 39.7
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6797956867196367,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 45.0,
+     "dropped": 0.0,
+     "packets": 83904.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1254
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.3886765,
+     "device_open": 1.9770455,
+     "recv_to_done": 3.1562200000000002,
+     "messages": 1254
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.598493587194633,
+     "cpu_excl_monitor_pct_p95": 7.5,
+     "mem_used_mb_mean": 112.98048215331448
+    }
+   }
+  }
+ },
+ "P4": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 482.0,
+    "min": 482.0,
+    "max": 482.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 4.136237897648686,
+     "min": 4.035269709543568,
+     "max": 4.196473029045643,
+     "n": 3
+    },
+    "p95": {
+     "mean": 9.928333333333333,
+     "min": 9.795,
+     "max": 10.0,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 3.99780428769018,
+     "min": 3.899429460580913,
+     "max": 4.057520746887967,
+     "n": 3
+    },
+    "p95": {
+     "mean": 9.764999999999999,
+     "min": 9.55,
+     "max": 9.997499999999999,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 1165.9059474412172,
+    "min": 1150.8298755186722,
+    "max": 1189.0041493775934,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 501.9493084370678,
+     "min": 500.64709543568466,
+     "max": 502.8946058091287,
+     "n": 3
+    },
+    "peak": {
+     "mean": 528.1333333333333,
+     "min": 520.9,
+     "max": 536.7,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 61.633333333333326,
+    "min": 61.3,
+    "max": 61.8,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.25433125433125436,
+      "min": 0.2515592515592516,
+      "max": 0.25571725571725573,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.992862092862093,
+      "min": 7.992307692307692,
+      "max": 7.993347193347193,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 8.066666666666666,
+      "min": 8.0,
+      "max": 8.2,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 11.188243430152143,
+      "min": 10.857676348547717,
+      "max": 11.525933609958507,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 29.666666666666668,
+      "min": 29.0,
+      "max": 30.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 166.28402489626558,
+      "min": 166.27925311203322,
+      "max": 166.29336099585063,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 166.3,
+      "min": 166.3,
+      "max": 166.3,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 2.882434301521439,
+      "min": 2.8257261410788383,
+      "max": 2.9460580912863072,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 8.316666666666663,
+      "min": 7.949999999999989,
+      "max": 9.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.91085753803596,
+      "min": 39.644605809128635,
+      "max": 40.39875518672199,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 40.199999999999996,
+      "min": 39.9,
+      "max": 40.7,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.5537344398340248,
+      "min": 0.5433609958506224,
+      "max": 0.5620331950207469,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.099861687413553,
+      "min": 14.09979253112033,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 190.33333333333334,
+     "min": 180.0,
+     "max": 207.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 97241.66666666667,
+     "min": 96924.0,
+     "max": 97473.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 1.3333333333333333,
+     "min": 1.0,
+     "max": 2.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 1.8802768333333333,
+     "min": 1.811604,
+     "max": 1.9194235,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.4996186666666667,
+     "min": 1.399925,
+     "max": 1.5788259999999998,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.4139413333333333,
+     "min": 2.333428,
+     "max": 2.46467,
+     "n": 3
+    },
+    "messages": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 3.916514478772983,
+     "min": 3.8532511166318684,
+     "max": 4.006326479372043,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 9.159166666666666,
+     "min": 9.032500000000002,
+     "max": 9.247499999999999,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 116.84166512496586,
+     "min": 115.83059307027514,
+     "max": 117.9766062319951,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 4.176970954356847,
+     "p95": 10.0
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 4.03646265560166,
+     "p95": 9.997499999999999
+    },
+    "cpu_mhz_mean": 1150.8298755186722,
+    "mem_used_mb": {
+     "mean": 500.64709543568466,
+     "peak": 536.7
+    },
+    "temp_c_max": 61.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.25571725571725573,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.992931392931393,
+      "rss_mb_peak": 8.0
+     },
+     "firewall": {
+      "cpu_pct_mean": 11.181120331950208,
+      "cpu_pct_p95": 30.0,
+      "rss_mb_mean": 166.29336099585063,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.9460580912863072,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 39.68921161825726,
+      "rss_mb_peak": 40.0
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5620331950207469,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 184.0,
+     "dropped": 0.0,
+     "packets": 96924.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 684
+    },
+    "stage2_ms_median": {
+     "reencrypt": 1.9194235,
+     "device_open": 1.5788259999999998,
+     "recv_to_done": 2.46467,
+     "messages": 684
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.889965840315036,
+     "cpu_excl_monitor_pct_p95": 9.197499999999998,
+     "mem_used_mb_mean": 116.71779607262732
+    }
+   },
+   "94": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 4.035269709543568,
+     "p95": 9.795
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.899429460580913,
+     "p95": 9.55
+    },
+    "cpu_mhz_mean": 1189.0041493775934,
+    "mem_used_mb": {
+     "mean": 502.30622406639003,
+     "peak": 520.9
+    },
+    "temp_c_max": 61.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.25571725571725573,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.993347193347193,
+      "rss_mb_peak": 8.2
+     },
+     "firewall": {
+      "cpu_pct_mean": 10.857676348547717,
+      "cpu_pct_p95": 29.0,
+      "rss_mb_mean": 166.27946058091285,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.87551867219917,
+      "cpu_pct_p95": 7.949999999999989,
+      "rss_mb_mean": 39.644605809128635,
+      "rss_mb_peak": 39.9
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5433609958506224,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 207.0,
+     "dropped": 0.0,
+     "packets": 97473.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 689
+    },
+    "stage2_ms_median": {
+     "reencrypt": 1.811604,
+     "device_open": 1.399925,
+     "recv_to_done": 2.333428,
+     "messages": 689
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.8532511166318684,
+     "cpu_excl_monitor_pct_p95": 9.032500000000002,
+     "mem_used_mb_mean": 117.9766062319951
+    }
+   },
+   "95": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 4.196473029045643,
+     "p95": 9.989999999999998
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 4.057520746887967,
+     "p95": 9.747499999999999
+    },
+    "cpu_mhz_mean": 1157.8838174273858,
+    "mem_used_mb": {
+     "mean": 502.8946058091287,
+     "peak": 526.8
+    },
+    "temp_c_max": 61.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.2515592515592516,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.992307692307692,
+      "rss_mb_peak": 8.0
+     },
+     "firewall": {
+      "cpu_pct_mean": 11.525933609958507,
+      "cpu_pct_p95": 30.0,
+      "rss_mb_mean": 166.27925311203322,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.8257261410788383,
+      "cpu_pct_p95": 8.0,
+      "rss_mb_mean": 40.39875518672199,
+      "rss_mb_peak": 40.7
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.5558091286307053,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 180.0,
+     "dropped": 0.0,
+     "packets": 97328.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 2.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 665
+    },
+    "stage2_ms_median": {
+     "reencrypt": 1.909803,
+     "device_open": 1.520105,
+     "recv_to_done": 2.443726,
+     "messages": 665
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 4.006326479372043,
+     "cpu_excl_monitor_pct_p95": 9.247499999999999,
+     "mem_used_mb_mean": 115.83059307027514
+    }
+   }
+  }
+ },
+ "P5": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 482.0,
+    "min": 482.0,
+    "max": 482.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 3.043430152143845,
+     "min": 3.017634854771784,
+     "max": 3.0896265560165976,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.596666666666666,
+     "min": 8.4,
+     "max": 8.694999999999999,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 2.8826936376210237,
+     "min": 2.857417012448133,
+     "max": 2.929408713692946,
+     "n": 3
+    },
+    "p95": {
+     "mean": 8.448333333333332,
+     "min": 8.15,
+     "max": 8.6,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 942.1853388658368,
+    "min": 931.1203319502075,
+    "max": 949.3775933609959,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 501.5022130013831,
+     "min": 500.8869294605809,
+     "max": 502.0122406639004,
+     "n": 3
+    },
+    "peak": {
+     "mean": 527.9666666666667,
+     "min": 522.9,
+     "max": 531.1,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 60.86666666666667,
+    "min": 60.4,
+    "max": 61.3,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.148995148995149,
+      "min": 0.14760914760914762,
+      "max": 0.1496881496881497,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 6.524688796680498,
+      "min": 6.467219917012447,
+      "max": 6.631120331950207,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 25.666666666666668,
+      "min": 25.0,
+      "max": 26.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 167.63568464730292,
+      "min": 167.61452282157677,
+      "max": 167.64730290456433,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 169.86666666666667,
+      "min": 169.8,
+      "max": 169.9,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 2.844536652835408,
+      "min": 2.8031120331950206,
+      "max": 2.871369294605809,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 9.0,
+      "min": 9.0,
+      "max": 9.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 38.950553250345784,
+      "min": 38.944398340248966,
+      "max": 38.95414937759337,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.4,
+      "min": 39.4,
+      "max": 39.4,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.6429460580912862,
+      "min": 0.6408713692946058,
+      "max": 0.6470954356846472,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.09979253112033,
+      "min": 14.09979253112033,
+      "max": 14.09979253112033,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 110.66666666666667,
+     "min": 51.0,
+     "max": 162.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 46468.333333333336,
+     "min": 45909.0,
+     "max": 46951.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.254769666666667,
+     "min": 2.2114415000000003,
+     "max": 2.2858105,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.9257391666666666,
+     "min": 1.882744,
+     "max": 1.9645595,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.9775453333333335,
+     "min": 2.919477,
+     "max": 3.090964,
+     "n": 3
+    },
+    "messages": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 2.801403828703826,
+     "min": 2.7109201971615087,
+     "max": 2.8832303697439015,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 7.8425,
+     "min": 7.65,
+     "max": 8.082500000000001,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 116.39456968928118,
+     "min": 114.5434561408145,
+     "max": 117.68262282950548,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.017634854771784,
+     "p95": 8.694999999999999
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.857417012448133,
+     "p95": 8.594999999999999
+    },
+    "cpu_mhz_mean": 946.0580912863071,
+    "mem_used_mb": {
+     "mean": 500.8869294605809,
+     "peak": 529.9
+    },
+    "temp_c_max": 61.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14760914760914762,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.467219917012447,
+      "cpu_pct_p95": 26.0,
+      "rss_mb_mean": 167.64730290456433,
+      "rss_mb_peak": 169.9
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.859128630705394,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.95414937759337,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6408713692946058,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 119.0,
+     "dropped": 0.0,
+     "packets": 46951.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 688
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.2114415000000003,
+     "device_open": 1.882744,
+     "recv_to_done": 2.919477,
+     "messages": 688
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.7109201971615087,
+     "cpu_excl_monitor_pct_p95": 7.794999999999999,
+     "mem_used_mb_mean": 116.95763009752358
+    }
+   },
+   "94": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.0896265560165976,
+     "p95": 8.694999999999999
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.929408713692946,
+     "p95": 8.6
+    },
+    "cpu_mhz_mean": 949.3775933609959,
+    "mem_used_mb": {
+     "mean": 502.0122406639004,
+     "peak": 531.1
+    },
+    "temp_c_max": 60.9,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.1496881496881497,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.631120331950207,
+      "cpu_pct_p95": 26.0,
+      "rss_mb_mean": 167.64522821576764,
+      "rss_mb_peak": 169.9
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.871369294605809,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.953112033195026,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6408713692946058,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 162.0,
+     "dropped": 0.0,
+     "packets": 46545.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 683
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.267057,
+     "device_open": 1.929914,
+     "recv_to_done": 2.922195,
+     "messages": 683
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.8832303697439015,
+     "cpu_excl_monitor_pct_p95": 8.082500000000001,
+     "mem_used_mb_mean": 117.68262282950548
+    }
+   },
+   "95": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.0230290456431534,
+     "p95": 8.4
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.8612551867219915,
+     "p95": 8.15
+    },
+    "cpu_mhz_mean": 931.1203319502075,
+    "mem_used_mb": {
+     "mean": 501.60746887966803,
+     "peak": 522.9
+    },
+    "temp_c_max": 60.4,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.1496881496881497,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 6.475726141078838,
+      "cpu_pct_p95": 25.0,
+      "rss_mb_mean": 167.61452282157677,
+      "rss_mb_peak": 169.8
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.8031120331950206,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.944398340248966,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6470954356846472,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 51.0,
+     "dropped": 0.0,
+     "packets": 45909.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 650
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.2858105,
+     "device_open": 1.9645595,
+     "recv_to_done": 3.090964,
+     "messages": 650
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.810060919206068,
+     "cpu_excl_monitor_pct_p95": 7.65,
+     "mem_used_mb_mean": 114.5434561408145
+    }
+   }
+  }
+ },
+ "P5N": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 482.0,
+    "min": 482.0,
+    "max": 482.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 3.4876901798063624,
+     "min": 3.430082987551867,
+     "max": 3.5433609958506227,
+     "n": 3
+    },
+    "p95": {
+     "mean": 9.496666666666666,
+     "min": 9.3,
+     "max": 9.689999999999998,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 3.3298928077455052,
+     "min": 3.269865145228216,
+     "max": 3.3872925311203317,
+     "n": 3
+    },
+    "p95": {
+     "mean": 9.380833333333333,
+     "min": 9.2975,
+     "max": 9.5475,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 954.6334716459197,
+    "min": 930.7053941908714,
+    "max": 974.2738589211618,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 500.8219225449516,
+     "min": 499.9614107883817,
+     "max": 501.33734439834024,
+     "n": 3
+    },
+    "peak": {
+     "mean": 527.4333333333333,
+     "min": 525.1,
+     "max": 529.9,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 61.03333333333333,
+    "min": 60.4,
+    "max": 61.8,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.12196812196812197,
+      "min": 0.12058212058212059,
+      "max": 0.12266112266112267,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.3999306999307,
+      "min": 7.3997920997921005,
+      "max": 7.4,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 8.724412171507607,
+      "min": 8.612240663900415,
+      "max": 8.867634854771785,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 29.333333333333332,
+      "min": 29.0,
+      "max": 30.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 167.55193637621025,
+      "min": 167.49896265560167,
+      "max": 167.59709543568465,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 169.76666666666668,
+      "min": 169.7,
+      "max": 169.8,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 2.864453665283541,
+      "min": 2.8112033195020745,
+      "max": 2.900414937759336,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 9.316666666666663,
+      "min": 9.0,
+      "max": 9.949999999999989,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 38.95553250345782,
+      "min": 38.94792531120332,
+      "max": 38.96825726141079,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.4,
+      "min": 39.4,
+      "max": 39.4,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.6311894882434301,
+      "min": 0.6242738589211618,
+      "max": 0.6408713692946058,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.3333333333333333,
+      "min": 1.0,
+      "max": 2.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.099100968188104,
+      "min": 14.097510373443983,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 160.33333333333334,
+     "min": 87.0,
+     "max": 211.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 72502.33333333333,
+     "min": 72109.0,
+     "max": 72744.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 4.666666666666667,
+     "min": 0.0,
+     "max": 13.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.2329326666666667,
+     "min": 2.1791195,
+     "max": 2.2873435,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.9385303333333332,
+     "min": 1.9196054999999999,
+     "max": 1.954488,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.948082166666667,
+     "min": 2.9252835,
+     "max": 2.963361,
+     "n": 3
+    },
+    "messages": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 3.248602998828307,
+     "min": 3.2186708777122925,
+     "max": 3.2863424029389225,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 8.775,
+     "min": 8.497499999999999,
+     "max": 9.0475,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 115.71427923284965,
+     "min": 114.2733316594867,
+     "max": 116.83739461373784,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.5433609958506227,
+     "p95": 9.3
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.3872925311203317,
+     "p95": 9.2975
+    },
+    "cpu_mhz_mean": 974.2738589211618,
+    "mem_used_mb": {
+     "mean": 499.9614107883817,
+     "peak": 529.9
+    },
+    "temp_c_max": 61.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12058212058212059,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.3997920997921005,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 8.693360995850622,
+      "cpu_pct_p95": 29.0,
+      "rss_mb_mean": 167.5597510373444,
+      "rss_mb_peak": 169.8
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.8817427385892116,
+      "cpu_pct_p95": 9.949999999999989,
+      "rss_mb_mean": 38.96825726141079,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6242738589211618,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.09979253112033,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 87.0,
+     "dropped": 0.0,
+     "packets": 72744.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 13.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 692
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.1791195,
+     "device_open": 1.9196054999999999,
+     "recv_to_done": 2.9252835,
+     "messages": 692
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.2407957158337073,
+     "cpu_excl_monitor_pct_p95": 8.497499999999999,
+     "mem_used_mb_mean": 116.03211142532439
+    }
+   },
+   "94": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.4896265560165975,
+     "p95": 9.5
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.332520746887967,
+     "p95": 9.2975
+    },
+    "cpu_mhz_mean": 958.9211618257261,
+    "mem_used_mb": {
+     "mean": 501.16701244813277,
+     "peak": 527.3
+    },
+    "temp_c_max": 60.9,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12266112266112267,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 8.867634854771785,
+      "cpu_pct_p95": 30.0,
+      "rss_mb_mean": 167.49896265560167,
+      "rss_mb_peak": 169.7
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.900414937759336,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.950414937759334,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6284232365145228,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 211.0,
+     "dropped": 0.0,
+     "packets": 72654.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 0.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 686
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.2873435,
+     "device_open": 1.9414975,
+     "recv_to_done": 2.963361,
+     "messages": 686
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.2863424029389225,
+     "cpu_excl_monitor_pct_p95": 8.780000000000001,
+     "mem_used_mb_mean": 116.83739461373784
+    }
+   },
+   "95": {
+    "samples": 482,
+    "cpu_total_pct": {
+     "mean": 3.430082987551867,
+     "p95": 9.689999999999998
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 3.269865145228216,
+     "p95": 9.5475
+    },
+    "cpu_mhz_mean": 930.7053941908714,
+    "mem_used_mb": {
+     "mean": 501.33734439834024,
+     "peak": 525.1
+    },
+    "temp_c_max": 60.4,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.12266112266112267,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 8.612240663900415,
+      "cpu_pct_p95": 29.0,
+      "rss_mb_mean": 167.59709543568465,
+      "rss_mb_peak": 169.8
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.8112033195020745,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.94792531120332,
+      "rss_mb_peak": 39.4
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6408713692946058,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.097510373443983,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 183.0,
+     "dropped": 0.0,
+     "packets": 72109.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 655
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.232335,
+     "device_open": 1.954488,
+     "recv_to_done": 2.955602,
+     "messages": 655
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 3.2186708777122925,
+     "cpu_excl_monitor_pct_p95": 9.0475,
+     "mem_used_mb_mean": 114.2733316594867
+    }
+   }
+  }
+ },
+ "G0": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 882.0,
+    "min": 882.0,
+    "max": 882.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 2.1888510959939533,
+     "min": 2.0839002267573696,
+     "max": 2.2794784580498866,
+     "n": 3
+    },
+    "p95": {
+     "mean": 5.698333333333331,
+     "min": 5.494999999999993,
+     "max": 5.8,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 2.013142479213908,
+     "min": 1.9084750566893425,
+     "max": 2.1017857142857146,
+     "n": 3
+    },
+    "p95": {
+     "mean": 5.514999999999998,
+     "min": 5.25,
+     "max": 5.747499999999997,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 795.2003023431595,
+    "min": 772.1088435374149,
+    "max": 824.0362811791383,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 517.135260770975,
+     "min": 515.7899092970522,
+     "max": 519.7324263038548,
+     "n": 3
+    },
+    "peak": {
+     "mean": 544.8333333333334,
+     "min": 540.6,
+     "max": 547.3,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 63.46666666666666,
+    "min": 63.3,
+    "max": 63.8,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.14982973893303064,
+      "min": 0.14982973893303064,
+      "max": 0.14982973893303064,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.512334468407114,
+      "min": 7.399886492622021,
+      "max": 7.737116912599318,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.633333333333333,
+      "min": 7.4,
+      "max": 8.1,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 3.338586545729403,
+      "min": 3.1987528344671206,
+      "max": 3.441383219954649,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 9.666666666666666,
+      "min": 9.0,
+      "max": 10.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 166.2807634164777,
+      "min": 166.2702947845805,
+      "max": 166.30068027210885,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 166.33333333333334,
+      "min": 166.3,
+      "max": 166.4,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 3.013227513227513,
+      "min": 2.7222222222222223,
+      "max": 3.193877551020408,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 9.666666666666666,
+      "min": 9.0,
+      "max": 10.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.07278911564626,
+      "min": 38.97278911564626,
+      "max": 39.136167800453514,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.56666666666667,
+      "min": 39.5,
+      "max": 39.6,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.7028344671201814,
+      "min": 0.696031746031746,
+      "max": 0.7107709750566893,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.9833333333333105,
+      "min": 1.9499999999999318,
+      "max": 2.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.099924414210129,
+      "min": 14.099886621315193,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 11.0,
+     "min": 10.0,
+     "max": 12.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 30418.333333333332,
+     "min": 29640.0,
+     "max": 30860.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 0.6666666666666666,
+     "min": 0.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 1209.0,
+     "min": 1100.0,
+     "max": 1266.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.4140646666666665,
+     "min": 2.3890365,
+     "max": 2.460292,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 1.9796615,
+     "min": 1.9237945,
+     "max": 2.008837,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.6668186666666664,
+     "min": 2.642042,
+     "max": 2.716177,
+     "n": 3
+    },
+    "messages": {
+     "mean": 1209.0,
+     "min": 1100.0,
+     "max": 1266.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 1.9318526702967105,
+     "min": 1.8572807891734189,
+     "max": 1.9829883227176222,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 4.909166666666665,
+     "min": 4.747499999999997,
+     "max": 5.229999999999999,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 132.0276174588731,
+     "min": 131.55382887762318,
+     "max": 132.6684135650013,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.2794784580498866,
+     "p95": 5.8
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.1017857142857146,
+     "p95": 5.547499999999997
+    },
+    "cpu_mhz_mean": 772.1088435374149,
+    "mem_used_mb": {
+     "mean": 515.7899092970522,
+     "peak": 547.3
+    },
+    "temp_c_max": 63.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14982973893303064,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.399886492622021,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.441383219954649,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 166.2702947845805,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.193877551020408,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.109410430839006,
+      "rss_mb_peak": 39.6
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.7107709750566893,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 10.0,
+     "dropped": 0.0,
+     "packets": 30860.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 0.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1261
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.460292,
+     "device_open": 2.008837,
+     "recv_to_done": 2.716177,
+     "messages": 1261
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 1.9552888989990904,
+     "cpu_excl_monitor_pct_p95": 4.747499999999997,
+     "mem_used_mb_mean": 131.86060993399485
+    }
+   },
+   "94": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.2031746031746033,
+     "p95": 5.8
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.029166666666667,
+     "p95": 5.747499999999997
+    },
+    "cpu_mhz_mean": 824.0362811791383,
+    "mem_used_mb": {
+     "mean": 515.8834467120181,
+     "peak": 540.6
+    },
+    "temp_c_max": 63.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14982973893303064,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.37562358276644,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 166.27131519274377,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.123582766439909,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.136167800453514,
+      "rss_mb_peak": 39.6
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.696031746031746,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.099886621315193,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 12.0,
+     "dropped": 0.0,
+     "packets": 30755.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1266
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.3928655,
+     "device_open": 2.006353,
+     "recv_to_done": 2.642042,
+     "messages": 1266
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 1.9829883227176222,
+     "cpu_excl_monitor_pct_p95": 5.229999999999999,
+     "mem_used_mb_mean": 131.55382887762318
+    }
+   },
+   "95": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.0839002267573696,
+     "p95": 5.494999999999993
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 1.9084750566893425,
+     "p95": 5.25
+    },
+    "cpu_mhz_mean": 789.4557823129252,
+    "mem_used_mb": {
+     "mean": 519.7324263038548,
+     "peak": 546.6
+    },
+    "temp_c_max": 63.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14982973893303064,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.737116912599318,
+      "rss_mb_peak": 8.1
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.1987528344671206,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 166.30068027210885,
+      "rss_mb_peak": 166.4
+     },
+     "gateway": {
+      "cpu_pct_mean": 2.7222222222222223,
+      "cpu_pct_p95": 9.0,
+      "rss_mb_mean": 38.97278911564626,
+      "rss_mb_peak": 39.5
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.7017006802721089,
+      "cpu_pct_p95": 1.9499999999999318,
+      "rss_mb_mean": 14.099886621315193,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 11.0,
+     "dropped": 0.0,
+     "packets": 29640.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1100
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.3890365,
+     "device_open": 1.9237945,
+     "recv_to_done": 2.6422369999999997,
+     "messages": 1100
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 1.8572807891734189,
+     "cpu_excl_monitor_pct_p95": 4.75,
+     "mem_used_mb_mean": 132.6684135650013
+    }
+   }
+  }
+ },
+ "G3": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "stats": {
+   "samples": {
+    "mean": 882.0,
+    "min": 882.0,
+    "max": 882.0,
+    "n": 3
+   },
+   "cpu_total_pct": {
+    "mean": {
+     "mean": 2.249092970521542,
+     "min": 2.2270975056689344,
+     "max": 2.2851473922902494,
+     "n": 3
+    },
+    "p95": {
+     "mean": 6.131666666666664,
+     "min": 6.0,
+     "max": 6.2,
+     "n": 3
+    }
+   },
+   "cpu_excl_monitor_pct": {
+    "mean": {
+     "mean": 2.0710317460317462,
+     "min": 2.052551020408163,
+     "max": 2.1077380952380955,
+     "n": 3
+    },
+    "p95": {
+     "mean": 5.9808333333333294,
+     "min": 5.944999999999993,
+     "max": 6.05,
+     "n": 3
+    }
+   },
+   "cpu_mhz_mean": {
+    "mean": 785.9410430839002,
+    "min": 765.9863945578231,
+    "max": 813.8321995464853,
+    "n": 3
+   },
+   "mem_used_mb": {
+    "mean": {
+     "mean": 516.4742630385488,
+     "min": 515.1574829931973,
+     "max": 517.3936507936509,
+     "n": 3
+    },
+    "peak": {
+     "mean": 547.2666666666667,
+     "min": 542.7,
+     "max": 549.8,
+     "n": 3
+    }
+   },
+   "temp_c_max": {
+    "mean": 63.46666666666666,
+    "min": 62.8,
+    "max": 64.3,
+    "n": 3
+   },
+   "throttled_during": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "throttle_event_new_since_boot": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "procs": {
+    "mosquitto": {
+     "cpu_pct_mean": {
+      "mean": 0.15096481271282633,
+      "min": 0.14982973893303064,
+      "max": 0.1532349602724177,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 7.3999621642073405,
+      "min": 7.399886492622021,
+      "max": 7.4,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 7.400000000000001,
+      "min": 7.4,
+      "max": 7.4,
+      "n": 3
+     }
+    },
+    "firewall": {
+     "cpu_pct_mean": {
+      "mean": 3.421164021164021,
+      "min": 3.3674603174603175,
+      "max": 3.457142857142857,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 10.0,
+      "min": 10.0,
+      "max": 10.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 166.29531368102798,
+      "min": 166.268253968254,
+      "max": 166.34807256235828,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 166.33333333333334,
+      "min": 166.3,
+      "max": 166.4,
+      "n": 3
+     }
+    },
+    "gateway": {
+     "cpu_pct_mean": {
+      "mean": 3.178798185941043,
+      "min": 3.1259637188208615,
+      "max": 3.2120181405895694,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 10.666666666666666,
+      "min": 10.0,
+      "max": 11.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 39.111035525321235,
+      "min": 39.100793650793655,
+      "max": 39.12267573696145,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 39.6,
+      "min": 39.6,
+      "max": 39.6,
+      "n": 3
+     }
+    },
+    "monitor": {
+     "cpu_pct_mean": {
+      "mean": 0.7122448979591836,
+      "min": 0.6981859410430838,
+      "max": 0.7289115646258503,
+      "n": 3
+     },
+     "cpu_pct_p95": {
+      "mean": 1.6666666666666667,
+      "min": 1.0,
+      "max": 2.0,
+      "n": 3
+     },
+     "rss_mb_mean": {
+      "mean": 14.09973544973545,
+      "min": 14.099319727891157,
+      "max": 14.1,
+      "n": 3
+     },
+     "rss_mb_peak": {
+      "mean": 14.1,
+      "min": 14.1,
+      "max": 14.1,
+      "n": 3
+     }
+    }
+   },
+   "nfqueue": {
+    "backlog_peak_sampled": {
+     "mean": 14.333333333333334,
+     "min": 10.0,
+     "max": 18.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "packets": {
+     "mean": 30905.666666666668,
+     "min": 30525.0,
+     "max": 31518.0,
+     "n": 3
+    }
+   },
+   "uplink": {
+    "queue_peak_sampled": {
+     "mean": 1.6666666666666667,
+     "min": 1.0,
+     "max": 2.0,
+     "n": 3
+    },
+    "dropped": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "submitted": {
+     "mean": 1276.0,
+     "min": 1256.0,
+     "max": 1314.0,
+     "n": 3
+    }
+   },
+   "stage2_ms_median": {
+    "reencrypt": {
+     "mean": 2.426941166666667,
+     "min": 2.386832,
+     "max": 2.4726615,
+     "n": 3
+    },
+    "device_open": {
+     "mean": 2.0062083333333334,
+     "min": 1.998987,
+     "max": 2.0150345,
+     "n": 3
+    },
+    "recv_to_done": {
+     "mean": 2.678256166666667,
+     "min": 2.63069,
+     "max": 2.7375675,
+     "n": 3
+    },
+    "messages": {
+     "mean": 1276.0,
+     "min": 1256.0,
+     "max": 1314.0,
+     "n": 3
+    }
+   },
+   "above_idle": {
+    "cpu_excl_monitor_pct_mean": {
+     "mean": 1.9897419371145488,
+     "min": 1.9612412799514714,
+     "max": 2.006627778499935,
+     "n": 3
+    },
+    "cpu_excl_monitor_pct_p95": {
+     "mean": 5.374999999999997,
+     "min": 5.144999999999993,
+     "max": 5.55,
+     "n": 3
+    },
+    "mem_used_mb_mean": {
+     "mean": 131.36661972644683,
+     "min": 130.32963805479733,
+     "max": 132.54203749440325,
+     "n": 3
+    }
+   }
+  },
+  "per_rep": {
+   "93": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.2851473922902494,
+     "p95": 6.194999999999993
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.1077380952380955,
+     "p95": 5.944999999999993
+    },
+    "cpu_mhz_mean": 778.0045351473923,
+    "mem_used_mb": {
+     "mean": 515.1574829931973,
+     "peak": 549.8
+    },
+    "temp_c_max": 64.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14982973893303064,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.3674603174603175,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 166.268253968254,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.1259637188208615,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 39.109637188208616,
+      "rss_mb_peak": 39.6
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.7096371882086168,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 14.099319727891157,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 15.0,
+     "dropped": 0.0,
+     "packets": 30525.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 2.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1256
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.42133,
+     "device_open": 1.998987,
+     "recv_to_done": 2.666511,
+     "messages": 1256
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 1.9612412799514714,
+     "cpu_excl_monitor_pct_p95": 5.144999999999993,
+     "mem_used_mb_mean": 131.22818363013994
+    }
+   },
+   "94": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.2350340136054423,
+     "p95": 6.0
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.0528061224489798,
+     "p95": 5.947499999999997
+    },
+    "cpu_mhz_mean": 765.9863945578231,
+    "mem_used_mb": {
+     "mean": 516.8716553287982,
+     "peak": 542.7
+    },
+    "temp_c_max": 63.3,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.1532349602724177,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.4,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.457142857142857,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 166.34807256235828,
+      "rss_mb_peak": 166.4
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.1984126984126986,
+      "cpu_pct_p95": 11.0,
+      "rss_mb_mean": 39.100793650793655,
+      "rss_mb_peak": 39.6
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.7289115646258503,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.099886621315193,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 10.0,
+     "dropped": 0.0,
+     "packets": 30674.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 2.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1258
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.4726615,
+     "device_open": 2.0046035,
+     "recv_to_done": 2.7375675,
+     "messages": 1258
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.006627778499935,
+     "cpu_excl_monitor_pct_p95": 5.429999999999999,
+     "mem_used_mb_mean": 132.54203749440325
+    }
+   },
+   "95": {
+    "samples": 882,
+    "cpu_total_pct": {
+     "mean": 2.2270975056689344,
+     "p95": 6.2
+    },
+    "cpu_excl_monitor_pct": {
+     "mean": 2.052551020408163,
+     "p95": 6.05
+    },
+    "cpu_mhz_mean": 813.8321995464853,
+    "mem_used_mb": {
+     "mean": 517.3936507936509,
+     "peak": 549.3
+    },
+    "temp_c_max": 62.8,
+    "throttled_during": false,
+    "throttle_event_new_since_boot": false,
+    "procs": {
+     "mosquitto": {
+      "cpu_pct_mean": 0.14982973893303064,
+      "cpu_pct_p95": 1.0,
+      "rss_mb_mean": 7.399886492622021,
+      "rss_mb_peak": 7.4
+     },
+     "firewall": {
+      "cpu_pct_mean": 3.4388888888888887,
+      "cpu_pct_p95": 10.0,
+      "rss_mb_mean": 166.26961451247166,
+      "rss_mb_peak": 166.3
+     },
+     "gateway": {
+      "cpu_pct_mean": 3.2120181405895694,
+      "cpu_pct_p95": 11.0,
+      "rss_mb_mean": 39.12267573696145,
+      "rss_mb_peak": 39.6
+     },
+     "monitor": {
+      "cpu_pct_mean": 0.6981859410430838,
+      "cpu_pct_p95": 2.0,
+      "rss_mb_mean": 14.1,
+      "rss_mb_peak": 14.1
+     }
+    },
+    "nfqueue": {
+     "backlog_peak_sampled": 18.0,
+     "dropped": 0.0,
+     "packets": 31518.0
+    },
+    "uplink": {
+     "queue_peak_sampled": 1.0,
+     "dropped": 0,
+     "failed": 0,
+     "submitted": 1314
+    },
+    "stage2_ms_median": {
+     "reencrypt": 2.386832,
+     "device_open": 2.0150345,
+     "recv_to_done": 2.63069,
+     "messages": 1314
+    },
+    "above_idle": {
+     "cpu_excl_monitor_pct_mean": 2.0013567528922396,
+     "cpu_excl_monitor_pct_p95": 5.55,
+     "mem_used_mb_mean": 130.32963805479733
+    }
+   }
+  }
+ }
+}

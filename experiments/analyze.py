@@ -154,6 +154,31 @@ def _iptables_drops(gw_dir: Path) -> list[tuple[str, int, int]]:
     return drops
 
 
+_PROTO_NUM = {"tcp": 6, "udp": 17}
+
+
+def _iptables_drops_by_proto(gw_dir: Path) -> list[tuple[str, int, int, int]]:
+    """(source ip, source port, protocol number, packets) for every project DROP rule.
+
+    Same rules as _iptables_drops, but keeps the rule's protocol so a UDP block is
+    matched to its UDP connection (column 4 of `iptables -L -v -n` is the protocol).
+    """
+    path = gw_dir / "iptables_counters.txt"
+    if not path.exists():
+        return []
+    drops = []
+    for line in path.read_text().splitlines():
+        tokens = line.split()
+        if len(tokens) < 9 or tokens[2] != "DROP" or "pi_sim_ips_block" not in line:
+            continue
+        proto = _PROTO_NUM.get(tokens[3])
+        ips = [t for t in tokens[4:] if IPV4.match(t)]
+        spt = SPT.search(line)
+        if proto and ips and spt and tokens[0].isdigit():
+            drops.append((ips[0].split("/")[0], int(spt.group(1)), proto, int(tokens[0])))
+    return drops
+
+
 def analyze_session(session: str) -> dict | None:
     gw_dir, cl_dir = RESULTS / "gateway" / session, RESULTS / "client" / session
     if not (gw_dir / "meta.json").exists() or not (cl_dir / "meta.json").exists():
