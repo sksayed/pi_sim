@@ -1,8 +1,5 @@
 {
-  "pi2-steady": 8517,
-  "pi2-mixed": 7940,
-  "pi2-burst": 8623,
-  "pi1-burst": 28359,
-  "pi1-steady": 28458,
-  "pi1-mixed": 26419
+  "pi1-steady": 32852,
+  "pi1-mixed": 30859,
+  "pi1-burst": 32947
 }

@@ -30,9 +30,10 @@ from analyze import RESULTS, _read_csv
 from review_extras import Session
 
 STEADY = "pi1-steady"
+STEADY_INTERVAL_S = 2.0     # benign_steady_client default PUBLISH_INTERVAL (client_runner does not set it)
 
 
-def reconnection(s: Session, esc_drop: dict) -> dict:
+def reconnection(s: Session, esc_drop: dict, escalated: list) -> dict:
     """What happened to the steady publisher's planned reconnection (gateway clock)."""
     cmeta = json.loads((s.cl / "meta.json").read_text())
     off = float(cmeta.get("clock_offset_s", 0.0))
@@ -53,15 +54,25 @@ def reconnection(s: Session, esc_drop: dict) -> dict:
     after = [r for r in sends if int(r["ts_unix_ns"]) / 1e9 + off >= t_disc]
     last_seq_before = max((int(r["seq"]) for r in sends if int(r["ts_unix_ns"]) / 1e9 + off < t_disc), default=-1)
     accepted_after = sum(1 for r in p5.uploads(s.gw) if r.get("device_id") == STEADY and r.get("ok")
-                         and not r.get("duplicate") and int(r.get("seq", -1)) > last_seq_before)
-    end = s.gmeta.get("stop_wall_ns", 0) / 1e9
+                         and not r.get("duplicate") and r.get("seq") is not None and int(r["seq"]) > last_seq_before)
+    # Pi A stops its benign clients DRAIN_S before its stop_wall_ns (gateway clock: + offset).
+    # While attempts fail, each loop takes the 5 s connect timeout plus the 2 s interval, so
+    # publish counts depend on the retry rhythm; the outage is the readings accepted against
+    # those expected at one per 2 s, the first at the disconnect.
+    stop = cmeta.get("stop_wall_ns")
+    end = stop / 1e9 - plan.DRAIN_S + off if stop else None
+    left = (end - t_disc) if end else None
+    t_esc = min((ts for e_ip, ts in escalated if e_ip == ip), default=None)
     return {"disconnect_after_s": round(t_disc - start, 1), "attempts": len(tries),
+            "address_escalated_before_disconnect": t_esc is not None and t_esc < t_disc,
             "reconnected": bool(ok), "reconnect_after_s": round(ok[0] - t_disc, 2) if ok else None,
             "attempts_refused_by_escalation": len(refused), "attempts_blocked": len(blocked),
+            "attempts_failed_other": len(tries) - len(refused) - (1 if ok else 0),
             "publishes_after_disconnect": len(after),
             "publishes_failed_after_disconnect": sum(1 for r in after if r.get("rc") != "0"),
             "readings_accepted_after_disconnect": accepted_after,
-            "session_left_after_disconnect_s": round(end - t_disc, 1) if end else None}
+            "readings_expected_after_disconnect": int(left // STEADY_INTERVAL_S) + 1 if left else None,
+            "client_time_left_after_disconnect_s": round(left, 1) if left else None}
 
 
 def run_stats(run: str, reps) -> dict:
@@ -70,10 +81,15 @@ def run_stats(run: str, reps) -> dict:
         s = Session(gw.name)
         r = p5.enforcement_session(s)
         if plan.RUNS[run].get("reconnect_at_s"):
-            r["reconnection"] = reconnection(s, p5.escalation_events(s)[0])
+            r["reconnection"] = reconnection(s, *p5.escalation_events(s))
         per[rep] = r
     flat = [{k: v for k, v in r.items() if k not in ("escalations", "reconnection")} for r in per.values()]
-    return {"reps": sorted(per), "per_rep": per, "stats": p5.agg(flat)}
+    out = {"reps": sorted(per), "per_rep": per, "stats": p5.agg(flat)}
+    rc = [r["reconnection"] for r in per.values() if r.get("reconnection", {}).get("attempts")]
+    if rc:
+        out["reconnection_stats"] = p5.agg([{k: (float(v) if isinstance(v, bool) else v)
+                                             for k, v in r.items()} for r in rc])
+    return out
 
 
 def compare(out: dict, base: str, other: str) -> dict:
@@ -95,6 +111,8 @@ def main() -> int:
     out = {run: run_stats(run, args.reps) for run in plan.PHASE5Q_RUNS}
     for run in ("P2", "P3", "P4", "P5", "P5N"):
         out[run] = run_stats(run, args.ref_reps)
+    # Only Q5/Q5N vs X5 lie within one block; every comparison with a P run sets reps
+    # 93-95 against 96-98 (other day, other network) and is descriptive.
     out["comparisons"] = {
         "X3_vs_P2 (per-connection vs IDS)": compare(out, "P2", "X3"),
         "X5_vs_P4 (per-connection vs IDS)": compare(out, "P4", "X5"),

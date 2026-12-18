@@ -1,0 +1,4666 @@
+{
+ "X3": {
+  "reps": [
+   96,
+   97,
+   98
+  ],
+  "per_rep": {
+   "96": {
+    "attack_conns": 407,
+    "attack_conns_blocked": 311,
+    "attack_pkts_admitted": 2642,
+    "attack_pkts_admitted_excl_udp_floods": 2402,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 40,
+     "slowloris": 25,
+     "connect_flood": 402,
+     "connect_flood_ddos": 1774,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1256,
+     "benign_sent": 1256,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1256,
+     "cloud_accepted": 1256,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "97": {
+    "attack_conns": 414,
+    "attack_conns_blocked": 324,
+    "attack_pkts_admitted": 2671,
+    "attack_pkts_admitted_excl_udp_floods": 2431,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 397,
+     "connect_flood_ddos": 1810,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1252,
+     "benign_sent": 1252,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1252,
+     "cloud_accepted": 1252,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "98": {
+    "attack_conns": 422,
+    "attack_conns_blocked": 322,
+    "attack_pkts_admitted": 2707,
+    "attack_pkts_admitted_excl_udp_floods": 2467,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 395,
+     "connect_flood_ddos": 1848,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1255,
+     "benign_sent": 1255,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1255,
+     "cloud_accepted": 1255,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 414.3333333333333,
+    "min": 407.0,
+    "max": 422.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 319.0,
+    "min": 311.0,
+    "max": 324.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 2673.3333333333335,
+    "min": 2642.0,
+    "max": 2707.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 2433.3333333333335,
+    "min": 2402.0,
+    "max": 2467.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 38.666666666666664,
+     "min": 38.0,
+     "max": 40.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 398.0,
+     "min": 395.0,
+     "max": 402.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1810.6666666666667,
+     "min": 1774.0,
+     "max": 1848.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 40.0,
+     "min": 40.0,
+     "max": 40.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 200.0,
+     "min": 200.0,
+     "max": 200.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 1254.3333333333333,
+     "min": 1252.0,
+     "max": 1256.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 1254.3333333333333,
+     "min": 1252.0,
+     "max": 1256.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 1254.3333333333333,
+     "min": 1252.0,
+     "max": 1256.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 1254.3333333333333,
+     "min": 1252.0,
+     "max": 1256.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "X5": {
+  "reps": [
+   96,
+   97,
+   98
+  ],
+  "per_rep": {
+   "96": {
+    "attack_conns": 423,
+    "attack_conns_blocked": 326,
+    "attack_pkts_admitted": 2773,
+    "attack_pkts_admitted_excl_udp_floods": 2533,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 40,
+     "slowloris": 25,
+     "connect_flood": 403,
+     "connect_flood_ddos": 1904,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 673,
+     "benign_sent": 673,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 673,
+     "cloud_accepted": 673,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "97": {
+    "attack_conns": 412,
+    "attack_conns_blocked": 326,
+    "attack_pkts_admitted": 2674,
+    "attack_pkts_admitted_excl_udp_floods": 2434,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 45,
+     "slowloris": 25,
+     "connect_flood": 396,
+     "connect_flood_ddos": 1807,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 694,
+     "benign_sent": 694,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 694,
+     "cloud_accepted": 694,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "98": {
+    "attack_conns": 420,
+    "attack_conns_blocked": 332,
+    "attack_pkts_admitted": 2655,
+    "attack_pkts_admitted_excl_udp_floods": 2415,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 46,
+     "slowloris": 25,
+     "connect_flood": 401,
+     "connect_flood_ddos": 1782,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 40,
+     "udp_flood_ddos": 200,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 659,
+     "benign_sent": 659,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 659,
+     "cloud_accepted": 659,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 418.3333333333333,
+    "min": 412.0,
+    "max": 423.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 328.0,
+    "min": 326.0,
+    "max": 332.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 2700.6666666666665,
+    "min": 2655.0,
+    "max": 2773.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 2460.6666666666665,
+    "min": 2415.0,
+    "max": 2533.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 43.666666666666664,
+     "min": 40.0,
+     "max": 46.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 400.0,
+     "min": 396.0,
+     "max": 403.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1831.0,
+     "min": 1782.0,
+     "max": 1904.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 40.0,
+     "min": 40.0,
+     "max": 40.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 200.0,
+     "min": 200.0,
+     "max": 200.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 675.3333333333334,
+     "min": 659.0,
+     "max": 694.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 675.3333333333334,
+     "min": 659.0,
+     "max": 694.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 675.3333333333334,
+     "min": 659.0,
+     "max": 694.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 675.3333333333334,
+     "min": 659.0,
+     "max": 694.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "Q5": {
+  "reps": [
+   96,
+   97,
+   98
+  ],
+  "per_rep": {
+   "96": {
+    "attack_conns": 385,
+    "attack_conns_blocked": 274,
+    "attack_pkts_admitted": 2308,
+    "attack_pkts_admitted_excl_udp_floods": 2108,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 97,
+     "connect_flood_ddos": 1911,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 71,
+    "attack_pkts_dropped_by_escalation": 28434,
+    "benign_conns": {
+     "conns": 5,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.252.75.20",
+      "role": "attack-only address",
+      "after_s": 94.7
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 71,
+      "packets": 28434
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 668,
+     "benign_sent": 668,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 668,
+     "cloud_accepted": 668,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    },
+    "reconnection": {
+     "disconnect_after_s": 281.9,
+     "attempts": 1,
+     "address_escalated_before_disconnect": false,
+     "reconnected": true,
+     "reconnect_after_s": 0.05,
+     "attempts_refused_by_escalation": 0,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 93,
+     "publishes_failed_after_disconnect": 0,
+     "readings_accepted_after_disconnect": 93,
+     "readings_expected_after_disconnect": 93,
+     "client_time_left_after_disconnect_s": 185.3
+    }
+   },
+   "97": {
+    "attack_conns": 375,
+    "attack_conns_blocked": 270,
+    "attack_pkts_admitted": 2168,
+    "attack_pkts_admitted_excl_udp_floods": 1968,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 51,
+     "slowloris": 25,
+     "connect_flood": 73,
+     "connect_flood_ddos": 1782,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 72,
+    "attack_pkts_dropped_by_escalation": 28435,
+    "benign_conns": {
+     "conns": 5,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.252.75.20",
+      "role": "attack-only address",
+      "after_s": 92.6
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 72,
+      "packets": 28435
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 701,
+     "benign_sent": 701,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 701,
+     "cloud_accepted": 701,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    },
+    "reconnection": {
+     "disconnect_after_s": 281.8,
+     "attempts": 1,
+     "address_escalated_before_disconnect": false,
+     "reconnected": true,
+     "reconnect_after_s": 0.05,
+     "attempts_refused_by_escalation": 0,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 93,
+     "publishes_failed_after_disconnect": 0,
+     "readings_accepted_after_disconnect": 93,
+     "readings_expected_after_disconnect": 93,
+     "client_time_left_after_disconnect_s": 185.4
+    }
+   },
+   "98": {
+    "attack_conns": 377,
+    "attack_conns_blocked": 277,
+    "attack_pkts_admitted": 2126,
+    "attack_pkts_admitted_excl_udp_floods": 1926,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 36,
+     "slowloris": 25,
+     "connect_flood": 81,
+     "connect_flood_ddos": 1747,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 72,
+    "attack_pkts_dropped_by_escalation": 28460,
+    "benign_conns": {
+     "conns": 5,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.252.75.20",
+      "role": "attack-only address",
+      "after_s": 92.9
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 72,
+      "packets": 28460
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 712,
+     "benign_sent": 712,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 712,
+     "cloud_accepted": 712,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    },
+    "reconnection": {
+     "disconnect_after_s": 281.9,
+     "attempts": 1,
+     "address_escalated_before_disconnect": false,
+     "reconnected": true,
+     "reconnect_after_s": 0.04,
+     "attempts_refused_by_escalation": 0,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 93,
+     "publishes_failed_after_disconnect": 0,
+     "readings_accepted_after_disconnect": 93,
+     "readings_expected_after_disconnect": 93,
+     "client_time_left_after_disconnect_s": 185.3
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 379.0,
+    "min": 375.0,
+    "max": 385.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 273.6666666666667,
+    "min": 270.0,
+    "max": 277.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 2200.6666666666665,
+    "min": 2126.0,
+    "max": 2308.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 2000.6666666666667,
+    "min": 1926.0,
+    "max": 2108.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 41.666666666666664,
+     "min": 36.0,
+     "max": 51.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 83.66666666666667,
+     "min": 73.0,
+     "max": 97.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1813.3333333333333,
+     "min": 1747.0,
+     "max": 1911.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 200.0,
+     "min": 200.0,
+     "max": 200.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 71.66666666666667,
+    "min": 71.0,
+    "max": 72.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 28443.0,
+    "min": 28434.0,
+    "max": 28460.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 5.0,
+     "min": 5.0,
+     "max": 5.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 71.66666666666667,
+      "min": 71.0,
+      "max": 72.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 28443.0,
+      "min": 28434.0,
+      "max": 28460.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 693.6666666666666,
+     "min": 668.0,
+     "max": 712.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 693.6666666666666,
+     "min": 668.0,
+     "max": 712.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 693.6666666666666,
+     "min": 668.0,
+     "max": 712.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 693.6666666666666,
+     "min": 668.0,
+     "max": 712.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  },
+  "reconnection_stats": {
+   "disconnect_after_s": {
+    "mean": 281.8666666666666,
+    "min": 281.8,
+    "max": 281.9,
+    "n": 3
+   },
+   "attempts": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "address_escalated_before_disconnect": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "reconnected": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "reconnect_after_s": {
+    "mean": 0.04666666666666667,
+    "min": 0.04,
+    "max": 0.05,
+    "n": 3
+   },
+   "attempts_refused_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attempts_blocked": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attempts_failed_other": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "publishes_after_disconnect": {
+    "mean": 93.0,
+    "min": 93.0,
+    "max": 93.0,
+    "n": 3
+   },
+   "publishes_failed_after_disconnect": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "readings_accepted_after_disconnect": {
+    "mean": 93.0,
+    "min": 93.0,
+    "max": 93.0,
+    "n": 3
+   },
+   "readings_expected_after_disconnect": {
+    "mean": 93.0,
+    "min": 93.0,
+    "max": 93.0,
+    "n": 3
+   },
+   "client_time_left_after_disconnect_s": {
+    "mean": 185.33333333333334,
+    "min": 185.3,
+    "max": 185.4,
+    "n": 3
+   }
+  }
+ },
+ "Q5N": {
+  "reps": [
+   96,
+   97,
+   98
+  ],
+  "per_rep": {
+   "96": {
+    "attack_conns": 164,
+    "attack_conns_blocked": 20,
+    "attack_pkts_admitted": 218,
+    "attack_pkts_admitted_excl_udp_floods": 218,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 96,
+     "connect_flood_ddos": 28,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58247,
+    "benign_conns": {
+     "conns": 31,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 27
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.252.75.20",
+      "role": "attack-only address",
+      "after_s": 94.9
+     },
+     {
+      "ip": "10.252.75.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 182.6
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58247
+     },
+     "benign": {
+      "conns": 27,
+      "packets": 133
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 605,
+     "benign_sent": 579,
+     "benign_publish_failed": 26,
+     "benign_publish_failed_share": 0.04297520661157025,
+     "stage2_processed": 579,
+     "cloud_accepted": 579,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 0.9570247933884297
+    },
+    "reconnection": {
+     "disconnect_after_s": 281.9,
+     "attempts": 27,
+     "address_escalated_before_disconnect": true,
+     "reconnected": false,
+     "reconnect_after_s": null,
+     "attempts_refused_by_escalation": 27,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 26,
+     "publishes_failed_after_disconnect": 26,
+     "readings_accepted_after_disconnect": 0,
+     "readings_expected_after_disconnect": 93,
+     "client_time_left_after_disconnect_s": 185.4
+    }
+   },
+   "97": {
+    "attack_conns": 167,
+    "attack_conns_blocked": 22,
+    "attack_pkts_admitted": 229,
+    "attack_pkts_admitted_excl_udp_floods": 229,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 74,
+     "connect_flood_ddos": 61,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 139,
+    "attack_pkts_dropped_by_escalation": 58262,
+    "benign_conns": {
+     "conns": 31,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 27
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.252.75.20",
+      "role": "attack-only address",
+      "after_s": 91.8
+     },
+     {
+      "ip": "10.252.75.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 183.5
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 139,
+      "packets": 58262
+     },
+     "benign": {
+      "conns": 27,
+      "packets": 133
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 609,
+     "benign_sent": 583,
+     "benign_publish_failed": 26,
+     "benign_publish_failed_share": 0.042692939244663386,
+     "stage2_processed": 583,
+     "cloud_accepted": 583,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 0.9573070607553367
+    },
+    "reconnection": {
+     "disconnect_after_s": 281.9,
+     "attempts": 27,
+     "address_escalated_before_disconnect": true,
+     "reconnected": false,
+     "reconnect_after_s": null,
+     "attempts_refused_by_escalation": 27,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 26,
+     "publishes_failed_after_disconnect": 26,
+     "readings_accepted_after_disconnect": 0,
+     "readings_expected_after_disconnect": 93,
+     "client_time_left_after_disconnect_s": 185.3
+    }
+   },
+   "98": {
+    "attack_conns": 168,
+    "attack_conns_blocked": 23,
+    "attack_pkts_admitted": 244,
+    "attack_pkts_admitted_excl_udp_floods": 244,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 38,
+     "slowloris": 25,
+     "connect_flood": 81,
+     "connect_flood_ddos": 69,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 139,
+    "attack_pkts_dropped_by_escalation": 58226,
+    "benign_conns": {
+     "conns": 31,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 27
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.19.207.20",
+      "role": "attack-only address",
+      "after_s": 93.7
+     },
+     {
+      "ip": "10.19.207.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 183.6
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 139,
+      "packets": 58226
+     },
+     "benign": {
+      "conns": 27,
+      "packets": 135
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 586,
+     "benign_sent": 560,
+     "benign_publish_failed": 26,
+     "benign_publish_failed_share": 0.04436860068259386,
+     "stage2_processed": 560,
+     "cloud_accepted": 560,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 0.9556313993174061
+    },
+    "reconnection": {
+     "disconnect_after_s": 280.3,
+     "attempts": 27,
+     "address_escalated_before_disconnect": true,
+     "reconnected": false,
+     "reconnect_after_s": null,
+     "attempts_refused_by_escalation": 27,
+     "attempts_blocked": 0,
+     "attempts_failed_other": 0,
+     "publishes_after_disconnect": 26,
+     "publishes_failed_after_disconnect": 26,
+     "readings_accepted_after_disconnect": 0,
+     "readings_expected_after_disconnect": 94,
+     "client_time_left_after_disconnect_s": 186.7
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 166.33333333333334,
+    "min": 164.0,
+    "max": 168.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 21.666666666666668,
+    "min": 20.0,
+    "max": 23.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 230.33333333333334,
+    "min": 218.0,
+    "max": 244.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 230.33333333333334,
+    "min": 218.0,
+    "max": 244.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 38.0,
+     "min": 38.0,
+     "max": 38.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 83.66666666666667,
+     "min": 74.0,
+     "max": 96.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 52.666666666666664,
+     "min": 28.0,
+     "max": 69.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 138.66666666666666,
+    "min": 138.0,
+    "max": 139.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 58245.0,
+    "min": 58226.0,
+    "max": 58262.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 27.0,
+     "min": 27.0,
+     "max": 27.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 138.66666666666666,
+      "min": 138.0,
+      "max": 139.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 58245.0,
+      "min": 58226.0,
+      "max": 58262.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 27.0,
+      "min": 27.0,
+      "max": 27.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 133.66666666666666,
+      "min": 133.0,
+      "max": 135.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 600.0,
+     "min": 586.0,
+     "max": 609.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 574.0,
+     "min": 560.0,
+     "max": 583.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 26.0,
+     "min": 26.0,
+     "max": 26.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.04334558217960916,
+     "min": 0.042692939244663386,
+     "max": 0.04436860068259386,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 574.0,
+     "min": 560.0,
+     "max": 583.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 574.0,
+     "min": 560.0,
+     "max": 583.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 0.9566544178203907,
+     "min": 0.9556313993174061,
+     "max": 0.9573070607553367,
+     "n": 3
+    }
+   }
+  },
+  "reconnection_stats": {
+   "disconnect_after_s": {
+    "mean": 281.3666666666666,
+    "min": 280.3,
+    "max": 281.9,
+    "n": 3
+   },
+   "attempts": {
+    "mean": 27.0,
+    "min": 27.0,
+    "max": 27.0,
+    "n": 3
+   },
+   "address_escalated_before_disconnect": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "reconnected": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "reconnect_after_s": null,
+   "attempts_refused_by_escalation": {
+    "mean": 27.0,
+    "min": 27.0,
+    "max": 27.0,
+    "n": 3
+   },
+   "attempts_blocked": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attempts_failed_other": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "publishes_after_disconnect": {
+    "mean": 26.0,
+    "min": 26.0,
+    "max": 26.0,
+    "n": 3
+   },
+   "publishes_failed_after_disconnect": {
+    "mean": 26.0,
+    "min": 26.0,
+    "max": 26.0,
+    "n": 3
+   },
+   "readings_accepted_after_disconnect": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "readings_expected_after_disconnect": {
+    "mean": 93.33333333333333,
+    "min": 93.0,
+    "max": 94.0,
+    "n": 3
+   },
+   "client_time_left_after_disconnect_s": {
+    "mean": 185.79999999999998,
+    "min": 185.3,
+    "max": 186.7,
+    "n": 3
+   }
+  }
+ },
+ "P2": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "per_rep": {
+   "93": {
+    "attack_conns": 423,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65664,
+    "attack_pkts_admitted_excl_udp_floods": 7791,
+    "attack_pkts_admitted_by_family": {
+     "flood": 2217,
+     "malformed": 2989,
+     "slowloris": 25,
+     "connect_flood": 418,
+     "connect_flood_ddos": 2012,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28328,
+     "udp_flood_ddos": 29545,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1236,
+     "benign_sent": 1236,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1236,
+     "cloud_accepted": 1236,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "94": {
+    "attack_conns": 423,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65691,
+    "attack_pkts_admitted_excl_udp_floods": 7809,
+    "attack_pkts_admitted_by_family": {
+     "flood": 2218,
+     "malformed": 2990,
+     "slowloris": 25,
+     "connect_flood": 425,
+     "connect_flood_ddos": 2023,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28342,
+     "udp_flood_ddos": 29540,
+     "syn_flood": 118
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1249,
+     "benign_sent": 1249,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1249,
+     "cloud_accepted": 1249,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "95": {
+    "attack_conns": 423,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65346,
+    "attack_pkts_admitted_excl_udp_floods": 7471,
+    "attack_pkts_admitted_by_family": {
+     "flood": 1987,
+     "malformed": 2993,
+     "slowloris": 25,
+     "connect_flood": 397,
+     "connect_flood_ddos": 1939,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28330,
+     "udp_flood_ddos": 29545,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1269,
+     "benign_sent": 1269,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1269,
+     "cloud_accepted": 1269,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 423.0,
+    "min": 423.0,
+    "max": 423.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 65567.0,
+    "min": 65346.0,
+    "max": 65691.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 7690.333333333333,
+    "min": 7471.0,
+    "max": 7809.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 2140.6666666666665,
+     "min": 1987.0,
+     "max": 2218.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 2990.6666666666665,
+     "min": 2989.0,
+     "max": 2993.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 413.3333333333333,
+     "min": 397.0,
+     "max": 425.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1991.3333333333333,
+     "min": 1939.0,
+     "max": 2023.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 28333.333333333332,
+     "min": 28328.0,
+     "max": 28342.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 29543.333333333332,
+     "min": 29540.0,
+     "max": 29545.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 119.33333333333333,
+     "min": 118.0,
+     "max": 120.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 1251.3333333333333,
+     "min": 1236.0,
+     "max": 1269.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "P3": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "per_rep": {
+   "93": {
+    "attack_conns": 160,
+    "attack_conns_blocked": 17,
+    "attack_pkts_admitted": 219,
+    "attack_pkts_admitted_excl_udp_floods": 219,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 58,
+     "slowloris": 25,
+     "connect_flood": 105,
+     "connect_flood_ddos": 0,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58299,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 256.8
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58299
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1233,
+     "benign_sent": 1233,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1233,
+     "cloud_accepted": 1233,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "94": {
+    "attack_conns": 160,
+    "attack_conns_blocked": 17,
+    "attack_pkts_admitted": 197,
+    "attack_pkts_admitted_excl_udp_floods": 197,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 37,
+     "slowloris": 25,
+     "connect_flood": 104,
+     "connect_flood_ddos": 0,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58278,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 256.4
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58278
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1279,
+     "benign_sent": 1279,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1279,
+     "cloud_accepted": 1279,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "95": {
+    "attack_conns": 159,
+    "attack_conns_blocked": 16,
+    "attack_pkts_admitted": 190,
+    "attack_pkts_admitted_excl_udp_floods": 190,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 37,
+     "slowloris": 25,
+     "connect_flood": 97,
+     "connect_flood_ddos": 0,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58297,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 255.2
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58297
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 1254,
+     "benign_sent": 1254,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 1254,
+     "cloud_accepted": 1254,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 159.66666666666666,
+    "min": 159.0,
+    "max": 160.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 16.666666666666668,
+    "min": 16.0,
+    "max": 17.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 202.0,
+    "min": 190.0,
+    "max": 219.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 202.0,
+    "min": 190.0,
+    "max": 219.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 44.0,
+     "min": 37.0,
+     "max": 58.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 102.0,
+     "min": 97.0,
+     "max": 105.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 138.0,
+    "min": 138.0,
+    "max": 138.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 58291.333333333336,
+    "min": 58278.0,
+    "max": 58299.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 138.0,
+      "min": 138.0,
+      "max": 138.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 58291.333333333336,
+      "min": 58278.0,
+      "max": 58299.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 1255.3333333333333,
+     "min": 1233.0,
+     "max": 1279.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "P4": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "per_rep": {
+   "93": {
+    "attack_conns": 413,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65232,
+    "attack_pkts_admitted_excl_udp_floods": 7528,
+    "attack_pkts_admitted_by_family": {
+     "flood": 2164,
+     "malformed": 2989,
+     "slowloris": 25,
+     "connect_flood": 408,
+     "connect_flood_ddos": 1812,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28355,
+     "udp_flood_ddos": 29349,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 684,
+     "benign_sent": 684,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 684,
+     "cloud_accepted": 684,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "94": {
+    "attack_conns": 422,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65564,
+    "attack_pkts_admitted_excl_udp_floods": 7697,
+    "attack_pkts_admitted_by_family": {
+     "flood": 2142,
+     "malformed": 2989,
+     "slowloris": 25,
+     "connect_flood": 413,
+     "connect_flood_ddos": 1998,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28344,
+     "udp_flood_ddos": 29523,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 689,
+     "benign_sent": 689,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 689,
+     "cloud_accepted": 689,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "95": {
+    "attack_conns": 427,
+    "attack_conns_blocked": 0,
+    "attack_pkts_admitted": 65706,
+    "attack_pkts_admitted_excl_udp_floods": 7839,
+    "attack_pkts_admitted_by_family": {
+     "flood": 2221,
+     "malformed": 2987,
+     "slowloris": 25,
+     "connect_flood": 411,
+     "connect_flood_ddos": 2065,
+     "port_scan": 4,
+     "vul_scan": 6,
+     "udp_flood": 28342,
+     "udp_flood_ddos": 29525,
+     "syn_flood": 120
+    },
+    "attack_conns_refused_by_escalation": 0,
+    "attack_pkts_dropped_by_escalation": 0,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [],
+    "escalated_addresses": 0,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 0,
+      "packets": 0
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 665,
+     "benign_sent": 665,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 665,
+     "cloud_accepted": 665,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 420.6666666666667,
+    "min": 413.0,
+    "max": 427.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 65500.666666666664,
+    "min": 65232.0,
+    "max": 65706.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 7688.0,
+    "min": 7528.0,
+    "max": 7839.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 2175.6666666666665,
+     "min": 2142.0,
+     "max": 2221.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 2988.3333333333335,
+     "min": 2987.0,
+     "max": 2989.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 410.6666666666667,
+     "min": 408.0,
+     "max": 413.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1958.3333333333333,
+     "min": 1812.0,
+     "max": 2065.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 28347.0,
+     "min": 28342.0,
+     "max": 28355.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 29465.666666666668,
+     "min": 29349.0,
+     "max": 29525.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 679.3333333333334,
+     "min": 665.0,
+     "max": 689.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "P5": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "per_rep": {
+   "93": {
+    "attack_conns": 388,
+    "attack_conns_blocked": 301,
+    "attack_pkts_admitted": 2356,
+    "attack_pkts_admitted_excl_udp_floods": 2156,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 40,
+     "slowloris": 25,
+     "connect_flood": 88,
+     "connect_flood_ddos": 1966,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 72,
+    "attack_pkts_dropped_by_escalation": 28448,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 94.3
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 72,
+      "packets": 28448
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 688,
+     "benign_sent": 688,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 688,
+     "cloud_accepted": 688,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "94": {
+    "attack_conns": 377,
+    "attack_conns_blocked": 290,
+    "attack_pkts_admitted": 2225,
+    "attack_pkts_admitted_excl_udp_floods": 2025,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 40,
+     "slowloris": 25,
+     "connect_flood": 74,
+     "connect_flood_ddos": 1849,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 72,
+    "attack_pkts_dropped_by_escalation": 28447,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 92.2
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 72,
+      "packets": 28447
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 683,
+     "benign_sent": 683,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 683,
+     "cloud_accepted": 683,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "95": {
+    "attack_conns": 387,
+    "attack_conns_blocked": 295,
+    "attack_pkts_admitted": 2305,
+    "attack_pkts_admitted_excl_udp_floods": 2105,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 37,
+     "slowloris": 25,
+     "connect_flood": 103,
+     "connect_flood_ddos": 1903,
+     "port_scan": 0,
+     "vul_scan": 6,
+     "udp_flood": 0,
+     "udp_flood_ddos": 200,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 71,
+    "attack_pkts_dropped_by_escalation": 28430,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 95.3
+     }
+    ],
+    "escalated_addresses": 1,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 71,
+      "packets": 28430
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 650,
+     "benign_sent": 650,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 650,
+     "cloud_accepted": 650,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 384.0,
+    "min": 377.0,
+    "max": 388.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 295.3333333333333,
+    "min": 290.0,
+    "max": 301.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 2295.3333333333335,
+    "min": 2225.0,
+    "max": 2356.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 2095.3333333333335,
+    "min": 2025.0,
+    "max": 2156.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 39.0,
+     "min": 37.0,
+     "max": 40.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 88.33333333333333,
+     "min": 74.0,
+     "max": 103.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 1906.0,
+     "min": 1849.0,
+     "max": 1966.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 200.0,
+     "min": 200.0,
+     "max": 200.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 71.66666666666667,
+    "min": 71.0,
+    "max": 72.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 28441.666666666668,
+    "min": 28430.0,
+    "max": 28448.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 71.66666666666667,
+      "min": 71.0,
+      "max": 72.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 28441.666666666668,
+      "min": 28430.0,
+      "max": 28448.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 673.6666666666666,
+     "min": 650.0,
+     "max": 688.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "P5N": {
+  "reps": [
+   93,
+   94,
+   95
+  ],
+  "per_rep": {
+   "93": {
+    "attack_conns": 164,
+    "attack_conns_blocked": 21,
+    "attack_pkts_admitted": 220,
+    "attack_pkts_admitted_excl_udp_floods": 220,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 37,
+     "slowloris": 25,
+     "connect_flood": 96,
+     "connect_flood_ddos": 31,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58225,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 95.1
+     },
+     {
+      "ip": "10.166.45.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 182.5
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58225
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 692,
+     "benign_sent": 692,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 692,
+     "cloud_accepted": 692,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "94": {
+    "attack_conns": 165,
+    "attack_conns_blocked": 22,
+    "attack_pkts_admitted": 240,
+    "attack_pkts_admitted_excl_udp_floods": 240,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 50,
+     "slowloris": 25,
+     "connect_flood": 104,
+     "connect_flood_ddos": 30,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58237,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 97.2
+     },
+     {
+      "ip": "10.166.45.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 182.5
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58237
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 686,
+     "benign_sent": 686,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 686,
+     "cloud_accepted": 686,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   },
+   "95": {
+    "attack_conns": 164,
+    "attack_conns_blocked": 20,
+    "attack_pkts_admitted": 220,
+    "attack_pkts_admitted_excl_udp_floods": 220,
+    "attack_pkts_admitted_by_family": {
+     "flood": 31,
+     "malformed": 40,
+     "slowloris": 25,
+     "connect_flood": 96,
+     "connect_flood_ddos": 28,
+     "port_scan": 0,
+     "vul_scan": 0,
+     "udp_flood": 0,
+     "udp_flood_ddos": 0,
+     "syn_flood": 0
+    },
+    "attack_conns_refused_by_escalation": 138,
+    "attack_pkts_dropped_by_escalation": 58231,
+    "benign_conns": {
+     "conns": 4,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "gateway_subscriber_conns": {
+     "conns": 1,
+     "blocked": 0,
+     "blocked_at_teardown": 0,
+     "refused": 0
+    },
+    "escalations": [
+     {
+      "ip": "10.166.45.20",
+      "role": "attack-only address",
+      "after_s": 95.3
+     },
+     {
+      "ip": "10.166.45.15",
+      "role": "shared address (benign + attack)",
+      "after_s": 182.5
+     }
+    ],
+    "escalated_addresses": 2,
+    "escalation_refused_by_kind": {
+     "attack": {
+      "conns": 138,
+      "packets": 58231
+     },
+     "benign": {
+      "conns": 0,
+      "packets": 0
+     },
+     "infrastructure": {
+      "conns": 0,
+      "packets": 0
+     },
+     "unlabelled or other": {
+      "conns": 0,
+      "packets": 0
+     }
+    },
+    "delivery": {
+     "benign_publish_attempts": 655,
+     "benign_sent": 655,
+     "benign_publish_failed": 0,
+     "benign_publish_failed_share": 0.0,
+     "stage2_processed": 655,
+     "cloud_accepted": 655,
+     "stage2_delivery": 1.0,
+     "cloud_delivery": 1.0,
+     "cloud_delivery_of_attempts": 1.0
+    }
+   }
+  },
+  "stats": {
+   "attack_conns": {
+    "mean": 164.33333333333334,
+    "min": 164.0,
+    "max": 165.0,
+    "n": 3
+   },
+   "attack_conns_blocked": {
+    "mean": 21.0,
+    "min": 20.0,
+    "max": 22.0,
+    "n": 3
+   },
+   "attack_pkts_admitted": {
+    "mean": 226.66666666666666,
+    "min": 220.0,
+    "max": 240.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_excl_udp_floods": {
+    "mean": 226.66666666666666,
+    "min": 220.0,
+    "max": 240.0,
+    "n": 3
+   },
+   "attack_pkts_admitted_by_family": {
+    "flood": {
+     "mean": 31.0,
+     "min": 31.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "malformed": {
+     "mean": 42.333333333333336,
+     "min": 37.0,
+     "max": 50.0,
+     "n": 3
+    },
+    "slowloris": {
+     "mean": 25.0,
+     "min": 25.0,
+     "max": 25.0,
+     "n": 3
+    },
+    "connect_flood": {
+     "mean": 98.66666666666667,
+     "min": 96.0,
+     "max": 104.0,
+     "n": 3
+    },
+    "connect_flood_ddos": {
+     "mean": 29.666666666666668,
+     "min": 28.0,
+     "max": 31.0,
+     "n": 3
+    },
+    "port_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "vul_scan": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "udp_flood_ddos": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "syn_flood": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "attack_conns_refused_by_escalation": {
+    "mean": 138.0,
+    "min": 138.0,
+    "max": 138.0,
+    "n": 3
+   },
+   "attack_pkts_dropped_by_escalation": {
+    "mean": 58231.0,
+    "min": 58225.0,
+    "max": 58237.0,
+    "n": 3
+   },
+   "benign_conns": {
+    "conns": {
+     "mean": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "gateway_subscriber_conns": {
+    "conns": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "blocked": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "blocked_at_teardown": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "refused": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    }
+   },
+   "escalated_addresses": {
+    "mean": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "n": 3
+   },
+   "escalation_refused_by_kind": {
+    "attack": {
+     "conns": {
+      "mean": 138.0,
+      "min": 138.0,
+      "max": 138.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 58231.0,
+      "min": 58225.0,
+      "max": 58237.0,
+      "n": 3
+     }
+    },
+    "benign": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "infrastructure": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    },
+    "unlabelled or other": {
+     "conns": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     },
+     "packets": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 3
+     }
+    }
+   },
+   "delivery": {
+    "benign_publish_attempts": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    },
+    "benign_sent": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    },
+    "benign_publish_failed": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "benign_publish_failed_share": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 3
+    },
+    "stage2_processed": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    },
+    "cloud_accepted": {
+     "mean": 677.6666666666666,
+     "min": 655.0,
+     "max": 692.0,
+     "n": 3
+    },
+    "stage2_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    },
+    "cloud_delivery_of_attempts": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 3
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "X3_vs_P2 (per-connection vs IDS)": {
+   "P2_mean": 65567.0,
+   "X3_mean": 2673.3333333333335,
+   "reduction": 0.9592274569015917,
+   "P2_mean_excl_udp_floods": 7690.333333333333,
+   "X3_mean_excl_udp_floods": 2433.3333333333335,
+   "reduction_excl_udp_floods": 0.6835854535997572
+  },
+  "X5_vs_P4 (per-connection vs IDS)": {
+   "P4_mean": 65500.666666666664,
+   "X5_mean": 2700.6666666666665,
+   "reduction": 0.9587688674924428,
+   "P4_mean_excl_udp_floods": 7688.0,
+   "X5_mean_excl_udp_floods": 2460.6666666666665,
+   "reduction_excl_udp_floods": 0.6799340964273326
+  },
+  "P3_vs_X3 (escalation vs per-connection)": {
+   "X3_mean": 2673.3333333333335,
+   "P3_mean": 202.0,
+   "reduction": 0.9244389027431421,
+   "X3_mean_excl_udp_floods": 2433.3333333333335,
+   "P3_mean_excl_udp_floods": 202.0,
+   "reduction_excl_udp_floods": 0.916986301369863
+  },
+  "P5_vs_X5 (escalation vs per-connection)": {
+   "X5_mean": 2700.6666666666665,
+   "P5_mean": 2295.3333333333335,
+   "reduction": 0.15008639842014304,
+   "X5_mean_excl_udp_floods": 2460.6666666666665,
+   "P5_mean_excl_udp_floods": 2095.3333333333335,
+   "reduction_excl_udp_floods": 0.1484692495258736
+  },
+  "P5N_vs_X5 (escalation vs per-connection)": {
+   "X5_mean": 2700.6666666666665,
+   "P5N_mean": 226.66666666666666,
+   "reduction": 0.9160701061466304,
+   "X5_mean_excl_udp_floods": 2460.6666666666665,
+   "P5N_mean_excl_udp_floods": 226.66666666666666,
+   "reduction_excl_udp_floods": 0.9078840422649689
+  },
+  "Q5_vs_X5": {
+   "X5_mean": 2700.6666666666665,
+   "Q5_mean": 2200.6666666666665,
+   "reduction": 0.18513947173537404,
+   "X5_mean_excl_udp_floods": 2460.6666666666665,
+   "Q5_mean_excl_udp_floods": 2000.6666666666667,
+   "reduction_excl_udp_floods": 0.18694120834462202
+  },
+  "Q5N_vs_X5": {
+   "X5_mean": 2700.6666666666665,
+   "Q5N_mean": 230.33333333333334,
+   "reduction": 0.9147124166872377,
+   "X5_mean_excl_udp_floods": 2460.6666666666665,
+   "Q5N_mean_excl_udp_floods": 230.33333333333334,
+   "reduction_excl_udp_floods": 0.9063939311839609
+  }
+ },
+ "reps": [
+  96,
+  97,
+  98
+ ],
+ "ref_reps": [
+  93,
+  94,
+  95
+ ],
+ "missing": []
+}

@@ -32,17 +32,30 @@ GW = REPO / "results" / "gateway"
 CL = REPO / "results" / "client"
 
 
-def _fw_events(path: Path) -> dict:
+def _fw_events(path: Path, extra: dict | None = None) -> dict:
+    """Event counts. With `extra` (a dict), also fill extra["escalated_at"] (ip -> first
+    escalation time) and extra["reconnect_ports"] ((src ip, sport) of TCP packets from the
+    planned reconnection port range)."""
     counts: dict[str, int] = {}
+    if extra is not None:
+        extra.update(escalated_at={}, reconnect_ports=set())
     if not path.exists():
         return counts
+    lo, hi = plan.RECONNECT_PORT_BASE, plan.RECONNECT_PORT_BASE + 1000
     with gzip.open(path, "rt") as fh:
         for line in fh:
             try:
                 ev = json.loads(line)
             except ValueError:
                 continue
-            counts[ev.get("event", "?")] = counts.get(ev.get("event", "?"), 0) + 1
+            k = ev.get("event", "?")
+            counts[k] = counts.get(k, 0) + 1
+            if extra is None:
+                continue
+            if k == "address_escalated":
+                extra["escalated_at"].setdefault(ev.get("ip"), ev.get("ts"))
+            elif k == "packet_parsed" and ev.get("proto") == 6 and lo <= (ev.get("sport") or 0) < hi:
+                extra["reconnect_ports"].add((ev.get("src_ip"), ev.get("sport")))
     return counts
 
 
@@ -145,7 +158,8 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
             fails.append(f"{what} present although the stage was off")
     if want["context"]:
         expect(has("context.json"), "context.json missing")
-    events = _fw_events(sdir / "firewall.jsonl.gz")
+    fw_extra: dict = {}
+    events = _fw_events(sdir / "firewall.jsonl.gz", fw_extra)
     if want["escalate"] and want["stage1"]:
         if not events.get("address_escalated"):
             warns.append("no address_escalated event")
@@ -195,6 +209,17 @@ def check(sdir: Path) -> tuple[str, list[str], list[str]]:
             with (cdir / "benign_conns.csv").open() as fh:
                 tries = [r for r in csv.DictReader(fh) if r["client"] == "steady-reconnect"]
             expect(bool(tries), "no reconnection attempt logged by the steady publisher")
+            if tries:
+                a_ip = cmeta.get("client_ip") or meta.get("client_ip")
+                first = int(tries[0]["local_port"])
+                # Labelling relies on the gateway seeing the bound port unchanged (no NAT).
+                expect((a_ip, first) in fw_extra["reconnect_ports"],
+                       f"gateway saw no packet from Pi A port {first} (first reconnection attempt)")
+                if want["fw_overrides"].get("FW_ESCALATE_PROTECT") == "false":
+                    t_try = int(tries[0]["ts_unix_ns"]) / 1e9 + cmeta.get("clock_offset_s", 0.0)
+                    t_esc = fw_extra["escalated_at"].get(a_ip)
+                    expect(t_esc is not None and t_esc < t_try,
+                           "Pi A's address was not escalated before the reconnection")
     pdir = cdir / "peers" / "pi2"
     if not (pdir / "meta.json").exists():
         fails.append("Pi B results missing under peers/pi2")
